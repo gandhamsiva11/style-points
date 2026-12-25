@@ -506,6 +506,8 @@ def create_handler(app: StylePointApp) -> type[BaseHTTPRequestHandler]:
                 mime_type = "text/css; charset=utf-8"
             elif candidate.suffix == ".html":
                 mime_type = "text/html; charset=utf-8"
+            elif candidate.suffix == ".webmanifest":
+                mime_type = "application/manifest+json; charset=utf-8"
             elif not mime_type:
                 mime_type = "application/octet-stream"
 

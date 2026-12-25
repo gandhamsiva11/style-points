@@ -1,0 +1,20 @@
+{
+  "name": "Style Points — Frosted Glass Clothing Store",
+  "short_name": "Style Points",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ef",
+  "theme_color": "#473020",
+  "icons": [
+    {
+      "src": "/assets/icons/style-point-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/style-point-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
