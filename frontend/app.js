@@ -1,0 +1,1647 @@
+(() => {
+  "use strict";
+
+  const BRAND_CATALOG = [
+    {
+      name: "STYLE POINTS",
+      tagline: "House Atelier · Everyday Comfort",
+      description: "Signature georgette dresses, slim everyday chinos, modal thermals, and frosted canvas carryalls.",
+      url: "https://stylepoints.in/",
+      siteLabel: "stylepoints.in",
+    },
+    {
+      name: "RAYMOND",
+      tagline: "The Complete Man · Suiting & Blazers",
+      description: "Fine-spun Italian stretch wool blazers, tailored formal trousers, Egyptian cotton shirts, and eyewear.",
+      url: "https://myraymond.com/",
+      siteLabel: "myraymond.com",
+    },
+    {
+      name: "MANYAVAR",
+      tagline: "Celebration & Heritage Ethnic Wear",
+      description: "Banarasi brocade sherwanis, handloom linen kurtas, dhotis, and zardozi festive lehengas.",
+      url: "https://www.manyavar.com/",
+      siteLabel: "manyavar.com",
+    },
+    {
+      name: "FABINDIA",
+      tagline: "Artisanal Handloom & Natural Fibers",
+      description: "Handwoven Chanderi silk sarees, pure mulmul Chikankari kurta sets, and hand-block printed dresses.",
+      url: "https://www.fabindia.com/",
+      siteLabel: "fabindia.com",
+    },
+    {
+      name: "ALLEN SOLLY",
+      tagline: "Smart-Casual & Workwear Silhouettes",
+      description: "Mercerized cotton shirts, studio knit polos, and fluid A-line work-to-weekend dresses.",
+      url: "https://www.allensolly.com/",
+      siteLabel: "allensolly.com",
+    },
+    {
+      name: "LEVI'S",
+      tagline: "Original Selvedge Denim Heritage",
+      description: "13.5oz–14oz Japanese selvedge tapered jeans and classic Type-III trucker denim jackets.",
+      url: "https://www.levi.in/",
+      siteLabel: "levi.in",
+    },
+    {
+      name: "NIKE ACTIVE",
+      tagline: "Performance Fleece & Athletic Wear",
+      description: "Moisture-wicking Dri-Fit tapered track pants, thermal tech fleece hoodies, and 6-panel twill caps.",
+      url: "https://www.nike.com/in/",
+      siteLabel: "nike.com/in",
+    },
+    {
+      name: "ZARA STUDIO",
+      tagline: "Editorial Tailoring & Modern Silhouettes",
+      description: "Double-breasted belted linen trench coats, bias-cut satin wrap dresses, and minimalist buckle totes.",
+      url: "https://www.zara.com/in/",
+      siteLabel: "zara.com/in",
+    },
+    {
+      name: "H&M ESSENTIALS",
+      tagline: "Contemporary Streetwear & Relaxed Linens",
+      description: "Drop-shoulder organic French terry hoodies, relaxed resort linen shirts, and utility carpenter denim.",
+      url: "https://www2.hm.com/en_in/index.html",
+      siteLabel: "hm.com/in",
+    },
+    {
+      name: "PETER ENGLAND",
+      tagline: "Classic Executive Shirts & Bandhgalas",
+      description: "Textured jacquard Nehru jackets and wrinkle-free Giza cotton micro-check formal shirts.",
+      url: "https://www.peterengland.com/",
+      siteLabel: "peterengland.com",
+    },
+    {
+      name: "BIBA",
+      tagline: "Festive Anarkali Suits & Ethnic Co-ords",
+      description: "Floor-grazing gota-patti Anarkali suit sets and hand-printed cambric cotton kurta co-ords.",
+      url: "https://www.biba.in/",
+      siteLabel: "biba.in",
+    },
+    {
+      name: "PUMA SPORT",
+      tagline: "Motorsport Trackwear & Running Essentials",
+      description: "Wind-resistant ripstop track jackets and breathable DryCell mesh-panel running caps.",
+      url: "https://in.puma.com/",
+      siteLabel: "in.puma.com",
+    },
+  ];
+
+  const BRAND_URL_MAP = new Map(BRAND_CATALOG.map((b) => [b.name, b]));
+
+  const ELITE_CATEGORIES = [
+    { category: "Women Ethnic", sub: "Sarees & Kurtis", type: "saree", color: "#bd8863", accent: "#473020", imageUrl: "/assets/products/chanderi_silk_saree.jpg" },
+    { category: "Women Western", sub: "Maxi & Midi Dresses", type: "dress", color: "#b56576", accent: "#f4a261", imageUrl: "/assets/products/white_floral_maxi.jpg" },
+    { category: "Men Formal & Casual", sub: "Blazers & Shirts", type: "blazer", color: "#473020", accent: "#bd8863", imageUrl: "/assets/products/beige_formal_blazer.jpg" },
+    { category: "Men Traditional", sub: "Kurtas & Sherwanis", type: "kurta", color: "#c7b2a1", accent: "#473020", imageUrl: "/assets/products/royal_silk_sherwani.jpg" },
+    { category: "Denim & Bottoms", sub: "Jeans & Trousers", type: "denim", color: "#1e3a5f", accent: "#d4a373", imageUrl: "/assets/products/selvedge_denim_outfit.jpg" },
+    { category: "Active & Inners", sub: "Sport & Thermals", type: "hoodie", color: "#5c4b43", accent: "#e6ccb2", imageUrl: "/assets/products/tech_fleece_activewear.jpg" },
+    { category: "Accessories", sub: "Totes, Caps & Frames", type: "tote", color: "#473020", accent: "#c7b2a1", imageUrl: "/assets/products/accessories_collection.jpg" },
+  ];
+
+  const BLOG_POSTS = [
+    {
+      tag: "EVERYDAY ELEGANCE",
+      title: "Transitioning From Boardroom Tailoring to Evening Grace",
+      meta: "Style Points Editorial · 4 min read",
+      body: "Modern Indian wardrobes thrive on versatile silhouettes. Pairing Raymond fine-spun slim trousers with a crisp Allen Solly cotton shirt transitions cleanly from morning briefings to evening dinners when layered under a neutral blazer.",
+    },
+    {
+      tag: "TIMELESS FORM",
+      title: "Chanderi Weaves & Chikankari: Caring for Handloom Staples",
+      meta: "Craft Journal · 3 min read",
+      body: "Handloom Chanderi sarees and pure mulmul Chikankari sets breathe effortlessly in warm climates. Store woven silk-cottons folded in breathable muslin away from direct sunlight to preserve zari luster for decades.",
+    },
+    {
+      tag: "MATERNITY & COMFORT",
+      title: "Choosing Soft Georgette & Modal Cuts for All-Day Ease",
+      meta: "Inclusive Fit Guide · 3 min read",
+      body: "Fluid A-line midis and empire-gather georgette maxi dresses adapt gracefully across every stage while remaining lightweight and travel-ready.",
+    },
+    {
+      tag: "BRAND CURATION",
+      title: "How We Select Heritage & Global Labels for Style Points",
+      meta: "Atelier Notes · 4 min read",
+      body: "From Manyavar festive wear and Fabindia artisanal cottons to Levi's selvedge denim and Nike Active performance layers, every piece is vetted for stitch density, fabric handfeel, and honest pricing.",
+    },
+  ];
+
+  const FAQ_ITEMS = [
+    {
+      q: "How fast is shipping and when is it free?",
+      a: "Orders above Rs.1,500.00 qualify for complimentary express shipping across India. Orders under Rs.1,500.00 carry a flat Rs.99.00 shipping fee and arrive within 2–5 business days.",
+    },
+    {
+      q: "Are all branded clothes authentic?",
+      a: "Yes. Every item from Raymond, Manyavar, Fabindia, Allen Solly, Levi's, Nike Active, and Style Points is sourced directly with verified inventory tracking and official brand references listed on our Brands page.",
+    },
+    {
+      q: "What is your return & size exchange policy?",
+      a: "Unused garments with original tags can be exchanged for another size or returned within 14 days of delivery.",
+    },
+    {
+      q: "How is my account and checkout secured?",
+      a: "Passwords are hashed with salted scrypt, sessions use HttpOnly SameSite cookies, mutating requests require verified CSRF tokens, and order totals are calculated strictly on the server.",
+    },
+  ];
+
+  const GARMENT_PATHS = {
+    dress: ["M82 26 L100 38 L120 38 L138 26 L154 44 L142 74 L164 176 L56 176 L78 74 L66 44 Z"],
+    saree: ["M74 26 L142 26 L156 176 L64 176 Z", "M74 26 L154 116 L138 128 L68 50 Z"],
+    kurta: ["M64 32 L96 22 L110 34 L124 22 L156 32 L176 80 L152 90 L142 58 L142 174 L78 174 L78 58 L68 90 L44 80 Z", "M110 34 L110 82"],
+    blazer: ["M66 32 L94 22 L110 66 L126 22 L154 32 L174 84 L152 92 L144 62 L144 166 L76 166 L76 62 L68 92 L46 84 Z"],
+    shirt: ["M66 32 L94 22 L110 38 L126 22 L154 32 L174 78 L152 88 L144 60 L144 160 L76 160 L76 60 L68 88 L46 78 Z"],
+    polo: ["M64 36 L94 26 L110 46 L126 26 L156 36 L174 72 L150 82 L142 60 L142 158 L78 158 L78 60 L70 82 L46 72 Z"],
+    trouser: ["M76 28 L144 28 L150 174 L120 174 L110 90 L100 174 L70 174 Z"],
+    denim: ["M76 28 L144 28 L152 174 L120 174 L110 92 L100 174 L68 174 Z"],
+    jacket: ["M66 34 L94 24 L110 34 L126 24 L154 34 L174 80 L150 90 L144 64 L144 148 L76 148 L76 64 L70 90 L46 80 Z"],
+    coat: ["M65 28 L92 20 L108 32 L128 20 L155 28 L174 72 L152 82 L144 56 L144 176 L76 176 L76 56 L68 82 L46 72 Z"],
+    vest: ["M76 32 L96 26 L110 42 L124 26 L144 32 L148 76 L144 156 L76 156 L72 76 Z"],
+    bomber: ["M68 38 L94 26 C104 34 116 34 126 26 L152 38 L174 84 L152 94 L142 64 L142 146 L78 146 L78 64 L68 94 L46 84 Z"],
+    hoodie: ["M84 36 C86 14 134 14 136 36 L160 44 L178 90 L154 98 L144 68 L144 160 L76 160 L76 68 L66 98 L42 90 L60 44 Z", "M88 112 L132 112 L136 144 L84 144 Z"],
+    tee: ["M64 36 L94 28 C104 38 116 38 126 28 L156 36 L174 68 L150 78 L142 58 L142 156 L78 156 L78 58 L70 78 L46 68 Z"],
+    tote: ["M86 58 C86 24 134 24 134 58 L156 58 L164 170 L56 170 L64 58 Z"],
+    cap: ["M56 108 C56 58 164 58 164 108 L184 122 C156 132 82 132 56 118 Z"],
+    sunglasses: ["M42 86 L98 86 L94 122 C74 126 50 122 42 108 Z", "M122 86 L178 86 L178 108 C170 122 146 126 126 122 Z", "M98 92 L122 92"],
+  };
+
+  const state = {
+    route: "/",
+    products: [],
+    allProducts: [],
+    selectedCategory: "All",
+    selectedBrand: "All",
+    maxPriceRupees: 6000,
+    searchQuery: "",
+    featuredOnly: false,
+    sortBy: "featured",
+    trendingSection: "trending",
+    selectedSizes: new Map(),
+    wishlist: new Set(),
+    compare: new Set(),
+    cart: { items: [], itemCount: 0, subtotalCents: 0, shippingCents: 0, taxCents: 0, totalCents: 0 },
+    user: null,
+    csrfToken: "",
+    activeModalProduct: null,
+    activeModalSize: "",
+    runwayIndex: 0,
+    runwaySpinning: false,
+    runwayAutoTimer: null,
+    runwaySize: "",
+    modalSpinning: false,
+    outfitIndexes: { top: 0, bottom: 0, acc: 0 },
+  };
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function externalLink(href, label, className = "external-url-link") {
+    const a = el("a", className, label);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+
+  function formatMoney(paise) {
+    const rupees = Number(paise || 0) / 100;
+    return `Rs.${rupees.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+
+  function buildGarmentSvg(garmentType, colorHex, accentHex, sizePx = 152) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 220 200");
+    svg.setAttribute("width", String(sizePx));
+    svg.setAttribute("height", String(Math.round(sizePx * 0.91)));
+    svg.setAttribute("aria-hidden", "true");
+
+    const glow = document.createElementNS(SVG_NS, "circle");
+    glow.setAttribute("cx", "110");
+    glow.setAttribute("cy", "102");
+    glow.setAttribute("r", "66");
+    glow.setAttribute("fill", accentHex || "#bd8863");
+    glow.setAttribute("fill-opacity", "0.24");
+    svg.appendChild(glow);
+
+    for (const d of GARMENT_PATHS[garmentType] || GARMENT_PATHS.tee) {
+      const shape = document.createElementNS(SVG_NS, "path");
+      shape.setAttribute("d", d);
+      shape.setAttribute("fill", colorHex || "#473020");
+      shape.setAttribute("stroke", "rgba(71,48,32,0.5)");
+      shape.setAttribute("stroke-width", "2.2");
+      shape.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(shape);
+    }
+
+    const highlight = document.createElementNS(SVG_NS, "line");
+    highlight.setAttribute("x1", "88");
+    highlight.setAttribute("y1", "50");
+    highlight.setAttribute("x2", "124");
+    highlight.setAttribute("y2", "50");
+    highlight.setAttribute("stroke", "rgba(255,255,255,0.55)");
+    highlight.setAttribute("stroke-width", "2");
+    highlight.setAttribute("stroke-linecap", "round");
+    svg.appendChild(highlight);
+    return svg;
+  }
+
+  function buildProductMedia(product, sizePx = 152) {
+    if (product && product.imageUrl) {
+      const img = el("img", "product-photo");
+      img.src = product.imageUrl;
+      img.alt = product.name || "Style Points clothing";
+      img.loading = "lazy";
+      return img;
+    }
+    return buildGarmentSvg(
+      product ? product.garmentType : "tee",
+      product ? product.colorHex : "#473020",
+      product ? product.accentHex : "#bd8863",
+      sizePx
+    );
+  }
+
+  function showToast(message, isError = false) {
+    const stack = document.getElementById("toastStack");
+    const toast = el("div", isError ? "toast-item is-error" : "toast-item", message);
+    stack.appendChild(toast);
+    window.setTimeout(() => toast.remove(), 3200);
+  }
+
+  async function apiRequest(url, options = {}) {
+    const method = (options.method || "GET").toUpperCase();
+    const headers = new Headers(options.headers || {});
+    if (options.body !== undefined) headers.set("Content-Type", "application/json");
+    if (method !== "GET" && method !== "HEAD" && state.csrfToken) {
+      headers.set("X-CSRF-Token", state.csrfToken);
+    }
+    const res = await fetch(url, {
+      method,
+      headers,
+      credentials: "same-origin",
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (data && typeof data.csrfToken === "string") state.csrfToken = data.csrfToken;
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    return data;
+  }
+
+  function currentRoutePath() {
+    const hash = window.location.hash || "";
+    if (hash.startsWith("#/")) return hash.slice(1);
+    const path = window.location.pathname || "/";
+    if (path.endsWith("index.html")) return "/";
+    return path || "/";
+  }
+
+  function navigateTo(route) {
+    window.location.hash = route.startsWith("/") ? `#${route}` : `#/${route}`;
+  }
+
+  function renderActivePage() {
+    const route = currentRoutePath();
+    state.route = route;
+
+    const views = {
+      "/": "pageHome",
+      "/products": "pageProducts",
+      "/brands": "pageBrands",
+      "/trending": "pageTrending",
+      "/blog": "pageBlog",
+      "/about": "pageAbout",
+      "/faq": "pageFaq",
+      "/contact": "pageContact",
+    };
+
+    Object.values(views).forEach((id) => document.getElementById(id).classList.add("is-hidden"));
+    document.getElementById("pageProductDetail").classList.add("is-hidden");
+
+    document.querySelectorAll(".subnav-link").forEach((a) => {
+      a.classList.toggle("is-active", a.dataset.route === route);
+    });
+
+    if (route.startsWith("/product/")) {
+      const slug = route.slice("/product/".length);
+      document.getElementById("pageProductDetail").classList.remove("is-hidden");
+      renderProductDetailPage(slug);
+    } else {
+      const targetId = views[route] || "pageHome";
+      document.getElementById(targetId).classList.remove("is-hidden");
+      if (route === "/trending") renderTrendingPage();
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function createProductCard(product) {
+    const card = el("article", "product-card");
+    const visual = el("div", "card-visual");
+    visual.setAttribute("role", "button");
+    visual.setAttribute("tabindex", "0");
+    visual.setAttribute("aria-label", `Inspect ${product.name}`);
+    visual.appendChild(buildProductMedia(product, 150));
+    if (product.badge) visual.appendChild(el("span", "card-badge", product.badge));
+
+    const quickTools = el("div", "card-quick-tools");
+    const wishBtn = el("button", state.wishlist.has(product.id) ? "icon-tool-btn is-active" : "icon-tool-btn", "♡");
+    wishBtn.type = "button";
+    wishBtn.setAttribute("aria-label", `Save ${product.name} to wishlist`);
+    wishBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      toggleWishlist(product.id);
+    });
+
+    const cmpBtn = el("button", state.compare.has(product.id) ? "icon-tool-btn is-active" : "icon-tool-btn", "⇄");
+    cmpBtn.type = "button";
+    cmpBtn.setAttribute("aria-label", `Compare ${product.name}`);
+    cmpBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      toggleCompare(product.id);
+    });
+
+    quickTools.append(wishBtn, cmpBtn);
+    visual.appendChild(quickTools);
+    visual.addEventListener("click", () => openProductModal(product));
+    visual.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        openProductModal(product);
+      }
+    });
+
+    const body = el("div", "card-body");
+    const metaRow = el("div", "card-meta-row");
+    metaRow.appendChild(el("span", "brand-chip", product.brandLine));
+    metaRow.appendChild(el("span", "", product.category));
+
+    const title = el("h3", "card-title", product.name);
+    const tagline = el("p", "card-tagline", product.tagline);
+
+    const ratingRow = el("div", "rating-row");
+    ratingRow.appendChild(el("span", "rating-pill", `${(product.rating || 4.5).toFixed(1)} ★`));
+    ratingRow.appendChild(
+      el("span", "reviews-count", `(${Number(product.reviewsCount || 120).toLocaleString("en-IN")})`)
+    );
+    if (product.priceCents >= 150000) {
+      ratingRow.appendChild(el("span", "delivery-tag", "Free Delivery"));
+    } else {
+      ratingRow.appendChild(el("span", "delivery-tag", "COD Available"));
+    }
+
+    const sizesWrap = el("div", "size-pills");
+    const selectedSize = state.selectedSizes.get(product.id) || product.sizes[0] || "M";
+    state.selectedSizes.set(product.id, selectedSize);
+
+    for (const size of product.sizes) {
+      const pill = el("button", size === selectedSize ? "size-pill is-selected" : "size-pill", size);
+      pill.type = "button";
+      pill.setAttribute("aria-pressed", size === selectedSize ? "true" : "false");
+      pill.addEventListener("click", () => {
+        state.selectedSizes.set(product.id, size);
+        for (const sibling of sizesWrap.children) {
+          const active = sibling.textContent === size;
+          sibling.classList.toggle("is-selected", active);
+          sibling.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      });
+      sizesWrap.appendChild(pill);
+    }
+
+    const footer = el("div", "card-footer");
+    const priceStack = el("div", "price-stack");
+    const priceLine = el("div", "price-inline-row");
+    priceLine.appendChild(el("span", "card-price", formatMoney(product.priceCents)));
+    if (product.discountPct > 0) {
+      priceLine.appendChild(el("span", "discount-pct", `${product.discountPct}% off`));
+    }
+    priceStack.appendChild(priceLine);
+    if (product.mrpCents) priceStack.appendChild(el("span", "mrp-price", formatMoney(product.mrpCents)));
+
+    const actions = el("div", "card-actions");
+    const viewBtn = el("button", "utility-pill btn-sm", "Details");
+    viewBtn.type = "button";
+    viewBtn.addEventListener("click", () => navigateTo(`/product/${product.slug}`));
+
+    const addBtn = el("button", "btn-espresso btn-sm", product.stock > 0 ? "Add" : "Sold Out");
+    addBtn.type = "button";
+    addBtn.disabled = product.stock <= 0;
+    addBtn.addEventListener("click", async () => {
+      const chosenSize = state.selectedSizes.get(product.id) || product.sizes[0];
+      await addToCart(product.id, chosenSize, 1);
+    });
+
+    actions.append(viewBtn, addBtn);
+    footer.append(priceStack, actions);
+
+    body.append(metaRow, title, tagline, ratingRow, sizesWrap, footer);
+    card.append(visual, body);
+    return card;
+  }
+
+  function renderEliteCategories() {
+    const grid = document.getElementById("eliteCategoriesGrid");
+    grid.replaceChildren();
+    for (const item of ELITE_CATEGORIES) {
+      const card = el("button", "elite-cat-card");
+      card.type = "button";
+      const thumbWrap = el("div", "elite-cat-thumb");
+      thumbWrap.appendChild(buildProductMedia({ name: item.category, imageUrl: item.imageUrl, garmentType: item.type, colorHex: item.color, accentHex: item.accent }, 68));
+      card.appendChild(thumbWrap);
+      card.appendChild(el("span", "elite-cat-title", item.category));
+      card.appendChild(el("span", "elite-cat-sub", item.sub));
+      card.addEventListener("click", () => {
+        setCategoryFilter(item.category);
+        navigateTo("/products");
+      });
+      grid.appendChild(card);
+    }
+  }
+
+  function renderBrandsSections() {
+    const homeGrid = document.getElementById("homeBrandDirectory");
+    const pageGrid = document.getElementById("brandsDirectoryGrid");
+    const contactList = document.getElementById("contactPartnerLinks");
+
+    homeGrid.replaceChildren();
+    pageGrid.replaceChildren();
+    contactList.replaceChildren();
+
+    for (const b of BRAND_CATALOG) {
+      const count = state.allProducts.filter((p) => p.brandLine === b.name).length;
+
+      // Full Brands Page Card
+      const card = el("article", "brand-dir-card glass-panel");
+      const top = el("div");
+      top.appendChild(el("span", "brand-chip", `${count} styles in store`));
+      top.appendChild(el("h3", "", b.name));
+      top.appendChild(el("p", "muted-sub", b.tagline));
+      top.appendChild(el("p", "", b.description));
+
+      const actions = el("div", "brand-dir-actions");
+      const shopBtn = el("button", "btn-espresso btn-sm", `Shop ${b.name}`);
+      shopBtn.type = "button";
+      shopBtn.addEventListener("click", () => {
+        setBrandFilter(b.name);
+        navigateTo("/products");
+      });
+      actions.append(shopBtn, externalLink(b.url, `Official: ${b.siteLabel} ↗`));
+      card.append(top, actions);
+      pageGrid.appendChild(card);
+
+      // Compact Home Card
+      const hCard = el("article", "brand-dir-card glass-panel");
+      const hTop = el("div");
+      hTop.appendChild(el("h3", "", b.name));
+      hTop.appendChild(el("p", "", b.tagline));
+      const hActions = el("div", "brand-dir-actions");
+      const hShopBtn = el("button", "btn-camel btn-sm", `${count} Pieces`);
+      hShopBtn.type = "button";
+      hShopBtn.addEventListener("click", () => {
+        setBrandFilter(b.name);
+        navigateTo("/products");
+      });
+      hActions.append(hShopBtn, externalLink(b.url, `${b.siteLabel} ↗`));
+      hCard.append(hTop, hActions);
+      homeGrid.appendChild(hCard);
+
+      // Contact Page Partner URLs
+      contactList.appendChild(externalLink(b.url, `${b.name} — ${b.url} ↗`));
+    }
+  }
+
+  function renderBlogGrids() {
+    for (const id of ["homeBlogGrid", "blogPageGrid"]) {
+      const grid = document.getElementById(id);
+      grid.replaceChildren();
+      for (const post of BLOG_POSTS) {
+        const card = el("article", "blog-card glass-panel");
+        card.appendChild(el("span", "cat-chip", post.tag));
+        card.appendChild(el("h3", "", post.title));
+        card.appendChild(el("p", "drawer-sub", post.meta));
+        card.appendChild(el("p", "", post.body));
+        grid.appendChild(card);
+      }
+    }
+  }
+
+  function renderFaqList() {
+    const list = document.getElementById("faqList");
+    list.replaceChildren();
+    FAQ_ITEMS.forEach((item, idx) => {
+      const details = el("details", "faq-item glass-panel");
+      if (idx === 0) details.open = true;
+      details.appendChild(el("summary", "", item.q));
+      details.appendChild(el("p", "", item.a));
+      list.appendChild(details);
+    });
+  }
+
+  function renderShowcaseColumns() {
+    const groups = {
+      trending: document.getElementById("trendingColumn"),
+      recent: document.getElementById("recentColumn"),
+      featured: document.getElementById("featuredColumn"),
+    };
+    for (const [key, container] of Object.entries(groups)) {
+      container.replaceChildren();
+      for (const product of state.allProducts.filter((p) => p.sectionTag === key).slice(0, 4)) {
+        const row = el("button", "mini-product-row");
+        row.type = "button";
+        const thumb = el("div", "mini-thumb");
+        thumb.appendChild(buildProductMedia(product, 42));
+        const info = el("div");
+        info.appendChild(el("div", "mini-title", product.name));
+        const priceRow = el("div", "mini-price-row");
+        priceRow.appendChild(el("strong", "card-price", formatMoney(product.priceCents)));
+        if (product.mrpCents) priceRow.appendChild(el("span", "mrp-price", formatMoney(product.mrpCents)));
+        info.appendChild(priceRow);
+        row.append(thumb, info);
+        row.addEventListener("click", () => navigateTo(`/product/${product.slug}`));
+        container.appendChild(row);
+      }
+    }
+
+    const homeFeatured = document.getElementById("homeFeaturedGrid");
+    homeFeatured.replaceChildren();
+    for (const p of state.allProducts.filter((item) => item.featured).slice(0, 8)) {
+      homeFeatured.appendChild(createProductCard(p));
+    }
+  }
+
+  function renderTrendingPage() {
+    const grid = document.getElementById("trendingPageGrid");
+    grid.replaceChildren();
+    const list = state.allProducts.filter((p) => p.sectionTag === state.trendingSection);
+    for (const p of list) {
+      grid.appendChild(createProductCard(p));
+    }
+  }
+
+  async function renderProductDetailPage(slug) {
+    const box = document.getElementById("productDetailContainer");
+    const relGrid = document.getElementById("relatedProductsGrid");
+    box.replaceChildren(el("p", "drawer-sub", "Loading product details..."));
+    relGrid.replaceChildren();
+
+    try {
+      const data = await apiRequest(`/api/products/${encodeURIComponent(slug)}`);
+      const product = data.product;
+      const brandInfo = BRAND_URL_MAP.get(product.brandLine);
+      let chosenSize = state.selectedSizes.get(product.id) || product.sizes[0] || "M";
+
+      box.replaceChildren();
+      const crumb = el("div", "detail-breadcrumb");
+      const homeA = el("a", "", "Home");
+      homeA.href = "#/";
+      const shopA = el("a", "", product.category);
+      shopA.href = "#/products";
+      crumb.append(homeA, el("span", "", "/"), shopA, el("span", "", `/ ${product.name}`));
+      box.appendChild(crumb);
+
+      const layout = el("div", "modal-product-layout");
+      const stage = el("div", "modal-garment-stage");
+      stage.appendChild(buildProductMedia(product, 240));
+
+      const info = el("div", "modal-product-info");
+      const row = el("div", "modal-eyebrow-row");
+      row.append(el("span", "brand-chip", product.brandLine), el("span", "cat-chip", product.category));
+      if (brandInfo) row.appendChild(externalLink(brandInfo.url, `Visit ${brandInfo.siteLabel} ↗`));
+
+      const ratingLine = el("div", "rating-row");
+      ratingLine.append(
+        el("span", "rating-pill", `${(product.rating || 4.5).toFixed(1)} ★`),
+        el("span", "reviews-count", `${Number(product.reviewsCount || 120).toLocaleString("en-IN")} verified ratings`)
+      );
+
+      const priceRow = el("div", "modal-price-row");
+      priceRow.appendChild(el("strong", "modal-price", formatMoney(product.priceCents)));
+      if (product.mrpCents) priceRow.appendChild(el("span", "mrp-price", formatMoney(product.mrpCents)));
+      if (product.discountPct > 0) priceRow.appendChild(el("span", "discount-pct", `${product.discountPct}% off`));
+      priceRow.appendChild(el("span", "stock-pill", product.stock > 0 ? `${product.stock} in stock` : "Out of stock"));
+
+      const trustRow = el("div", "trust-badges-row");
+      trustRow.append(
+        el("span", "trust-badge-chip", product.priceCents >= 150000 ? "✓ Free Express Delivery" : "✓ Fast Delivery (Rs.99)"),
+        el("span", "trust-badge-chip", "✓ Cash on Delivery"),
+        el("span", "trust-badge-chip", "✓ 7-Day Easy Exchange")
+      );
+
+      const colorRow = el("div", "modal-color-row");
+      const dot = el("span", "color-swatch");
+      dot.style.backgroundColor = product.colorHex;
+      colorRow.append(dot, el("span", "", `Shade: ${product.colorName}`));
+
+      const sizeBlock = el("div", "modal-size-block");
+      sizeBlock.appendChild(el("span", "field-label", "Select Size"));
+      const sizePills = el("div", "size-pills");
+      for (const sz of product.sizes) {
+        const btn = el("button", sz === chosenSize ? "size-pill is-selected" : "size-pill", sz);
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", sz === chosenSize ? "true" : "false");
+        btn.addEventListener("click", () => {
+          chosenSize = sz;
+          state.selectedSizes.set(product.id, sz);
+          for (const sib of sizePills.children) {
+            const act = sib.textContent === sz;
+            sib.classList.toggle("is-selected", act);
+            sib.setAttribute("aria-pressed", act ? "true" : "false");
+          }
+        });
+        sizePills.appendChild(btn);
+      }
+      sizeBlock.appendChild(sizePills);
+
+      const addBtn = el("button", "btn-espresso btn-lg full-width", product.stock > 0 ? "Add to Cart" : "Out of Stock");
+      addBtn.type = "button";
+      addBtn.disabled = product.stock <= 0;
+      addBtn.addEventListener("click", () => addToCart(product.id, chosenSize, 1));
+
+      info.append(
+        row,
+        el("h1", "", product.name),
+        el("p", "modal-tagline", product.tagline),
+        ratingLine,
+        priceRow,
+        trustRow,
+        el("p", "modal-desc", product.description),
+        colorRow,
+        sizeBlock,
+        addBtn
+      );
+      layout.append(stage, info);
+      box.appendChild(layout);
+
+      const related = state.allProducts
+        .filter((p) => p.id !== product.id && (p.brandLine === product.brandLine || p.category === product.category))
+        .slice(0, 4);
+      for (const rel of related) relGrid.appendChild(createProductCard(rel));
+    } catch (err) {
+      box.replaceChildren(el("p", "form-error", err.message));
+    }
+  }
+
+  function updateHeroPreview() {
+    const stage = document.getElementById("heroGarmentPreview");
+    const item = state.allProducts[0] || state.products[0];
+    if (!stage || !item) return;
+    stage.replaceChildren(buildProductMedia(item, 182));
+    document.getElementById("heroPreviewBrand").textContent = item.brandLine;
+    document.getElementById("heroPreviewTitle").textContent = item.name;
+    document.getElementById("heroPreviewSub").textContent = `${item.category} · ${item.colorName}`;
+    document.getElementById("heroPreviewPrice").textContent = formatMoney(item.priceCents);
+  }
+
+  function setCategoryFilter(category) {
+    state.selectedCategory = category;
+    document.querySelectorAll(".cat-pill").forEach((p) => {
+      const active = p.dataset.category === category;
+      p.classList.toggle("is-active", active);
+      p.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    loadProducts().catch((e) => showToast(e.message, true));
+  }
+
+  function setBrandFilter(brand) {
+    state.selectedBrand = brand;
+    document.querySelectorAll(".brand-pill").forEach((p) => {
+      const active = p.dataset.brand === brand;
+      p.classList.toggle("is-active", active);
+      p.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    loadProducts().catch((e) => showToast(e.message, true));
+  }
+
+  async function loadProducts() {
+    const params = new URLSearchParams();
+    if (state.selectedCategory !== "All") params.set("category", state.selectedCategory);
+    if (state.selectedBrand !== "All") params.set("brand", state.selectedBrand);
+    if (state.searchQuery.trim()) params.set("q", state.searchQuery.trim());
+    if (state.featuredOnly) params.set("featured", "1");
+    if (state.maxPriceRupees < 6000) params.set("maxPrice", String(state.maxPriceRupees * 100));
+    params.set("sort", state.sortBy);
+
+    const data = await apiRequest(`/api/products?${params.toString()}`);
+    state.products = data.products || [];
+    if (
+      state.allProducts.length === 0 &&
+      state.selectedCategory === "All" &&
+      state.selectedBrand === "All" &&
+      !state.searchQuery.trim() &&
+      !state.featuredOnly &&
+      state.maxPriceRupees >= 6000
+    ) {
+      state.allProducts = state.products.slice();
+      renderBrandsSections();
+      renderShowcaseColumns();
+      renderRunwayStage();
+      renderClothingRail();
+      if (state.route === "/trending") renderTrendingPage();
+    }
+    renderProducts();
+    updateHeroPreview();
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById("productGrid");
+    const emptyState = document.getElementById("emptyState");
+    const meta = document.getElementById("resultsMeta");
+    const readout = document.getElementById("activeFilterReadout");
+
+    grid.replaceChildren();
+    meta.textContent = `${state.products.length} ${state.products.length === 1 ? "item" : "items"}`;
+    readout.textContent = `${state.selectedCategory === "All" ? "All Categories" : state.selectedCategory} · ${state.selectedBrand === "All" ? "All Brands" : state.selectedBrand}`;
+
+    if (state.products.length === 0) {
+      emptyState.classList.remove("is-hidden");
+      return;
+    }
+    emptyState.classList.add("is-hidden");
+    for (const product of state.products) {
+      grid.appendChild(createProductCard(product));
+    }
+  }
+
+  function toggleWishlist(productId) {
+    if (state.wishlist.has(productId)) {
+      state.wishlist.delete(productId);
+      showToast("Removed from Wishlist");
+    } else {
+      state.wishlist.add(productId);
+      showToast("Saved to Wishlist");
+    }
+    document.getElementById("wishlistCountBadge").textContent = String(state.wishlist.size);
+    renderProducts();
+  }
+
+  function toggleCompare(productId) {
+    if (state.compare.has(productId)) {
+      state.compare.delete(productId);
+      showToast("Removed from Compare");
+    } else if (state.compare.size >= 4) {
+      showToast("Compare up to 4 garments at a time", true);
+      return;
+    } else {
+      state.compare.add(productId);
+      showToast("Added to Compare");
+    }
+    document.getElementById("compareCountBadge").textContent = String(state.compare.size);
+    renderProducts();
+  }
+
+  function openListModal(mode) {
+    const title = document.getElementById("listModalTitle");
+    const body = document.getElementById("listModalBody");
+    body.replaceChildren();
+    const ids = mode === "wishlist" ? state.wishlist : state.compare;
+    title.textContent = mode === "wishlist" ? `Your Wishlist (${ids.size})` : `Compare Garments (${ids.size})`;
+
+    const items = state.allProducts.filter((p) => ids.has(p.id));
+    if (items.length === 0) {
+      body.appendChild(el("p", "drawer-sub", `No items in ${mode} yet.`));
+    } else {
+      for (const p of items) {
+        const row = el("div", "order-card");
+        const top = el("div", "order-card-top");
+        top.append(el("span", "", `${p.brandLine} — ${p.name}`), el("span", "", formatMoney(p.priceCents)));
+        row.append(top, el("div", "drawer-sub", `${p.category} · ${p.colorName} · ${p.tagline}`));
+        const btn = el("button", "btn-espresso btn-sm", "View Product");
+        btn.type = "button";
+        btn.addEventListener("click", () => {
+          document.getElementById("listModalBackdrop").classList.add("is-hidden");
+        document.getElementById("outfitModalBackdrop").classList.add("is-hidden");
+          navigateTo(`/product/${p.slug}`);
+        });
+        row.appendChild(btn);
+        body.appendChild(row);
+      }
+    }
+    document.getElementById("listModalBackdrop").classList.remove("is-hidden");
+  }
+
+  function openProductModal(product) {
+    state.activeModalProduct = product;
+    state.activeModalSize = state.selectedSizes.get(product.id) || product.sizes[0] || "M";
+
+    document.getElementById("modalGarmentStage").replaceChildren(
+      buildProductMedia(product, 210)
+    );
+    document.getElementById("modalProductBrand").textContent = product.brandLine;
+    document.getElementById("modalProductCategory").textContent = product.category;
+    document.getElementById("modalProductTitle").textContent = product.name;
+    document.getElementById("modalProductTagline").textContent = product.tagline;
+    document.getElementById("modalProductPrice").textContent = formatMoney(product.priceCents);
+    document.getElementById("modalProductMrp").textContent = product.mrpCents ? formatMoney(product.mrpCents) : "";
+    document.getElementById("modalProductStock").textContent =
+      product.stock > 0 ? `${product.stock} available` : "Out of stock";
+    document.getElementById("modalProductDesc").textContent = product.description;
+    document.getElementById("modalFullPageLink").href = `#/product/${product.slug}`;
+
+    document.getElementById("modalColorDot").style.backgroundColor = product.colorHex;
+    document.getElementById("modalColorName").textContent = product.colorName;
+
+    const sizeWrap = document.getElementById("modalSizeButtons");
+    sizeWrap.replaceChildren();
+    for (const size of product.sizes) {
+      const btn = el("button", size === state.activeModalSize ? "size-pill is-selected" : "size-pill", size);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", size === state.activeModalSize ? "true" : "false");
+      btn.addEventListener("click", () => {
+        state.activeModalSize = size;
+        state.selectedSizes.set(product.id, size);
+        for (const sibling of sizeWrap.children) {
+          const active = sibling.textContent === size;
+          sibling.classList.toggle("is-selected", active);
+          sibling.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      });
+      sizeWrap.appendChild(btn);
+    }
+
+    const addBtn = document.getElementById("modalAddToBagBtn");
+    addBtn.disabled = product.stock <= 0;
+    addBtn.textContent = product.stock > 0 ? "Add to Cart" : "Out of Stock";
+
+    document.getElementById("productModalBackdrop").classList.remove("is-hidden");
+  }
+
+  function closeProductModal() {
+    document.getElementById("productModalBackdrop").classList.add("is-hidden");
+    state.activeModalProduct = null;
+    state.modalSpinning = false;
+    document.getElementById("modalGarmentStage").classList.remove("is-spinning");
+    document.getElementById("modalSpin3dBtn").setAttribute("aria-pressed", "false");
+  }
+
+  function stepModalProduct(delta) {
+    if (!state.activeModalProduct || state.allProducts.length === 0) return;
+    const list = state.products.length > 0 ? state.products : state.allProducts;
+    const idx = list.findIndex((p) => p.id === state.activeModalProduct.id);
+    const nextIdx = (idx + delta + list.length) % list.length;
+    openProductModal(list[nextIdx]);
+  }
+
+  /* ==================== REEL SHOWROOM: CURTAIN, 3D RUNWAY, RAIL & OUTFIT BUILDER ==================== */
+  function dismissCurtain() {
+    const overlay = document.getElementById("curtainOverlay");
+    if (!overlay) return;
+    overlay.classList.add("is-parting");
+    window.setTimeout(() => {
+      overlay.classList.add("is-hidden");
+    }, 1150);
+  }
+
+  function playCurtainReveal(forceReplay = false) {
+    const overlay = document.getElementById("curtainOverlay");
+    if (!overlay) return;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced && !forceReplay) {
+      overlay.classList.add("is-hidden");
+      return;
+    }
+    if (!forceReplay && window.sessionStorage.getItem("sp_curtain_seen") === "1") {
+      overlay.classList.add("is-hidden");
+      return;
+    }
+    window.sessionStorage.setItem("sp_curtain_seen", "1");
+    overlay.classList.remove("is-hidden", "is-parting");
+    window.setTimeout(dismissCurtain, 650);
+  }
+
+  function getRunwayLooks() {
+    const featured = state.allProducts.filter((p) => p.featured);
+    return (featured.length >= 6 ? featured : state.allProducts).slice(0, 6);
+  }
+
+  function renderRunwayStage() {
+    const looks = getRunwayLooks();
+    if (looks.length === 0) return;
+    const idx = ((state.runwayIndex % looks.length) + looks.length) % looks.length;
+    state.runwayIndex = idx;
+    const product = looks[idx];
+
+    document.getElementById("runwayLookCounter").textContent =
+      `LOOK ${String(idx + 1).padStart(2, "0")} / ${String(looks.length).padStart(2, "0")}`;
+
+    const mediaBox = document.getElementById("runwayStageMedia");
+    mediaBox.style.transform = "";
+    mediaBox.replaceChildren(buildProductMedia(product, 240));
+
+    document.getElementById("runwayItemBrand").textContent = product.brandLine;
+    document.getElementById("runwayItemName").textContent = product.name;
+    document.getElementById("runwayItemPrice").textContent = formatMoney(product.priceCents);
+    document.getElementById("runwayItemMrp").textContent = product.mrpCents ? formatMoney(product.mrpCents) : "";
+
+    const sizesWrap = document.getElementById("runwaySizePills");
+    sizesWrap.replaceChildren();
+    state.runwaySize = state.selectedSizes.get(product.id) || product.sizes[0] || "M";
+    for (const sz of product.sizes) {
+      const btn = el("button", sz === state.runwaySize ? "size-pill is-selected" : "size-pill", sz);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", sz === state.runwaySize ? "true" : "false");
+      btn.addEventListener("click", () => {
+        state.runwaySize = sz;
+        state.selectedSizes.set(product.id, sz);
+        for (const sib of sizesWrap.children) {
+          const active = sib.textContent === sz;
+          sib.classList.toggle("is-selected", active);
+          sib.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      });
+      sizesWrap.appendChild(btn);
+    }
+  }
+
+  function renderClothingRail() {
+    const track = document.getElementById("clothingRailTrack");
+    if (!track) return;
+    track.replaceChildren();
+    const railItems = state.allProducts.slice(0, 12);
+    document.getElementById("railCountBadge").textContent = `${railItems.length} Hanging`;
+
+    for (const product of railItems) {
+      const hanger = el("button", "rail-hanger-card");
+      hanger.type = "button";
+      hanger.setAttribute("aria-label", `Inspect ${product.name} on clothing rail`);
+      hanger.appendChild(el("span", "hanger-hook"));
+      hanger.appendChild(el("span", "hanger-bar"));
+
+      const box = el("div", "hanger-garment-box");
+      const thumb = el("div", "hanger-thumb");
+      thumb.appendChild(buildProductMedia(product, 140));
+      box.appendChild(thumb);
+      box.appendChild(el("span", "brand-chip", product.brandLine));
+      box.appendChild(el("strong", "mini-title", product.name));
+      box.appendChild(el("span", "card-price", formatMoney(product.priceCents)));
+
+      hanger.appendChild(box);
+      hanger.addEventListener("click", () => openProductModal(product));
+      track.appendChild(hanger);
+    }
+  }
+
+  function getOutfitPools() {
+    const tops = state.allProducts.filter((p) =>
+      ["Women Ethnic", "Women Western", "Men Formal & Casual", "Men Traditional"].includes(p.category)
+    );
+    const bottoms = state.allProducts.filter((p) =>
+      ["Denim & Bottoms", "Active & Inners"].includes(p.category)
+    );
+    const acc = state.allProducts.filter((p) => p.category === "Accessories");
+    return {
+      top: tops.length ? tops : state.allProducts,
+      bottom: bottoms.length ? bottoms : state.allProducts,
+      acc: acc.length ? acc : state.allProducts,
+    };
+  }
+
+  function renderOutfitBuilder() {
+    const pools = getOutfitPools();
+    const topItem = pools.top[((state.outfitIndexes.top % pools.top.length) + pools.top.length) % pools.top.length];
+    const bottomItem = pools.bottom[((state.outfitIndexes.bottom % pools.bottom.length) + pools.bottom.length) % pools.bottom.length];
+    const accItem = pools.acc[((state.outfitIndexes.acc % pools.acc.length) + pools.acc.length) % pools.acc.length];
+
+    if (!topItem || !bottomItem || !accItem) return;
+
+    document.getElementById("outfitSlotTop").replaceChildren(buildProductMedia(topItem, 130));
+    document.getElementById("outfitTopTitle").textContent = topItem.name;
+    document.getElementById("outfitTopPrice").textContent = formatMoney(topItem.priceCents);
+
+    document.getElementById("outfitSlotBottom").replaceChildren(buildProductMedia(bottomItem, 130));
+    document.getElementById("outfitBottomTitle").textContent = bottomItem.name;
+    document.getElementById("outfitBottomPrice").textContent = formatMoney(bottomItem.priceCents);
+
+    document.getElementById("outfitSlotAcc").replaceChildren(buildProductMedia(accItem, 130));
+    document.getElementById("outfitAccTitle").textContent = accItem.name;
+    document.getElementById("outfitAccPrice").textContent = formatMoney(accItem.priceCents);
+
+    const total = topItem.priceCents + bottomItem.priceCents + accItem.priceCents;
+    document.getElementById("outfitTotalPrice").textContent = formatMoney(total);
+  }
+
+  function attach3dDragTilt(viewportEl, innerSelector) {
+    if (!viewportEl) return;
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    viewportEl.addEventListener("pointerdown", (ev) => {
+      dragging = true;
+      startX = ev.clientX;
+      startY = ev.clientY;
+    });
+    window.addEventListener("pointermove", (ev) => {
+      if (!dragging) return;
+      const target = innerSelector ? viewportEl.querySelector(innerSelector) : viewportEl.firstElementChild;
+      if (!target) return;
+      const dx = Math.max(-28, Math.min(28, (ev.clientX - startX) * 0.25));
+      const dy = Math.max(-16, Math.min(16, (startY - ev.clientY) * 0.15));
+      target.style.transform = `rotateY(${dx}deg) rotateX(${dy}deg) scale(1.03)`;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      const target = innerSelector ? viewportEl.querySelector(innerSelector) : viewportEl.firstElementChild;
+      if (target) target.style.transform = "";
+    });
+  }
+
+  async function initSessionAndCart() {
+    const authData = await apiRequest("/api/auth/me");
+    state.user = authData.user || null;
+    updateAccountButton();
+    await refreshCart();
+  }
+
+  function updateAccountButton() {
+    document.getElementById("accountBtnLabel").textContent =
+      state.user ? (state.user.fullName.split(/\s+/)[0] || "Account") : "Account";
+  }
+
+  async function refreshCart() {
+    state.cart = await apiRequest("/api/cart");
+    renderCart();
+  }
+
+  async function addToCart(productId, size, quantity) {
+    try {
+      state.cart = await apiRequest("/api/cart/items", { method: "POST", body: { productId, size, quantity } });
+      renderCart();
+      showToast("Added to your Style Points cart");
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  }
+
+  async function updateCartQty(itemId, quantity) {
+    try {
+      state.cart = await apiRequest(`/api/cart/items/${itemId}`, { method: "PATCH", body: { quantity } });
+      renderCart();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  }
+
+  async function removeCartItem(itemId) {
+    try {
+      state.cart = await apiRequest(`/api/cart/items/${itemId}`, { method: "DELETE" });
+      renderCart();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  }
+
+  function renderCart() {
+    const cart = state.cart;
+    document.getElementById("cartCountBadge").textContent = String(cart.itemCount || 0);
+    document.getElementById("cartSubtotal").textContent = formatMoney(cart.subtotalCents);
+    document.getElementById("cartShipping").textContent =
+      cart.subtotalCents === 0 ? "Rs.0.00" : cart.shippingCents === 0 ? "Free" : formatMoney(cart.shippingCents);
+    document.getElementById("cartTax").textContent = formatMoney(cart.taxCents);
+    document.getElementById("cartTotal").textContent = formatMoney(cart.totalCents);
+    document.getElementById("checkoutTotalAmount").textContent = formatMoney(cart.totalCents);
+
+    const threshold = 150000;
+    const progressPct = Math.min(100, Math.round(((cart.subtotalCents || 0) / threshold) * 100));
+    document.getElementById("shippingBarFill").style.width = `${progressPct}%`;
+    const remaining = Math.max(0, threshold - (cart.subtotalCents || 0));
+    document.getElementById("shippingProgressText").textContent =
+      remaining === 0 && cart.subtotalCents > 0
+        ? "Complimentary express shipping unlocked"
+        : `${formatMoney(remaining)} away from free express shipping`;
+
+    const container = document.getElementById("cartItemsContainer");
+    container.replaceChildren();
+    document.getElementById("openCheckoutBtn").disabled = !cart.items || cart.items.length === 0;
+
+    const bagStack = document.getElementById("bagPackedItems");
+    if (bagStack) {
+      bagStack.replaceChildren();
+      for (const item of (cart.items || []).slice(0, 4)) {
+        const peek = el("div", "bag-peek-thumb");
+        peek.appendChild(buildProductMedia(item, 40));
+        bagStack.appendChild(peek);
+      }
+    }
+
+    if (!cart.items || cart.items.length === 0) {
+      container.appendChild(el("p", "drawer-sub", "Your cart is currently empty."));
+      return;
+    }
+
+    for (const item of cart.items) {
+      const card = el("div", "cart-item-card");
+      const thumb = el("div", "cart-thumb");
+      thumb.appendChild(buildProductMedia(item, 42));
+
+      const info = el("div");
+      info.appendChild(el("div", "cart-item-title", item.name));
+      info.appendChild(el("div", "cart-item-meta", `Size ${item.size} · ${formatMoney(item.priceCents)}`));
+
+      const qtyRow = el("div", "qty-controls");
+      const decBtn = el("button", "qty-btn", "−");
+      decBtn.type = "button";
+      decBtn.addEventListener("click", () => (item.quantity <= 1 ? removeCartItem(item.id) : updateCartQty(item.id, item.quantity - 1)));
+      const incBtn = el("button", "qty-btn", "+");
+      incBtn.type = "button";
+      incBtn.addEventListener("click", () => updateCartQty(item.id, item.quantity + 1));
+      qtyRow.append(decBtn, el("span", "", String(item.quantity)), incBtn);
+      info.appendChild(qtyRow);
+
+      const rightCol = el("div");
+      rightCol.appendChild(el("div", "cart-item-title", formatMoney(item.lineTotalCents)));
+      const rmBtn = el("button", "remove-btn", "Remove");
+      rmBtn.type = "button";
+      rmBtn.addEventListener("click", () => removeCartItem(item.id));
+      rightCol.appendChild(rmBtn);
+
+      card.append(thumb, info, rightCol);
+      container.appendChild(card);
+    }
+  }
+
+  async function openAccountModal() {
+    const backdrop = document.getElementById("accountModalBackdrop");
+    const authSec = document.getElementById("authSection");
+    const profSec = document.getElementById("profileSection");
+    if (state.user) {
+      authSec.classList.add("is-hidden");
+      profSec.classList.remove("is-hidden");
+      document.getElementById("profileName").textContent = state.user.fullName;
+      document.getElementById("profileEmail").textContent = state.user.email;
+      await loadUserOrders();
+    } else {
+      profSec.classList.add("is-hidden");
+      authSec.classList.remove("is-hidden");
+    }
+    backdrop.classList.remove("is-hidden");
+  }
+
+  async function loadUserOrders() {
+    const list = document.getElementById("ordersList");
+    list.replaceChildren(el("p", "drawer-sub", "Loading orders..."));
+    try {
+      const data = await apiRequest("/api/orders");
+      list.replaceChildren();
+      if (!data.orders || data.orders.length === 0) {
+        list.appendChild(el("p", "drawer-sub", "No orders placed yet."));
+        return;
+      }
+      for (const order of data.orders) {
+        const card = el("div", "order-card");
+        const top = el("div", "order-card-top");
+        top.append(el("span", "", order.orderNumber), el("span", "", formatMoney(order.totalCents)));
+        const itemsSummary = order.items.map((it) => `${it.quantity}× ${it.productName} (${it.size})`).join(", ");
+        card.append(top, el("div", "drawer-sub", `${order.status.toUpperCase()} · ${itemsSummary}`));
+        list.appendChild(card);
+      }
+    } catch (err) {
+      list.replaceChildren(el("p", "form-error", err.message));
+    }
+  }
+
+  function resetAllFilters() {
+    state.selectedCategory = "All";
+    state.selectedBrand = "All";
+    state.searchQuery = "";
+    state.featuredOnly = false;
+    state.maxPriceRupees = 6000;
+    state.sortBy = "featured";
+    document.getElementById("searchInput").value = "";
+    document.getElementById("featuredOnlyToggle").checked = false;
+    document.getElementById("maxPriceRange").value = "6000";
+    document.getElementById("maxPriceLabel").textContent = "Rs.6,000.00";
+    document.getElementById("sortSelect").value = "featured";
+    setBrandFilter("All");
+    setCategoryFilter("All");
+  }
+
+  function wireEvents() {
+    window.addEventListener("hashchange", renderActivePage);
+
+    const browseBtn = document.getElementById("browseCategoriesBtn");
+    const catDropdown = document.getElementById("categoriesDropdown");
+    browseBtn.addEventListener("click", () => {
+      const open = catDropdown.classList.toggle("is-hidden");
+      browseBtn.setAttribute("aria-expanded", open ? "false" : "true");
+    });
+
+    document.querySelectorAll(".mega-cat-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        catDropdown.classList.add("is-hidden");
+        browseBtn.setAttribute("aria-expanded", "false");
+        setCategoryFilter(btn.dataset.category || "All");
+        navigateTo("/products");
+      });
+    });
+
+    document.addEventListener("click", (ev) => {
+      if (!browseBtn.contains(ev.target) && !catDropdown.contains(ev.target)) {
+        catDropdown.classList.add("is-hidden");
+        browseBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.querySelectorAll(".cat-pill").forEach((btn) => {
+      btn.addEventListener("click", () => setCategoryFilter(btn.dataset.category || "All"));
+    });
+    document.querySelectorAll(".brand-pill").forEach((btn) => {
+      btn.addEventListener("click", () => setBrandFilter(btn.dataset.brand || "All"));
+    });
+    document.querySelectorAll("[data-jump-category]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setCategoryFilter(btn.dataset.jumpCategory || "All");
+        navigateTo("/products");
+      });
+    });
+
+    document.querySelectorAll("[data-section-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-section-tab]").forEach((t) => t.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        state.trendingSection = btn.dataset.sectionTab || "trending";
+        renderTrendingPage();
+      });
+    });
+
+    let searchTimer = null;
+    document.getElementById("searchInput").addEventListener("input", (ev) => {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(() => {
+        state.searchQuery = ev.target.value;
+        loadProducts().catch((e) => showToast(e.message, true));
+        if (state.searchQuery.trim() && state.route !== "/products") {
+          navigateTo("/products");
+        }
+      }, 240);
+    });
+
+    document.getElementById("maxPriceRange").addEventListener("input", (ev) => {
+      state.maxPriceRupees = Number(ev.target.value || 6000);
+      document.getElementById("maxPriceLabel").textContent = formatMoney(state.maxPriceRupees * 100);
+      loadProducts().catch((e) => showToast(e.message, true));
+    });
+
+    document.getElementById("featuredOnlyToggle").addEventListener("change", (ev) => {
+      state.featuredOnly = Boolean(ev.target.checked);
+      loadProducts().catch((e) => showToast(e.message, true));
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (ev) => {
+      state.sortBy = ev.target.value;
+      loadProducts().catch((e) => showToast(e.message, true));
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+    document.getElementById("sidebarResetBtn").addEventListener("click", resetAllFilters);
+
+    document.getElementById("closeProductModal").addEventListener("click", closeProductModal);
+    document.getElementById("modalPrevProductBtn").addEventListener("click", () => stepModalProduct(-1));
+    document.getElementById("modalNextProductBtn").addEventListener("click", () => stepModalProduct(1));
+    document.getElementById("modalSpin3dBtn").addEventListener("click", (ev) => {
+      state.modalSpinning = !state.modalSpinning;
+      document.getElementById("modalGarmentStage").classList.toggle("is-spinning", state.modalSpinning);
+      ev.currentTarget.setAttribute("aria-pressed", state.modalSpinning ? "true" : "false");
+    });
+    attach3dDragTilt(document.getElementById("modalGarmentStage"), null);
+
+    // Curtain, 3D Runway Showcase & Clothing Rail
+    document.getElementById("skipCurtainBtn").addEventListener("click", dismissCurtain);
+    document.getElementById("replayCurtainBtn").addEventListener("click", () => playCurtainReveal(true));
+
+    document.getElementById("tabRunwayMode").addEventListener("click", () => {
+      document.getElementById("tabRunwayMode").classList.add("is-active");
+      document.getElementById("tabRunwayMode").setAttribute("aria-selected", "true");
+      document.getElementById("tabRailMode").classList.remove("is-active");
+      document.getElementById("tabRailMode").setAttribute("aria-selected", "false");
+      document.getElementById("runwayModePanel").classList.remove("is-hidden");
+      document.getElementById("railModePanel").classList.add("is-hidden");
+    });
+
+    document.getElementById("tabRailMode").addEventListener("click", () => {
+      document.getElementById("tabRailMode").classList.add("is-active");
+      document.getElementById("tabRailMode").setAttribute("aria-selected", "true");
+      document.getElementById("tabRunwayMode").classList.remove("is-active");
+      document.getElementById("tabRunwayMode").setAttribute("aria-selected", "false");
+      document.getElementById("railModePanel").classList.remove("is-hidden");
+      document.getElementById("runwayModePanel").classList.add("is-hidden");
+    });
+
+    document.getElementById("runwayPrevBtn").addEventListener("click", () => {
+      state.runwayIndex -= 1;
+      renderRunwayStage();
+    });
+    document.getElementById("runwayNextBtn").addEventListener("click", () => {
+      state.runwayIndex += 1;
+      renderRunwayStage();
+    });
+    document.getElementById("runwaySpinBtn").addEventListener("click", (ev) => {
+      state.runwaySpinning = !state.runwaySpinning;
+      document.getElementById("runway3dCard").classList.toggle("is-spinning", state.runwaySpinning);
+      ev.currentTarget.setAttribute("aria-pressed", state.runwaySpinning ? "true" : "false");
+    });
+    document.getElementById("runwayPlayBtn").addEventListener("click", (ev) => {
+      if (state.runwayAutoTimer) {
+        window.clearInterval(state.runwayAutoTimer);
+        state.runwayAutoTimer = null;
+        ev.currentTarget.textContent = "▶";
+        ev.currentTarget.setAttribute("aria-pressed", "false");
+      } else {
+        ev.currentTarget.textContent = "❚❚";
+        ev.currentTarget.setAttribute("aria-pressed", "true");
+        state.runwayAutoTimer = window.setInterval(() => {
+          state.runwayIndex += 1;
+          renderRunwayStage();
+        }, 3200);
+      }
+    });
+    document.getElementById("runwayAddBagBtn").addEventListener("click", async () => {
+      const looks = getRunwayLooks();
+      const current = looks[state.runwayIndex];
+      if (current) {
+        await addToCart(current.id, state.runwaySize || current.sizes[0], 1);
+      }
+    });
+    attach3dDragTilt(document.getElementById("runway3dCard"), ".runway-stage-media");
+
+    // 3D Outfit Studio Modal
+    document.getElementById("openOutfitBuilderBtn").addEventListener("click", () => {
+      renderOutfitBuilder();
+      document.getElementById("outfitModalBackdrop").classList.remove("is-hidden");
+    });
+    document.getElementById("closeOutfitModal").addEventListener("click", () => {
+      document.getElementById("outfitModalBackdrop").classList.add("is-hidden");
+    });
+    document.getElementById("outfitModalBackdrop").addEventListener("click", (ev) => {
+      if (ev.target === ev.currentTarget) ev.currentTarget.classList.add("is-hidden");
+    });
+    document.querySelectorAll("[data-outfit-prev]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const slot = btn.dataset.outfitPrev;
+        state.outfitIndexes[slot] = (state.outfitIndexes[slot] || 0) - 1;
+        renderOutfitBuilder();
+      });
+    });
+    document.querySelectorAll("[data-outfit-next]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const slot = btn.dataset.outfitNext;
+        state.outfitIndexes[slot] = (state.outfitIndexes[slot] || 0) + 1;
+        renderOutfitBuilder();
+      });
+    });
+    document.getElementById("addOutfitToBagBtn").addEventListener("click", async () => {
+      const pools = getOutfitPools();
+      const picks = [
+        pools.top[((state.outfitIndexes.top % pools.top.length) + pools.top.length) % pools.top.length],
+        pools.bottom[((state.outfitIndexes.bottom % pools.bottom.length) + pools.bottom.length) % pools.bottom.length],
+        pools.acc[((state.outfitIndexes.acc % pools.acc.length) + pools.acc.length) % pools.acc.length],
+      ];
+      for (const item of picks) {
+        if (item) await addToCart(item.id, item.sizes[0], 1);
+      }
+      document.getElementById("outfitModalBackdrop").classList.add("is-hidden");
+      document.getElementById("cartDrawerBackdrop").classList.remove("is-hidden");
+    });
+    document.getElementById("productModalBackdrop").addEventListener("click", (ev) => {
+      if (ev.target === ev.currentTarget) closeProductModal();
+    });
+    document.getElementById("modalFullPageLink").addEventListener("click", closeProductModal);
+    document.getElementById("modalAddToBagBtn").addEventListener("click", async () => {
+      if (!state.activeModalProduct) return;
+      await addToCart(state.activeModalProduct.id, state.activeModalSize, 1);
+      closeProductModal();
+      document.getElementById("cartDrawerBackdrop").classList.remove("is-hidden");
+    });
+
+    document.getElementById("cartBtn").addEventListener("click", () => {
+      document.getElementById("cartDrawerBackdrop").classList.remove("is-hidden");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      document.getElementById("cartDrawerBackdrop").classList.add("is-hidden");
+    });
+    document.getElementById("cartDrawerBackdrop").addEventListener("click", (ev) => {
+      if (ev.target === ev.currentTarget) ev.currentTarget.classList.add("is-hidden");
+    });
+
+    document.getElementById("openCheckoutBtn").addEventListener("click", () => {
+      document.getElementById("cartDrawerBackdrop").classList.add("is-hidden");
+      document.getElementById("checkoutFormSection").classList.remove("is-hidden");
+      document.getElementById("orderSuccessSection").classList.add("is-hidden");
+      document.getElementById("checkoutError").classList.add("is-hidden");
+      if (state.user) {
+        document.getElementById("chkName").value = state.user.fullName;
+        document.getElementById("chkEmail").value = state.user.email;
+      }
+      document.getElementById("checkoutModalBackdrop").classList.remove("is-hidden");
+    });
+
+    document.getElementById("wishlistBtn").addEventListener("click", () => openListModal("wishlist"));
+    document.getElementById("compareBtn").addEventListener("click", () => openListModal("compare"));
+    document.getElementById("closeListModal").addEventListener("click", () => {
+      document.getElementById("listModalBackdrop").classList.add("is-hidden");
+    });
+    document.getElementById("listModalBackdrop").addEventListener("click", (ev) => {
+      if (ev.target === ev.currentTarget) ev.currentTarget.classList.add("is-hidden");
+    });
+
+    document.getElementById("accountBtn").addEventListener("click", openAccountModal);
+    document.getElementById("closeAccountModal").addEventListener("click", () => {
+      document.getElementById("accountModalBackdrop").classList.add("is-hidden");
+    });
+    document.getElementById("accountModalBackdrop").addEventListener("click", (ev) => {
+      if (ev.target === ev.currentTarget) ev.currentTarget.classList.add("is-hidden");
+    });
+
+    document.getElementById("tabSignIn").addEventListener("click", () => {
+      document.getElementById("tabSignIn").classList.add("is-active");
+      document.getElementById("tabRegister").classList.remove("is-active");
+      document.getElementById("loginForm").classList.remove("is-hidden");
+      document.getElementById("registerForm").classList.add("is-hidden");
+    });
+    document.getElementById("tabRegister").addEventListener("click", () => {
+      document.getElementById("tabRegister").classList.add("is-active");
+      document.getElementById("tabSignIn").classList.remove("is-active");
+      document.getElementById("registerForm").classList.remove("is-hidden");
+      document.getElementById("loginForm").classList.add("is-hidden");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const errEl = document.getElementById("loginError");
+      errEl.classList.add("is-hidden");
+      try {
+        const data = await apiRequest("/api/auth/login", {
+          method: "POST",
+          body: {
+            email: document.getElementById("loginEmail").value,
+            password: document.getElementById("loginPassword").value,
+          },
+        });
+        state.user = data.user;
+        updateAccountButton();
+        await refreshCart();
+        document.getElementById("accountModalBackdrop").classList.add("is-hidden");
+        showToast(`Welcome back, ${data.user.fullName}`);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("is-hidden");
+      }
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const errEl = document.getElementById("registerError");
+      errEl.classList.add("is-hidden");
+      try {
+        const data = await apiRequest("/api/auth/register", {
+          method: "POST",
+          body: {
+            fullName: document.getElementById("regName").value,
+            email: document.getElementById("regEmail").value,
+            password: document.getElementById("regPassword").value,
+          },
+        });
+        state.user = data.user;
+        updateAccountButton();
+        await refreshCart();
+        document.getElementById("accountModalBackdrop").classList.add("is-hidden");
+        showToast(`Account created for ${data.user.fullName}`);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("is-hidden");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      try {
+        await apiRequest("/api/auth/logout", { method: "POST", body: {} });
+        state.user = null;
+        updateAccountButton();
+        await refreshCart();
+        document.getElementById("accountModalBackdrop").classList.add("is-hidden");
+        showToast("Signed out safely");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    document.getElementById("closeCheckoutModal").addEventListener("click", () => {
+      document.getElementById("checkoutModalBackdrop").classList.add("is-hidden");
+    });
+    document.getElementById("checkoutModalBackdrop").addEventListener("click", (ev) => {
+      if (ev.target === ev.currentTarget) ev.currentTarget.classList.add("is-hidden");
+    });
+    document.getElementById("continueShoppingBtn").addEventListener("click", () => {
+      document.getElementById("checkoutModalBackdrop").classList.add("is-hidden");
+    });
+
+    document.getElementById("checkoutForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const errEl = document.getElementById("checkoutError");
+      errEl.classList.add("is-hidden");
+      try {
+        const data = await apiRequest("/api/orders", {
+          method: "POST",
+          body: {
+            customerName: document.getElementById("chkName").value,
+            customerEmail: document.getElementById("chkEmail").value,
+            shippingAddress: document.getElementById("chkAddress").value,
+            city: document.getElementById("chkCity").value,
+            postalCode: document.getElementById("chkPostal").value,
+          },
+        });
+        const order = data.order;
+        document.getElementById("checkoutFormSection").classList.add("is-hidden");
+        document.getElementById("orderSuccessSection").classList.remove("is-hidden");
+        document.getElementById("orderSuccessNumber").textContent = `Order ${order.orderNumber} · Total ${formatMoney(order.totalCents)}`;
+
+        const receipt = document.getElementById("orderSuccessItems");
+        receipt.replaceChildren();
+        for (const item of order.items) {
+          const row = el("div", "order-card");
+          row.textContent = `${item.quantity}× ${item.productName} (${item.size}) — ${formatMoney(item.unitPriceCents * item.quantity)}`;
+          receipt.appendChild(row);
+        }
+        await refreshCart();
+        await loadProducts();
+        showToast(`Order ${order.orderNumber} confirmed`);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("is-hidden");
+      }
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const errEl = document.getElementById("contactError");
+      errEl.classList.add("is-hidden");
+      try {
+        const res = await apiRequest("/api/contact", {
+          method: "POST",
+          body: {
+            fullName: document.getElementById("cntName").value,
+            email: document.getElementById("cntEmail").value,
+            subject: document.getElementById("cntSubject").value,
+            message: document.getElementById("cntMessage").value,
+          },
+        });
+        ev.target.reset();
+        showToast(res.message || "Message received");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("is-hidden");
+      }
+    });
+
+    document.getElementById("newsletterForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const input = document.getElementById("newsletterEmail");
+      try {
+        const res = await apiRequest("/api/newsletter", { method: "POST", body: { email: input.value } });
+        input.value = "";
+        showToast(res.message || "Subscribed to Style Points");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        closeProductModal();
+        document.getElementById("cartDrawerBackdrop").classList.add("is-hidden");
+        document.getElementById("accountModalBackdrop").classList.add("is-hidden");
+        document.getElementById("checkoutModalBackdrop").classList.add("is-hidden");
+        document.getElementById("listModalBackdrop").classList.add("is-hidden");
+        document.getElementById("outfitModalBackdrop").classList.add("is-hidden");
+        catDropdown.classList.add("is-hidden");
+        browseBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  async function bootstrap() {
+    renderEliteCategories();
+    renderBlogGrids();
+    renderFaqList();
+    wireEvents();
+    playCurtainReveal(false);
+    if (!window.location.hash && window.location.pathname && window.location.pathname !== "/" && !window.location.pathname.endsWith("index.html")) {
+      window.location.hash = `#${window.location.pathname}`;
+    }
+    try {
+      await initSessionAndCart();
+      await loadProducts();
+    } catch (err) {
+      showToast(err.message || "Unable to connect to store backend", true);
+    }
+    renderActivePage();
+  }
+
+  bootstrap();
+})();

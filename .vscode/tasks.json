@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Style Points Full Automation (DB + Audit + Tests + Server)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File scripts/run_automation.ps1",
+      "isBackground": true,
+      "problemMatcher": [],
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Start STYLE POINT Backend Server",
+      "type": "shell",
+      "command": "python -u server.py",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Run STYLE POINT Security & API Tests",
+      "type": "shell",
+      "command": "python -m unittest discover -s tests -v",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

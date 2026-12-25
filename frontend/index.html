@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Points — Multi-Brand Frosted Glass Clothing Store</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
+  <div id="curtainOverlay" class="curtain-overlay" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-center-mark">
+      <div class="curtain-emblem">SS</div>
+      <span class="curtain-brand-label">STYLE POINTS · RUNWAY ’26</span>
+      <button type="button" id="skipCurtainBtn" class="curtain-skip-btn">Skip Reveal →</button>
+    </div>
+  </div>
+
+  <!-- Warm Glassmorphism Ambient Backdrop -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <a href="#/about">About Us</a>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <a href="#/faq">Shipping &amp; FAQ</a>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <span>Complimentary Express Shipping over Rs.1,500</span>
+      </div>
+      <div class="utility-right">
+        <a href="/login">Sign In</a>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <a href="/signup">Sign Up</a>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <span>Need help? Call Us: <strong class="support-highlight">93479109338</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Frosted Glass Header -->
+  <header class="site-header">
+    <div class="container header-stack">
+      <div class="glass-main-bar">
+        <a href="#/" class="brand" aria-label="Style Points Home">
+          <span class="brand-monogram" aria-hidden="true">SS</span>
+          <span class="brand-text">
+            <span class="brand-wordmark">STYLE</span>
+            <span class="brand-sub">POINTS</span>
+          </span>
+        </a>
+
+        <label class="search-capsule">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search sarees, kurtas, blazers, Levi's, Raymond..."
+            aria-label="Search clothing and brands"
+            maxlength="80"
+            autocomplete="off"
+          >
+          <span class="search-icon" aria-hidden="true">⌕</span>
+        </label>
+
+        <div class="header-utilities">
+          <button type="button" id="compareBtn" class="utility-pill" aria-label="Open product comparison">
+            <span>Compare</span>
+            <span id="compareCountBadge" class="badge-count">0</span>
+          </button>
+
+          <button type="button" id="wishlistBtn" class="utility-pill" aria-label="Open wishlist">
+            <span>Wishlist</span>
+            <span id="wishlistCountBadge" class="badge-count">0</span>
+          </button>
+
+          <button type="button" id="cartBtn" class="utility-pill utility-pill-cart" aria-label="Open shopping cart">
+            <span>Cart</span>
+            <span id="cartCountBadge" class="badge-count">0</span>
+          </button>
+
+          <button type="button" id="accountBtn" class="utility-pill" aria-label="Account and orders">
+            <span id="accountBtnLabel">Account</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category & Multi-Page Navigation Bar -->
+      <div class="glass-sub-nav">
+        <div class="browse-wrap">
+          <button
+            type="button"
+            id="browseCategoriesBtn"
+            class="browse-btn"
+            aria-expanded="false"
+            aria-controls="categoriesDropdown"
+          >
+            <span aria-hidden="true">⊞</span>
+            <span>Browse All Categories</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+
+          <div id="categoriesDropdown" class="categories-dropdown glass-panel is-hidden" role="region" aria-label="All clothing categories">
+            <button type="button" class="mega-cat-item" data-category="Women Ethnic">Women Ethnic — Sarees, Kurtis &amp; Lehengas</button>
+            <button type="button" class="mega-cat-item" data-category="Women Western">Women Western — Dresses &amp; Maternity</button>
+            <button type="button" class="mega-cat-item" data-category="Men Formal & Casual">Men Formal &amp; Casual — Shirts &amp; Blazers</button>
+            <button type="button" class="mega-cat-item" data-category="Men Traditional">Men Traditional — Kurtas, Sherwanis &amp; Dhotis</button>
+            <button type="button" class="mega-cat-item" data-category="Denim & Bottoms">Denim &amp; Bottoms — Selvedge Jeans &amp; Chinos</button>
+            <button type="button" class="mega-cat-item" data-category="Active & Inners">Active &amp; Inners — Sportswear &amp; Thermals</button>
+            <button type="button" class="mega-cat-item" data-category="Accessories">Accessories — Totes, Caps &amp; Eyewear</button>
+            <button type="button" class="mega-cat-item" data-category="All">View Entire Collection</button>
+          </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary pages">
+          <a href="#/" class="subnav-link is-active" data-route="/">Home</a>
+          <a href="#/products" class="subnav-link" data-route="/products">Products</a>
+          <a href="#/brands" class="subnav-link" data-route="/brands">Brands &amp; Sites</a>
+          <a href="#/trending" class="subnav-link" data-route="/trending">New &amp; Trending</a>
+          <a href="#/blog" class="subnav-link" data-route="/blog">Blog</a>
+          <a href="#/about" class="subnav-link" data-route="/about">About Us</a>
+          <a href="#/faq" class="subnav-link" data-route="/faq">FAQ</a>
+          <a href="#/contact" class="subnav-link" data-route="/contact">Contact</a>
+        </nav>
+
+        <div class="support-badge">
+          <strong class="support-highlight">93479109338</strong>
+          <span>24/7 Support Center</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- ==================== PAGE: HOME ==================== -->
+    <div id="pageHome" class="page-view">
+      <!-- Reel-Inspired 3D Runway Showcase & Clothing Rail Studio (Original Palette) -->
+      <section class="runway-studio glass-panel" aria-labelledby="runwayStudioHeading">
+        <div class="studio-top-bar">
+          <div>
+            <span class="cat-chip">3D Showroom</span>
+            <h2 id="runwayStudioHeading" class="studio-title">Style Points Runway &amp; Rail</h2>
+          </div>
+
+          <div class="studio-underline-tabs" role="tablist" aria-label="Showroom view mode">
+            <button type="button" id="tabRunwayMode" class="underline-tab is-active" role="tab" aria-selected="true">Showcase</button>
+            <button type="button" id="tabRailMode" class="underline-tab" role="tab" aria-selected="false">Clothing Rail</button>
+          </div>
+
+          <button type="button" id="replayCurtainBtn" class="utility-pill btn-sm">Replay Curtain ✨</button>
+        </div>
+
+        <!-- Tab 1: 3D Arch Runway Stage -->
+        <div id="runwayModePanel" class="runway-mode-panel">
+          <div class="runway-arch-stage">
+            <div class="arch-stage-meta">
+              <span id="runwayLookCounter" class="look-counter">LOOK 01 / 06</span>
+              <div class="stage-controls">
+                <button type="button" id="runwayPrevBtn" class="icon-tool-btn" aria-label="Previous runway look">←</button>
+                <button type="button" id="runwayPlayBtn" class="icon-tool-btn" aria-label="Toggle auto-walk runway" aria-pressed="false">▶</button>
+                <button type="button" id="runwaySpinBtn" class="utility-pill btn-sm" aria-pressed="false">360° Rotate</button>
+                <button type="button" id="runwayNextBtn" class="icon-tool-btn" aria-label="Next runway look">→</button>
+              </div>
+            </div>
+
+            <div class="arch-frame">
+              <div id="runway3dCard" class="runway-3d-viewport" title="Drag or click 360° Rotate to inspect">
+                <div id="runwayStageMedia" class="runway-stage-media"></div>
+              </div>
+              <span class="stage-drag-hint">Drag to tilt 3D · Click 360° Rotate</span>
+            </div>
+
+            <div class="runway-inline-card">
+              <div class="runway-inline-info">
+                <span id="runwayItemBrand" class="brand-chip">STYLE POINTS</span>
+                <h3 id="runwayItemName">White Floral Georgette Maternity Maxi Dress</h3>
+                <div class="price-inline-row">
+                  <strong id="runwayItemPrice" class="card-price">Rs.1,819.00</strong>
+                  <span id="runwayItemMrp" class="mrp-price">Rs.2,599.00</span>
+                </div>
+              </div>
+              <div class="runway-inline-actions">
+                <div id="runwaySizePills" class="size-pills"></div>
+                <button type="button" id="runwayAddBagBtn" class="btn-espresso">Add to Bag</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Interactive Brass Clothing Rail + Build an Outfit Banner -->
+        <div id="railModePanel" class="rail-mode-panel is-hidden">
+          <div class="outfit-banner">
+            <div>
+              <span class="hero-eyebrow">INTERACTIVE 3D STUDIO</span>
+              <h3>Build a Complete Outfit</h3>
+              <p>Mix &amp; match Tops, Bottoms, and Accessories on our glass styling stage.</p>
+            </div>
+            <button type="button" id="openOutfitBuilderBtn" class="btn-camel">Build an Outfit ↗</button>
+          </div>
+
+          <div class="rail-header-row">
+            <h3>Signature Clothing Rail <span id="railCountBadge" class="cat-chip">12 Hanging</span></h3>
+            <span class="muted-sub">Hover hangers to swing · Click any garment to inspect in 3D</span>
+          </div>
+
+          <div class="clothing-rail-stage">
+            <div class="brass-rail-bar" aria-hidden="true"></div>
+            <div id="clothingRailTrack" class="clothing-rail-track"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-banner" aria-labelledby="heroHeading">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">STYLE POINTS · BRANDED COLLECTION ’26</span>
+          <h1 id="heroHeading">Vogue Tides</h1>
+          <p class="hero-subtitle">Softness Echoes Everywhere</p>
+          <div class="hero-pill">Calm drifts through every silhouette</div>
+          <div class="hero-cta-row">
+            <a href="#/products" class="btn-camel">Shop All Products</a>
+            <a href="#/brands" class="btn-glass-light">Explore Brands &amp; Official Sites</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-glass-card">
+            <div class="hero-card-top">
+              <span id="heroPreviewBrand" class="brand-chip">STYLE POINTS</span>
+              <span class="hero-look-label">LOOKBOOK ’26</span>
+            </div>
+            <div id="heroGarmentPreview" class="hero-garment-stage"></div>
+            <div class="hero-card-bottom">
+              <div>
+                <strong id="heroPreviewTitle">White Floral Georgette Maxi</strong>
+                <span id="heroPreviewSub">Women Western · Ivory Bloom</span>
+              </div>
+              <span id="heroPreviewPrice" class="price-pill">Rs.1,819.00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="categoriesHeading">
+        <div class="section-head">
+          <h2 id="categoriesHeading">Elite Categories</h2>
+          <a href="#/products" class="link-btn">Shop All Categories →</a>
+        </div>
+        <div id="eliteCategoriesGrid" class="elite-cat-grid"></div>
+      </section>
+
+      <section class="promo-grid" aria-label="Featured seasonal edits">
+        <article class="promo-card glass-panel promo-ethnic">
+          <span class="promo-tag">Festive &amp; Heritage</span>
+          <h3>Style Sonnet</h3>
+          <p>Handloom Chanderi sarees, Chikankari kurtas, and Manyavar sherwanis crafted with grace.</p>
+          <button type="button" class="btn-espresso" data-jump-category="Women Ethnic">See Details →</button>
+        </article>
+        <article class="promo-card glass-panel promo-tailored">
+          <span class="promo-tag">Workwear &amp; Tailoring</span>
+          <h3>Couture Murmur</h3>
+          <p>Raymond blazers, crisp Egyptian cotton shirts, and Allen Solly silhouettes built for every hour.</p>
+          <button type="button" class="btn-camel" data-jump-category="Men Formal & Casual">View More →</button>
+        </article>
+      </section>
+
+      <section class="section-block" aria-labelledby="homeFeaturedHeading">
+        <div class="section-head">
+          <h2 id="homeFeaturedHeading">Signature Collection Highlights</h2>
+          <a href="#/products" class="link-btn">View All 36 Pieces →</a>
+        </div>
+        <div id="homeFeaturedGrid" class="product-grid"></div>
+      </section>
+
+      <section class="showcase-columns" aria-label="Trending, Recently Added, and Featured products">
+        <div class="showcase-col glass-panel">
+          <h2 class="showcase-title">Trending Products</h2>
+          <div id="trendingColumn" class="mini-product-list"></div>
+        </div>
+        <div class="showcase-col glass-panel">
+          <h2 class="showcase-title">Recently Added</h2>
+          <div id="recentColumn" class="mini-product-list"></div>
+        </div>
+        <div class="showcase-col glass-panel">
+          <h2 class="showcase-title">Feature Product</h2>
+          <div id="featuredColumn" class="mini-product-list"></div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="homeBlogHeading">
+        <div class="section-head">
+          <h2 id="homeBlogHeading">Visit Our Blog</h2>
+          <a href="#/blog" class="link-btn">All Articles →</a>
+        </div>
+        <div id="homeBlogGrid" class="blog-grid"></div>
+      </section>
+
+      <section class="brands-panel glass-panel" aria-labelledby="homeBrandsHeading">
+        <div class="brands-head">
+          <div>
+            <h2 id="homeBrandsHeading">Partner Clothing Brands &amp; Official Links</h2>
+            <p class="muted-sub">Filter our storefront or visit each brand’s official website directly</p>
+          </div>
+          <a href="#/brands" class="link-btn">Full Brand Directory →</a>
+        </div>
+        <div id="homeBrandDirectory" class="home-brand-cards"></div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE: PRODUCTS / SHOP ALL ==================== -->
+    <div id="pageProducts" class="page-view is-hidden">
+      <div class="page-banner glass-panel">
+        <div>
+          <span class="cat-chip">Full Catalog</span>
+          <h1>Shop All Branded Clothes</h1>
+          <p class="muted-sub">Filter by clothing category, brand label, price cap, and style.</p>
+        </div>
+        <span id="resultsMeta" class="results-meta">Loading collection...</span>
+      </div>
+
+      <div class="top-filter-bar glass-panel" aria-label="Product filters">
+        <div class="filter-row">
+          <span class="filter-row-label">Categories</span>
+          <div class="filter-row-pills" role="group" aria-label="Filter by category">
+            <button type="button" class="cat-pill is-active" data-category="All" aria-pressed="true">All Categories</button>
+            <button type="button" class="cat-pill" data-category="Women Ethnic" aria-pressed="false">Women Ethnic</button>
+            <button type="button" class="cat-pill" data-category="Women Western" aria-pressed="false">Women Western</button>
+            <button type="button" class="cat-pill" data-category="Men Formal & Casual" aria-pressed="false">Men Formal &amp; Casual</button>
+            <button type="button" class="cat-pill" data-category="Men Traditional" aria-pressed="false">Men Traditional</button>
+            <button type="button" class="cat-pill" data-category="Denim & Bottoms" aria-pressed="false">Denim &amp; Bottoms</button>
+            <button type="button" class="cat-pill" data-category="Active & Inners" aria-pressed="false">Active &amp; Inners</button>
+            <button type="button" class="cat-pill" data-category="Accessories" aria-pressed="false">Accessories</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-row-label">Clothing Brands</span>
+          <div class="filter-row-pills" role="group" aria-label="Filter by clothing brand">
+            <button type="button" class="brand-pill is-active" data-brand="All" aria-pressed="true">All Brands</button>
+            <button type="button" class="brand-pill" data-brand="STYLE POINTS" aria-pressed="false">STYLE POINTS</button>
+            <button type="button" class="brand-pill" data-brand="RAYMOND" aria-pressed="false">RAYMOND</button>
+            <button type="button" class="brand-pill" data-brand="MANYAVAR" aria-pressed="false">MANYAVAR</button>
+            <button type="button" class="brand-pill" data-brand="FABINDIA" aria-pressed="false">FABINDIA</button>
+            <button type="button" class="brand-pill" data-brand="ALLEN SOLLY" aria-pressed="false">ALLEN SOLLY</button>
+            <button type="button" class="brand-pill" data-brand="LEVI'S" aria-pressed="false">LEVI'S</button>
+            <button type="button" class="brand-pill" data-brand="NIKE ACTIVE" aria-pressed="false">NIKE ACTIVE</button>
+            <button type="button" class="brand-pill" data-brand="ZARA STUDIO" aria-pressed="false">ZARA STUDIO</button>
+            <button type="button" class="brand-pill" data-brand="H&M ESSENTIALS" aria-pressed="false">H&amp;M ESSENTIALS</button>
+            <button type="button" class="brand-pill" data-brand="PETER ENGLAND" aria-pressed="false">PETER ENGLAND</button>
+            <button type="button" class="brand-pill" data-brand="BIBA" aria-pressed="false">BIBA</button>
+            <button type="button" class="brand-pill" data-brand="PUMA SPORT" aria-pressed="false">PUMA SPORT</button>
+          </div>
+        </div>
+
+        <div class="filter-controls-row">
+          <span id="activeFilterReadout" class="results-meta">Showing all categories &amp; brands</span>
+
+          <div class="filter-controls-right">
+            <label class="price-range-inline">
+              <span>Max: <strong id="maxPriceLabel">Rs.6,000.00</strong></span>
+              <input id="maxPriceRange" type="range" min="1000" max="6000" step="250" value="6000" aria-label="Maximum price in Rupees">
+            </label>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="featuredOnlyToggle">
+              <span>Featured only</span>
+            </label>
+
+            <label class="sort-label">
+              <span>Sort by</span>
+              <select id="sortSelect" class="glass-select" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="newest">Newest</option>
+              </select>
+            </label>
+
+            <button type="button" id="sidebarResetBtn" class="utility-pill btn-sm">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop-main">
+        <div id="productGrid" class="product-grid" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state glass-panel is-hidden">
+          <h3>No pieces match your current filter</h3>
+          <p>Try clearing your search term or widening your price range.</p>
+          <button type="button" id="resetFiltersBtn" class="btn-espresso">Reset Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE: BRANDS & PARTNER SITES ==================== -->
+    <div id="pageBrands" class="page-view is-hidden">
+      <div class="page-banner glass-panel">
+        <div>
+          <span class="cat-chip">Partner Directory</span>
+          <h1>Clothing Brands &amp; Official Websites</h1>
+          <p class="muted-sub">Shop curated pieces in our store or visit each brand’s official website in a new tab.</p>
+        </div>
+      </div>
+      <div id="brandsDirectoryGrid" class="brands-directory-grid"></div>
+    </div>
+
+    <!-- ==================== PAGE: NEW & TRENDING ==================== -->
+    <div id="pageTrending" class="page-view is-hidden">
+      <div class="page-banner glass-panel">
+        <div>
+          <span class="cat-chip">Season Edit ’26</span>
+          <h1>New Styles &amp; Trending Drops</h1>
+          <p class="muted-sub">Freshly arrived dresses, heritage ethnic sets, suiting, and performance layers.</p>
+        </div>
+        <div class="section-tabs" role="tablist">
+          <button type="button" class="auth-tab is-active" data-section-tab="trending">Trending Now</button>
+          <button type="button" class="auth-tab" data-section-tab="recent">Recently Added</button>
+          <button type="button" class="auth-tab" data-section-tab="featured">Featured Runway</button>
+        </div>
+      </div>
+      <div id="trendingPageGrid" class="product-grid"></div>
+    </div>
+
+    <!-- ==================== PAGE: PRODUCT DETAIL ==================== -->
+    <div id="pageProductDetail" class="page-view is-hidden">
+      <div id="productDetailContainer" class="glass-panel detail-page-card"></div>
+      <section class="section-block" aria-labelledby="relatedHeading">
+        <div class="section-head">
+          <h2 id="relatedHeading">You May Also Like</h2>
+        </div>
+        <div id="relatedProductsGrid" class="product-grid"></div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE: BLOG / STYLE JOURNAL ==================== -->
+    <div id="pageBlog" class="page-view is-hidden">
+      <div class="page-banner glass-panel">
+        <div>
+          <span class="cat-chip">Style Journal</span>
+          <h1>Editorial Stories &amp; Fabric Guides</h1>
+          <p class="muted-sub">Wardrobe notes from Style Points and partner houses.</p>
+        </div>
+      </div>
+      <div id="blogPageGrid" class="blog-grid"></div>
+    </div>
+
+    <!-- ==================== PAGE: ABOUT US ==================== -->
+    <div id="pageAbout" class="page-view is-hidden">
+      <div class="page-banner glass-panel">
+        <div>
+          <span class="cat-chip">Nextinca Solutions · Bengaluru</span>
+          <h1>About Style Points</h1>
+          <p class="muted-sub">Everyday comfort, inclusive tailoring, and trusted Indian &amp; global clothing labels.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <article class="glass-panel about-card">
+          <h2>Our Philosophy</h2>
+          <p>
+            Style Points bridges timeless Indian handloom heritage with modern workwear, maternity comfort, and active essentials. Every garment is vetted for natural breathability, refined fit, and honest transparent pricing.
+          </p>
+        </article>
+        <article class="glass-panel about-card">
+          <h2>Store &amp; Technology</h2>
+          <p>
+            Built on a security-hardened Python REST backend, parameterized MySQL 8.0+ database schema, scrypt authentication, CSRF-protected checkout, and frosted-glass UI designed for effortless browsing on desktop and mobile.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE: FAQ & POLICIES ==================== -->
+    <div id="pageFaq" class="page-view is-hidden">
+      <div class="page-banner glass-panel">
+        <div>
+          <span class="cat-chip">Help Center</span>
+          <h1>Frequently Asked Questions &amp; Policies</h1>
+          <p class="muted-sub">Shipping timelines, returns, size charts, and checkout security.</p>
+        </div>
+      </div>
+      <div id="faqList" class="faq-list"></div>
+    </div>
+
+    <!-- ==================== PAGE: CONTACT US ==================== -->
+    <div id="pageContact" class="page-view is-hidden">
+      <div class="page-banner glass-panel">
+        <div>
+          <span class="cat-chip">24/7 Support</span>
+          <h1>Contact Style Points</h1>
+          <p class="muted-sub">Questions about sizing, bulk orders, or brand partnerships? Send us a message.</p>
+        </div>
+      </div>
+      <div class="contact-layout">
+        <form id="contactForm" class="glass-panel contact-card stack-form" novalidate>
+          <h2>Send a Message</h2>
+          <label class="field-group">
+            <span>Full Name</span>
+            <input id="cntName" type="text" class="glass-input" required minlength="2" maxlength="120">
+          </label>
+          <label class="field-group">
+            <span>Email</span>
+            <input id="cntEmail" type="email" class="glass-input" required maxlength="190">
+          </label>
+          <label class="field-group">
+            <span>Subject</span>
+            <input id="cntSubject" type="text" class="glass-input" required minlength="3" maxlength="160">
+          </label>
+          <label class="field-group">
+            <span>Message</span>
+            <textarea id="cntMessage" rows="4" class="glass-input" required minlength="10" maxlength="2000"></textarea>
+          </label>
+          <p id="contactError" class="form-error is-hidden" role="alert"></p>
+          <button type="submit" class="btn-espresso btn-lg">Send Message</button>
+        </form>
+
+        <aside class="glass-panel contact-card">
+          <h2>Bengaluru Studio &amp; Partner Links</h2>
+          <p class="footer-copy"><strong>Operator:</strong> Nextinca Solutions</p>
+          <p class="footer-copy"><strong>Location:</strong> Electronic City, Bengaluru, India</p>
+          <p class="footer-copy"><strong>Phone:</strong> 93479109338</p>
+          <p class="footer-copy"><strong>Support Hours:</strong> Mon–Sun, 9:00 AM – 9:00 PM IST</p>
+          <hr class="soft-divider">
+          <h3>Official Reference &amp; Brand URLs</h3>
+          <div id="contactPartnerLinks" class="partner-url-list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Shared Espresso Newsletter Banner -->
+    <section class="newsletter-banner" aria-labelledby="newsletterHeading">
+      <div class="newsletter-copy">
+        <h2 id="newsletterHeading">Updates Woven With Grace</h2>
+        <p>Gentle style shifts appearing now — early access to festive drops and branded edits.</p>
+      </div>
+      <form id="newsletterForm" class="newsletter-form" novalidate>
+        <input
+          id="newsletterEmail"
+          type="email"
+          placeholder="Your email address"
+          aria-label="Email address for newsletter"
+          required
+          maxlength="190"
+          class="newsletter-input"
+        >
+        <button type="submit" class="btn-camel">Subscribe</button>
+      </form>
+    </section>
+
+    <!-- Shared 5-Pillar Values Strip -->
+    <section id="valuesSection" class="values-grid" aria-label="Style Points brand values">
+      <article class="value-card">
+        <span class="value-icon" aria-hidden="true">✦</span>
+        <h3>Authentic Expression</h3>
+        <p>Effortless pieces tailored for natural poise without loud logos.</p>
+      </article>
+      <article class="value-card">
+        <span class="value-icon" aria-hidden="true">◈</span>
+        <h3>Modern Versatility</h3>
+        <p>Seamless wardrobe transitions from desk hours to evening gatherings.</p>
+      </article>
+      <article class="value-card">
+        <span class="value-icon" aria-hidden="true">❖</span>
+        <h3>Inclusive Wear</h3>
+        <p>Thoughtful ethnic, western, and maternity fits across every size.</p>
+      </article>
+      <article class="value-card">
+        <span class="value-icon" aria-hidden="true">✧</span>
+        <h3>Lasting Quality</h3>
+        <p>Combed cottons, Chanderi weaves, and fine wool built to endure.</p>
+      </article>
+      <article class="value-card">
+        <span class="value-icon" aria-hidden="true">❋</span>
+        <h3>Refined Comfort</h3>
+        <p>Breathable linings and soft finishes in every silhouette.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Warm Taupe Glass Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <span class="brand-monogram" aria-hidden="true">SS</span>
+          <div>
+            <strong>STYLE POINTS</strong>
+            <span class="footer-sub">Nextinca Solutions · Electronic City, Bengaluru</span>
+          </div>
+        </div>
+        <p class="footer-copy">
+          Contemporary Indian &amp; global clothing storefront pairing timeless craftsmanship with frosted-glass elegance and verified MySQL inventory.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Store Pages</h3>
+        <ul class="footer-links">
+          <li><a href="#/" class="footer-link-btn">Home</a></li>
+          <li><a href="#/products" class="footer-link-btn">All Branded Products</a></li>
+          <li><a href="#/brands" class="footer-link-btn">Brands Directory</a></li>
+          <li><a href="#/trending" class="footer-link-btn">New &amp; Trending</a></li>
+          <li><a href="#/blog" class="footer-link-btn">Style Journal</a></li>
+          <li><a href="#/about" class="footer-link-btn">About Us</a></li>
+          <li><a href="#/faq" class="footer-link-btn">FAQ &amp; Policies</a></li>
+          <li><a href="#/contact" class="footer-link-btn">Contact Us</a></li>
+          <li><a href="/login" class="footer-link-btn">Sign In</a></li>
+          <li><a href="/signup" class="footer-link-btn">Create Account</a></li>
+          <li><a href="/terms" class="footer-link-btn">Terms &amp; Privacy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Official Brand Sites</h3>
+        <ul class="footer-links">
+          <li><a href="https://stylepoints.in/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Style Points Official ↗</a></li>
+          <li><a href="https://myraymond.com/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Raymond Official ↗</a></li>
+          <li><a href="https://www.manyavar.com/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Manyavar Official ↗</a></li>
+          <li><a href="https://www.fabindia.com/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Fabindia Official ↗</a></li>
+          <li><a href="https://www.allensolly.com/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Allen Solly Official ↗</a></li>
+          <li><a href="https://www.levi.in/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Levi's India Official ↗</a></li>
+          <li><a href="https://www.nike.com/in/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Nike India Official ↗</a></li>
+          <li><a href="https://www.zara.com/in/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Zara India Official ↗</a></li>
+          <li><a href="https://www2.hm.com/en_in/index.html" target="_blank" rel="noopener noreferrer" class="footer-link-btn">H&amp;M India Official ↗</a></li>
+          <li><a href="https://www.peterengland.com/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Peter England Official ↗</a></li>
+          <li><a href="https://www.biba.in/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Biba Official ↗</a></li>
+          <li><a href="https://in.puma.com/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Puma India Official ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Support &amp; Security</h3>
+        <p class="footer-copy"><strong>Call Us:</strong> 93479109338</p>
+        <p class="footer-copy"><strong>Security:</strong> Scrypt Auth · CSRF · Parameterized MySQL</p>
+        <p class="footer-copy">Copyright © 2026 Style Points · All rights reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal (3D Rotate + Prev/Next Sheet) -->
+  <div id="productModalBackdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+    <div class="modal-glass glass-panel">
+      <div class="modal-sheet-nav">
+        <div class="modal-nav-arrows">
+          <button type="button" id="modalPrevProductBtn" class="icon-tool-btn" aria-label="Previous product">←</button>
+          <button type="button" id="modalNextProductBtn" class="icon-tool-btn" aria-label="Next product">→</button>
+          <button type="button" id="modalSpin3dBtn" class="utility-pill btn-sm" aria-pressed="false">360° Spin</button>
+        </div>
+        <button type="button" id="closeProductModal" class="modal-close modal-close-inline" aria-label="Close product details">✕</button>
+      </div>
+      <div class="modal-product-layout">
+        <div id="modalGarmentStage" class="modal-garment-stage runway-3d-viewport"></div>
+        <div class="modal-product-info">
+          <div class="modal-eyebrow-row">
+            <span id="modalProductBrand" class="brand-chip"></span>
+            <span id="modalProductCategory" class="cat-chip"></span>
+          </div>
+          <h2 id="modalProductTitle"></h2>
+          <p id="modalProductTagline" class="modal-tagline"></p>
+          <div class="modal-price-row">
+            <strong id="modalProductPrice" class="modal-price"></strong>
+            <span id="modalProductMrp" class="mrp-price"></span>
+            <span id="modalProductStock" class="stock-pill"></span>
+          </div>
+          <p id="modalProductDesc" class="modal-desc"></p>
+          <div class="modal-color-row">
+            <span id="modalColorDot" class="color-swatch"></span>
+            <span id="modalColorName"></span>
+          </div>
+          <div class="modal-size-block">
+            <span class="field-label">Select Size</span>
+            <div id="modalSizeButtons" class="size-pills"></div>
+          </div>
+          <div class="modal-actions-row">
+            <button type="button" id="modalAddToBagBtn" class="btn-espresso btn-lg full-width">Add to Cart</button>
+            <a id="modalFullPageLink" href="#/products" class="utility-pill">Full Product Page →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cartDrawerBackdrop" class="drawer-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <aside class="drawer-glass glass-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="cartDrawerTitle">Your Shopping Cart</h2>
+          <p id="shippingProgressText" class="drawer-sub"></p>
+        </div>
+        <button type="button" id="closeCartBtn" class="modal-close" aria-label="Close shopping cart">✕</button>
+      </div>
+
+      <div class="shipping-bar-track" aria-hidden="true">
+        <div id="shippingBarFill" class="shipping-bar-fill"></div>
+      </div>
+
+      <!-- Interactive 3D Paper Shopping Bag Stack -->
+      <div id="cartBagVisual" class="cart-paper-bag" aria-hidden="true">
+        <div class="bag-handles"></div>
+        <div id="bagPackedItems" class="bag-packed-items"></div>
+        <div class="bag-front-face">
+          <span class="bag-monogram">SS</span>
+          <span class="bag-label">STYLE POINTS</span>
+        </div>
+      </div>
+
+      <div id="cartItemsContainer" class="cart-items-list"></div>
+
+      <div class="drawer-footer">
+        <div class="summary-rows">
+          <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">Rs.0.00</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="cartShipping">Rs.0.00</span></div>
+          <div class="summary-row"><span>Estimated GST (5%)</span><span id="cartTax">Rs.0.00</span></div>
+          <div class="summary-row summary-total"><span>Total</span><span id="cartTotal">Rs.0.00</span></div>
+        </div>
+        <button type="button" id="openCheckoutBtn" class="btn-espresso btn-lg full-width">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Wishlist & Compare Modal -->
+  <div id="listModalBackdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="listModalTitle">
+    <div class="modal-glass glass-panel">
+      <button type="button" id="closeListModal" class="modal-close" aria-label="Close dialog">✕</button>
+      <h2 id="listModalTitle">Saved Items</h2>
+      <div id="listModalBody" class="list-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Build an Outfit 3D Studio Modal -->
+  <div id="outfitModalBackdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="outfitModalTitle">
+    <div class="modal-glass glass-panel">
+      <button type="button" id="closeOutfitModal" class="modal-close" aria-label="Close outfit builder">✕</button>
+      <span class="cat-chip">3D Outfit Studio</span>
+      <h2 id="outfitModalTitle">Build Your Look</h2>
+      <p class="muted-sub">Cycle pieces in each slot and add the complete outfit to your bag.</p>
+      <div class="outfit-slots-grid">
+        <div class="outfit-slot glass-panel">
+          <span class="filter-row-label">1. Top / Dress</span>
+          <div id="outfitSlotTop" class="outfit-slot-media"></div>
+          <strong id="outfitTopTitle" class="mini-title"></strong>
+          <div class="outfit-slot-controls">
+            <button type="button" class="icon-tool-btn" data-outfit-prev="top" aria-label="Previous top">←</button>
+            <span id="outfitTopPrice" class="card-price"></span>
+            <button type="button" class="icon-tool-btn" data-outfit-next="top" aria-label="Next top">→</button>
+          </div>
+        </div>
+        <div class="outfit-slot glass-panel">
+          <span class="filter-row-label">2. Bottom / Denim</span>
+          <div id="outfitSlotBottom" class="outfit-slot-media"></div>
+          <strong id="outfitBottomTitle" class="mini-title"></strong>
+          <div class="outfit-slot-controls">
+            <button type="button" class="icon-tool-btn" data-outfit-prev="bottom" aria-label="Previous bottom">←</button>
+            <span id="outfitBottomPrice" class="card-price"></span>
+            <button type="button" class="icon-tool-btn" data-outfit-next="bottom" aria-label="Next bottom">→</button>
+          </div>
+        </div>
+        <div class="outfit-slot glass-panel">
+          <span class="filter-row-label">3. Accessory</span>
+          <div id="outfitSlotAcc" class="outfit-slot-media"></div>
+          <strong id="outfitAccTitle" class="mini-title"></strong>
+          <div class="outfit-slot-controls">
+            <button type="button" class="icon-tool-btn" data-outfit-prev="acc" aria-label="Previous accessory">←</button>
+            <span id="outfitAccPrice" class="card-price"></span>
+            <button type="button" class="icon-tool-btn" data-outfit-next="acc" aria-label="Next accessory">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="outfit-footer-bar">
+        <div>
+          <span class="muted-sub">Complete 3-Piece Outfit Total</span>
+          <strong id="outfitTotalPrice" class="modal-price">Rs.0.00</strong>
+        </div>
+        <button type="button" id="addOutfitToBagBtn" class="btn-espresso btn-lg">Add Full Outfit to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account & Orders Modal -->
+  <div id="accountModalBackdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="modal-glass modal-narrow glass-panel">
+      <button type="button" id="closeAccountModal" class="modal-close" aria-label="Close account dialog">✕</button>
+
+      <div id="authSection">
+        <h2 id="accountModalTitle">Style Points Account</h2>
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tabSignIn" class="auth-tab is-active" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <form id="loginForm" class="stack-form" novalidate>
+          <label class="field-group">
+            <span>Email</span>
+            <input id="loginEmail" type="email" class="glass-input" required autocomplete="email">
+          </label>
+          <label class="field-group">
+            <span>Password</span>
+            <input id="loginPassword" type="password" class="glass-input" required autocomplete="current-password">
+          </label>
+          <p id="loginError" class="form-error is-hidden" role="alert"></p>
+          <button type="submit" class="btn-espresso full-width">Sign In</button>
+        </form>
+
+        <form id="registerForm" class="stack-form is-hidden" novalidate>
+          <label class="field-group">
+            <span>Full Name</span>
+            <input id="regName" type="text" class="glass-input" required minlength="2" maxlength="120" autocomplete="name">
+          </label>
+          <label class="field-group">
+            <span>Email</span>
+            <input id="regEmail" type="email" class="glass-input" required maxlength="190" autocomplete="email">
+          </label>
+          <label class="field-group">
+            <span>Password (8+ chars, letters &amp; numbers)</span>
+            <input id="regPassword" type="password" class="glass-input" required minlength="8" maxlength="128" autocomplete="new-password">
+          </label>
+          <p id="registerError" class="form-error is-hidden" role="alert"></p>
+          <button type="submit" class="btn-espresso full-width">Create Account</button>
+        </form>
+        <p class="drawer-sub">
+          Prefer the full form? <a href="/signup">Open Sign Up page</a> · <a href="/login">Sign In page</a> · <a href="/terms">Terms</a>
+        </p>
+      </div>
+
+      <div id="profileSection" class="is-hidden">
+        <div class="profile-header">
+          <div>
+            <span class="cat-chip">Member</span>
+            <h2 id="profileName"></h2>
+            <p id="profileEmail" class="drawer-sub"></p>
+          </div>
+          <button type="button" id="logoutBtn" class="utility-pill">Sign Out</button>
+        </div>
+        <h3 class="orders-heading">Recent Orders</h3>
+        <div id="ordersList" class="orders-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModalBackdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-glass modal-narrow glass-panel">
+      <button type="button" id="closeCheckoutModal" class="modal-close" aria-label="Close checkout">✕</button>
+
+      <div id="checkoutFormSection">
+        <span class="cat-chip">Secure Checkout</span>
+        <h2 id="checkoutModalTitle">Delivery Details</h2>
+        <form id="checkoutForm" class="stack-form" novalidate>
+          <label class="field-group">
+            <span>Full Name</span>
+            <input id="chkName" type="text" class="glass-input" required minlength="2" maxlength="120">
+          </label>
+          <label class="field-group">
+            <span>Email</span>
+            <input id="chkEmail" type="email" class="glass-input" required maxlength="190">
+          </label>
+          <label class="field-group">
+            <span>Shipping Address</span>
+            <input id="chkAddress" type="text" class="glass-input" required minlength="5" maxlength="300">
+          </label>
+          <div class="two-col">
+            <label class="field-group">
+              <span>City</span>
+              <input id="chkCity" type="text" class="glass-input" required minlength="2" maxlength="100">
+            </label>
+            <label class="field-group">
+              <span>PIN / Postal Code</span>
+              <input id="chkPostal" type="text" class="glass-input" required minlength="3" maxlength="20">
+            </label>
+          </div>
+          <div class="checkout-total-banner">
+            <span>Order Total</span>
+            <strong id="checkoutTotalAmount">Rs.0.00</strong>
+          </div>
+          <p id="checkoutError" class="form-error is-hidden" role="alert"></p>
+          <button type="submit" class="btn-espresso btn-lg full-width">Confirm Order</button>
+        </form>
+      </div>
+
+      <div id="orderSuccessSection" class="order-success is-hidden">
+        <span class="cat-chip">Confirmed</span>
+        <h2>Thank you for shopping with Style Points</h2>
+        <p id="orderSuccessNumber" class="order-code"></p>
+        <p class="drawer-sub">Your garments are reserved and your order summary is ready below.</p>
+        <div id="orderSuccessItems" class="order-receipt"></div>
+        <button type="button" id="continueShoppingBtn" class="btn-espresso full-width">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

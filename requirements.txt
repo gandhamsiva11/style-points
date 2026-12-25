@@ -1,0 +1,4 @@
+# STYLE POINT Backend Dependencies
+# Required only when connecting to a live MySQL server (DB_ENGINE=mysql).
+# Without external packages, the app automatically runs on Python's built-in SQLite engine.
+mysql-connector-python>=8.4.0

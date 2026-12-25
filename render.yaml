@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: style-points-store
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -u server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_ENGINE
+        value: sqlite
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: APP_SECRET
+        generateValue: true
+      # To switch to an external MySQL 8.0+ database, set DB_ENGINE=mysql and fill:
+      # - key: MYSQL_HOST
+      # - key: MYSQL_PORT
+      # - key: MYSQL_USER
+      # - key: MYSQL_PASSWORD
+      # - key: MYSQL_DATABASE

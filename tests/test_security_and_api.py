@@ -1,0 +1,459 @@
+"""Automated API and security verification suite for STYLE POINT."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+import http.cookiejar
+import json
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from backend.app import create_server
+from backend.config import load_settings
+from backend.security import hash_password, verify_password
+
+
+class HttpClient:
+    """Cookie-aware HTTP test client with automatic CSRF tracking."""
+
+    def __init__(self, base_url: str) -> None:
+        self.base_url = base_url
+        self.cj = http.cookiejar.CookieJar()
+        self.opener = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(self.cj)
+        )
+        self.csrf_token: str = ""
+
+    def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        body: dict | None = None,
+        csrf: str | None = None,
+        omit_csrf: bool = False,
+    ) -> tuple[int, dict, dict[str, str]]:
+        headers: dict[str, str] = {}
+        data = None
+        if body is not None:
+            data = json.dumps(body).encode("utf-8")
+            headers["Content-Type"] = "application/json"
+        if not omit_csrf:
+            token = csrf if csrf is not None else self.csrf_token
+            if token:
+                headers["X-CSRF-Token"] = token
+
+        req = urllib.request.Request(
+            f"{self.base_url}{path}", data=data, headers=headers, method=method
+        )
+        try:
+            with self.opener.open(req, timeout=5) as resp:
+                raw = resp.read().decode("utf-8")
+                resp_headers = {k.lower(): v for k, v in resp.headers.items()}
+                payload = json.loads(raw) if raw.startswith("{") else {"raw": raw}
+                if isinstance(payload, dict) and isinstance(payload.get("csrfToken"), str):
+                    self.csrf_token = payload["csrfToken"]
+                return resp.status, payload, resp_headers
+        except urllib.error.HTTPError as err:
+            raw = err.read().decode("utf-8")
+            resp_headers = {k.lower(): v for k, v in err.headers.items()}
+            payload = json.loads(raw) if raw.startswith("{") else {"raw": raw}
+            return err.code, payload, resp_headers
+
+
+class StylePointSecurityAndApiTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        db_path = Path(self._tmp.name) / "test_style_point.db"
+        settings = replace(
+            load_settings(sqlite_path_override=db_path, db_engine_override="sqlite"),
+            port=0,
+        )
+        self.httpd, self.app = create_server(settings)
+        port = self.httpd.server_address[1]
+        self.base_url = f"http://127.0.0.1:{port}"
+        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+        self.thread.start()
+        self.client = HttpClient(self.base_url)
+
+    def tearDown(self) -> None:
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self._tmp.cleanup()
+
+    def test_password_hashing_uses_unique_salts_and_verifies(self) -> None:
+        h1 = hash_password("SecurePass99")
+        h2 = hash_password("SecurePass99")
+        self.assertNotEqual(h1, h2)
+        self.assertTrue(h1.startswith("scrypt$"))
+        self.assertTrue(verify_password("SecurePass99", h1))
+        self.assertFalse(verify_password("WrongPass99", h1))
+
+    def test_security_headers_and_path_traversal_blocked(self) -> None:
+        status, html_data, headers = self.client.request("GET", "/")
+        self.assertEqual(status, 200)
+        self.assertEqual(headers.get("x-content-type-options"), "nosniff")
+        self.assertEqual(headers.get("x-frame-options"), "DENY")
+        self.assertIn("script-src 'self'", headers.get("content-security-policy", ""))
+        raw_html = html_data.get("raw", "")
+        self.assertNotIn("style=", raw_html)
+        for widget_id in ("curtainOverlay", "runway3dCard", "clothingRailTrack", "outfitModalBackdrop", "cartBagVisual"):
+            self.assertIn(widget_id, raw_html)
+
+        for bad_path in ("/../backend/config.py", "/..%2fbackend/config.py", "/%5c..%5cserver.py"):
+            s, _, _ = self.client.request("GET", bad_path)
+            self.assertIn(s, (400, 403, 404))
+
+    def test_sql_injection_attempts_fail_safely(self) -> None:
+        q_sqli = urllib.parse.quote("' OR 1=1 --")
+        status, data, _ = self.client.request(
+            "GET", f"/api/products?q={q_sqli}&sort=featured"
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(data["products"], [])
+
+        bad_sort = urllib.parse.quote("price_cents;DROP TABLE users")
+        status, _, _ = self.client.request("GET", f"/api/products?sort={bad_sort}")
+        self.assertEqual(status, 400)
+
+        bad_cat = urllib.parse.quote("Outerwear' OR '1'='1")
+        status, _, _ = self.client.request("GET", f"/api/products?category={bad_cat}")
+        self.assertEqual(status, 400)
+
+        bad_brand = urllib.parse.quote("RAYMOND' OR '1'='1")
+        status, _, _ = self.client.request("GET", f"/api/products?brand={bad_brand}")
+        self.assertEqual(status, 400)
+
+    def test_branded_collection_seed_and_brand_filter(self) -> None:
+        status, data, _ = self.client.request("GET", "/api/products")
+        self.assertEqual(status, 200)
+        self.assertEqual(len(data["products"]), 36)
+
+        for brand_name in ("RAYMOND", "ZARA STUDIO", "BIBA"):
+            brand_q = urllib.parse.quote(brand_name)
+            status, brand_data, _ = self.client.request("GET", f"/api/products?brand={brand_q}")
+            self.assertEqual(status, 200)
+            self.assertGreaterEqual(len(brand_data["products"]), 2)
+            self.assertTrue(all(p["brandLine"] == brand_name for p in brand_data["products"]))
+
+        s_cat, cat_data, _ = self.client.request("GET", "/api/categories")
+        self.assertEqual(s_cat, 200)
+        self.assertEqual(len(cat_data["categories"]), 7)
+
+        s_br, br_data, _ = self.client.request("GET", "/api/brands")
+        self.assertEqual(s_br, 200)
+        self.assertEqual(len(br_data["brands"]), 12)
+
+        from scripts.setup_mysql import _split_sql_statements
+
+        schema_sql = (Path(__file__).resolve().parent.parent / "database" / "schema.sql").read_text(encoding="utf-8")
+        stmts = _split_sql_statements(schema_sql)
+        self.assertGreaterEqual(len(stmts), 14)
+
+        section_q = urllib.parse.quote("trending")
+        status, trend_data, _ = self.client.request("GET", f"/api/products?section={section_q}")
+        self.assertEqual(status, 200)
+        self.assertGreaterEqual(len(trend_data["products"]), 4)
+
+        status, cap_data, _ = self.client.request("GET", "/api/products?maxPrice=100000")
+        self.assertEqual(status, 200)
+        self.assertTrue(all(p["priceCents"] <= 100000 for p in cap_data["products"]))
+        self.assertTrue(all(p.get("imageUrl", "").startswith("/assets/products/") for p in data["products"]))
+        self.assertTrue(all(p.get("rating", 0) >= 4.0 for p in data["products"]))
+
+        status, _, _ = self.client.request("GET", "/api/products?maxPrice=-50")
+        self.assertEqual(status, 400)
+
+        with urllib.request.urlopen(f"{self.base_url}/assets/products/chanderi_silk_saree.jpg", timeout=5) as img_resp:
+            self.assertEqual(img_resp.status, 200)
+            self.assertIn("image/jpeg", img_resp.headers.get("Content-Type", ""))
+
+    def test_spa_pages_and_contact_form_security(self) -> None:
+        for route in ("/products", "/brands", "/trending", "/blog", "/about", "/faq", "/contact", "/product/raymond-beige-blazer"):
+            status, _, headers = self.client.request("GET", route)
+            self.assertEqual(status, 200, f"Route {route} failed")
+            self.assertIn("script-src 'self'", headers.get("content-security-policy", ""))
+
+        self.client.request("GET", "/api/auth/me")
+        s_nocsrf, _, _ = self.client.request(
+            "POST",
+            "/api/contact",
+            body={
+                "fullName": "Priya Nair",
+                "email": "priya@example.com",
+                "subject": "Size Inquiry",
+                "message": "Hello, do you carry size XL in the Chanderi saree set?",
+            },
+            omit_csrf=True,
+        )
+        self.assertEqual(s_nocsrf, 403)
+
+        s_ok, contact_resp, _ = self.client.request(
+            "POST",
+            "/api/contact",
+            body={
+                "fullName": "Priya Nair",
+                "email": "priya@example.com",
+                "subject": "Size Inquiry",
+                "message": "Hello, do you carry size XL in the Chanderi saree set?",
+            },
+        )
+        self.assertEqual(s_ok, 201)
+        self.assertTrue(contact_resp["sent"])
+
+    def test_csrf_required_on_mutating_endpoints(self) -> None:
+        self.client.request("GET", "/api/auth/me")
+        status, data, _ = self.client.request(
+            "POST",
+            "/api/cart/items",
+            body={"productId": 1, "size": "M", "quantity": 1},
+            omit_csrf=True,
+        )
+        self.assertEqual(status, 403)
+        self.assertIn("CSRF", data["error"])
+
+        status, _, _ = self.client.request(
+            "POST",
+            "/api/cart/items",
+            body={"productId": 1, "size": "M", "quantity": 1},
+            csrf="forged-token",
+        )
+        self.assertEqual(status, 403)
+
+    def test_auth_cart_merge_order_and_stock_integrity(self) -> None:
+        # 1. Guest adds item to bag (Product 1: Rs.1,819.00, stock 18)
+        self.client.request("GET", "/api/auth/me")
+        status, cart, _ = self.client.request(
+            "POST",
+            "/api/cart/items",
+            body={"productId": 1, "size": "M", "quantity": 2},
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(cart["itemCount"], 2)
+        self.assertEqual(cart["subtotalCents"], 181900 * 2)
+        self.assertEqual(cart["shippingCents"], 0)  # Free shipping >= Rs.1,500
+
+        # 2. Register user (even if client tries passing role='admin', it must stay 'customer')
+        status, reg_data, _ = self.client.request(
+            "POST",
+            "/api/auth/register",
+            body={
+                "fullName": "Alex Mercer",
+                "email": "alex@example.com",
+                "password": "Password123",
+                "role": "admin",
+            },
+        )
+        self.assertEqual(status, 201)
+        self.assertEqual(reg_data["user"]["role"], "customer")
+
+        # 3. Non-admin cannot create products
+        status, _, _ = self.client.request(
+            "POST",
+            "/api/admin/products",
+            body={
+                "slug": "hacked-kurta",
+                "name": "Hacked",
+                "category": "Women Ethnic",
+                "tagline": "test",
+                "description": "test desc",
+                "priceCents": 10000,
+                "stock": 5,
+            },
+        )
+        self.assertEqual(status, 403)
+
+        # 4. Cart persisted after login/register & checkout ignores client-spoofed prices
+        status, order_data, _ = self.client.request(
+            "POST",
+            "/api/orders",
+            body={
+                "customerName": "Alex Mercer",
+                "customerEmail": "alex@example.com",
+                "shippingAddress": "Electronic City Phase 1",
+                "city": "Bengaluru",
+                "postalCode": "560100",
+                "totalCents": 1,  # Attempted price tamper
+            },
+        )
+        self.assertEqual(status, 201)
+        self.assertEqual(order_data["order"]["subtotalCents"], 181900 * 2)
+        self.assertGreater(order_data["order"]["totalCents"], 181900 * 2)
+
+        # 5. Stock decremented from 18 to 16
+        status, prod_data, _ = self.client.request("GET", "/api/products/sp-floral-georgette-maxi")
+        self.assertEqual(status, 200)
+        self.assertEqual(prod_data["product"]["stock"], 16)
+
+        # 6. Order history visible to authenticated owner only
+        status, orders_resp, _ = self.client.request("GET", "/api/orders")
+        self.assertEqual(status, 200)
+        self.assertEqual(len(orders_resp["orders"]), 1)
+
+        other_client = HttpClient(self.base_url)
+        status, _, _ = other_client.request("GET", "/api/orders")
+        self.assertEqual(status, 401)
+
+    def test_overselling_stock_blocked(self) -> None:
+        self.client.request("GET", "/api/auth/me")
+        # Product 7 (manyavar-festive-lehenga) has stock = 8
+        status, _, _ = self.client.request(
+            "POST",
+            "/api/cart/items",
+            body={"productId": 7, "size": "M", "quantity": 12},
+        )
+        self.assertEqual(status, 409)
+
+    def test_cart_idor_and_logout_rotation(self) -> None:
+        # User A adds an item
+        self.client.request("GET", "/api/auth/me")
+        status, cart_a, _ = self.client.request(
+            "POST",
+            "/api/cart/items",
+            body={"productId": 2, "size": "M", "quantity": 1},
+        )
+        self.assertEqual(status, 200)
+        item_id = cart_a["items"][0]["id"]
+
+        # User B cannot modify or delete User A's cart item
+        attacker = HttpClient(self.base_url)
+        attacker.request("GET", "/api/auth/me")
+        s_patch, _, _ = attacker.request(
+            "PATCH", f"/api/cart/items/{item_id}", body={"quantity": 5}
+        )
+        self.assertEqual(s_patch, 404)
+        s_del, _, _ = attacker.request("DELETE", f"/api/cart/items/{item_id}")
+        self.assertEqual(s_del, 404)
+
+        # Register, logout, and add same product as fresh guest without collision
+        self.client.request(
+            "POST",
+            "/api/auth/register",
+            body={
+                "fullName": "Jordan Lee",
+                "email": "jordan@example.com",
+                "password": "Password123",
+            },
+        )
+        s_out, _, _ = self.client.request("POST", "/api/auth/logout", body={})
+        self.assertEqual(s_out, 200)
+
+        s_guest, guest_cart, _ = self.client.request(
+            "POST",
+            "/api/cart/items",
+            body={"productId": 2, "size": "M", "quantity": 1},
+        )
+        self.assertEqual(s_guest, 200)
+        self.assertEqual(guest_cart["itemCount"], 1)
+
+    def test_login_rate_limiting(self) -> None:
+        self.client.request("GET", "/api/auth/me")
+        statuses = []
+        for _ in range(13):
+            s, _, _ = self.client.request(
+                "POST",
+                "/api/auth/login",
+                body={"email": "nobody@example.com", "password": "WrongPassword1"},
+            )
+            statuses.append(s)
+        self.assertIn(401, statuses)
+        self.assertEqual(statuses[-1], 429)
+
+    def test_production_https_headers_and_proxy_ip_mode(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            prod_settings = replace(
+                load_settings(
+                    sqlite_path_override=Path(tmp_dir) / "prod.db",
+                    db_engine_override="sqlite",
+                ),
+                port=0,
+                cookie_secure=True,
+                trust_proxy=True,
+            )
+            prod_httpd, _ = create_server(prod_settings)
+            prod_thread = threading.Thread(
+                target=prod_httpd.serve_forever, daemon=True
+            )
+            prod_thread.start()
+            try:
+                prod_url = f"http://127.0.0.1:{prod_httpd.server_address[1]}"
+                req = urllib.request.Request(
+                    f"{prod_url}/api/auth/me",
+                    headers={"X-Forwarded-For": "203.0.113.45"},
+                )
+                with urllib.request.urlopen(req, timeout=5) as resp:
+                    self.assertEqual(resp.status, 200)
+                    hsts = resp.headers.get("Strict-Transport-Security", "")
+                    self.assertIn("max-age=31536000", hsts)
+                    cookies = resp.headers.get_all("Set-Cookie") or []
+                    self.assertTrue(cookies)
+                    self.assertTrue(all("; Secure" in c for c in cookies))
+            finally:
+                prod_httpd.shutdown()
+                prod_httpd.server_close()
+
+    def test_auth_pages_phone_and_terms_validation(self) -> None:
+        for route in ("/login", "/signup", "/terms"):
+            status, payload, headers = self.client.request("GET", route)
+            self.assertEqual(status, 200, f"Auth page {route} failed")
+            self.assertIn("script-src 'self'", headers.get("content-security-policy", ""))
+            self.assertIn("style-src 'self'", headers.get("content-security-policy", ""))
+            self.assertNotIn("style=\"", payload.get("raw", ""))
+
+        self.client.request("GET", "/api/auth/me")
+
+        # Invalid phone rejected
+        s_bad_phone, _, _ = self.client.request(
+            "POST",
+            "/api/auth/register",
+            body={
+                "fullName": "James Kumar",
+                "email": "james@example.com",
+                "phone": "12345",
+                "password": "Password@123",
+                "acceptedTerms": True,
+            },
+        )
+        self.assertEqual(s_bad_phone, 400)
+
+        # Explicitly unaccepted terms rejected
+        s_no_terms, _, _ = self.client.request(
+            "POST",
+            "/api/auth/register",
+            body={
+                "fullName": "James Kumar",
+                "email": "james@example.com",
+                "phone": "9843012345",
+                "password": "Password@123",
+                "acceptedTerms": False,
+            },
+        )
+        self.assertEqual(s_no_terms, 400)
+
+        # Valid registration stores phone and returns it on login and /api/auth/me
+        s_ok, reg_data, _ = self.client.request(
+            "POST",
+            "/api/auth/register",
+            body={
+                "fullName": "James Kumar",
+                "email": "james@example.com",
+                "phone": "9843012345",
+                "password": "Password@123",
+                "acceptedTerms": True,
+            },
+        )
+        self.assertEqual(s_ok, 201)
+        self.assertEqual(reg_data["user"]["phone"], "9843012345")
+
+        s_me, me_data, _ = self.client.request("GET", "/api/auth/me")
+        self.assertEqual(s_me, 200)
+        self.assertEqual(me_data["user"]["phone"], "9843012345")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

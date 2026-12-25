@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Style Points</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="pageTitle">
+      <header class="brand-row">
+        <a href="/" class="brand-link" aria-label="Style Points Home">
+          <span class="brand-monogram" aria-hidden="true">SS</span>
+          <div class="brand-copy">
+            <h1 id="pageTitle">Create Account</h1>
+            <p>Join Style Points to shop &amp; track orders</p>
+          </div>
+        </a>
+        <a href="/" class="back-store-link">← Store</a>
+      </header>
+
+      <nav class="auth-tabs" aria-label="Account navigation">
+        <a href="/signup" class="auth-tab is-active" aria-current="page">Sign Up</a>
+        <a href="/login" class="auth-tab">Sign In</a>
+      </nav>
+
+      <form id="signupForm" class="form-stack" novalidate>
+        <div id="signupAlert" class="alert is-hidden" role="alert" aria-live="polite"></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <div class="input-box">
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="James Kumar"
+                autocomplete="name"
+                maxlength="120"
+                aria-describedby="fullNameError"
+                required
+              >
+            </div>
+            <span class="field-error" id="fullNameError"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <div class="input-box">
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="9843012345"
+                autocomplete="tel"
+                maxlength="10"
+                inputmode="numeric"
+                aria-describedby="phoneError"
+                required
+              >
+            </div>
+            <span class="field-error" id="phoneError"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <div class="input-box">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="james@example.com"
+              autocomplete="email"
+              maxlength="190"
+              aria-describedby="emailError"
+              required
+            >
+          </div>
+          <span class="field-error" id="emailError"></span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-box input-box--has-toggle">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Min. 8 chars"
+                autocomplete="new-password"
+                maxlength="128"
+                aria-describedby="passwordError strengthLabel"
+                required
+              >
+              <button
+                type="button"
+                class="icon-btn"
+                data-toggle-password="password"
+                aria-label="Show password"
+              ></button>
+            </div>
+            <span class="field-error" id="passwordError"></span>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="input-box input-box--has-toggle">
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Repeat password"
+                autocomplete="new-password"
+                maxlength="128"
+                aria-describedby="confirmPasswordError"
+                required
+              >
+              <button
+                type="button"
+                class="icon-btn"
+                data-toggle-password="confirmPassword"
+                aria-label="Show confirm password"
+              ></button>
+            </div>
+            <span class="field-error" id="confirmPasswordError"></span>
+          </div>
+        </div>
+
+        <div class="strength-row">
+          <div class="strength-segments" id="strengthSegments" aria-hidden="true">
+            <span class="strength-seg"></span>
+            <span class="strength-seg"></span>
+            <span class="strength-seg"></span>
+            <span class="strength-seg"></span>
+          </div>
+          <span class="strength-label" id="strengthLabel" aria-live="polite">Password rule</span>
+        </div>
+
+        <div class="field">
+          <div class="check-control">
+            <input
+              type="checkbox"
+              id="terms"
+              name="terms"
+              aria-label="I agree to the Terms and Conditions and Privacy Policy"
+              aria-describedby="termsError"
+              required
+            >
+            <span>
+              <label for="terms">I agree to the</label>
+              <button type="button" class="link-btn" id="openTermsBtn">Terms &amp; Conditions</button>
+              and
+              <a href="/terms" class="text-link" target="_blank" rel="noopener">Privacy Policy</a>
+            </span>
+          </div>
+          <span class="field-error" id="termsError"></span>
+        </div>
+
+        <button type="submit" class="btn btn--primary" id="signupSubmitBtn">
+          Create Account
+        </button>
+      </form>
+    </section>
+
+    <footer class="shell-footer">
+      <span class="shell-footer__badge">
+        <span class="dot-indicator" aria-hidden="true"></span>
+        Scrypt Auth · CSRF Protected
+      </span>
+      <nav class="shell-footer__links" aria-label="Footer links">
+        <a href="/terms" class="text-link--muted">Terms</a>
+        <a href="/login" class="text-link--muted">Sign In</a>
+      </nav>
+    </footer>
+  </main>
+
+  <!-- Terms & Conditions Modal -->
+  <div
+    class="modal-backdrop is-hidden"
+    id="termsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="termsModalTitle"
+  >
+    <div class="modal">
+      <div class="modal__header">
+        <h2 id="termsModalTitle">Terms &amp; Conditions</h2>
+        <button
+          type="button"
+          class="icon-btn modal__close"
+          id="closeTermsBtn"
+          aria-label="Close terms dialog"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p class="modal__effective">Effective Date: December 19, 2026</p>
+        <h3>1. Acceptance of Terms</h3>
+        <p>
+          By creating a Style Points account or placing an order, you agree to these Terms &amp;
+          Conditions and our Privacy Policy.
+        </p>
+        <h3>2. Account Security &amp; Accuracy</h3>
+        <p>
+          You agree to provide accurate details (full name, email, and 10-digit phone number)
+          and keep your password confidential.
+        </p>
+        <h3>3. Orders, Shipping &amp; Returns</h3>
+        <p>
+          Orders over Rs.1,500 qualify for complimentary express shipping. Please ensure your
+          delivery address and phone number are valid prior to checkout.
+        </p>
+        <h3>4. Security &amp; Privacy</h3>
+        <p>
+          Style Points hashes passwords with per-user random salts using <code>scrypt</code>,
+          protects forms with CSRF tokens, and manages sessions using HttpOnly cookies.
+        </p>
+      </div>
+      <div class="modal__footer">
+        <a href="/terms" class="btn btn--secondary btn--auto" target="_blank" rel="noopener">
+          Full Policy
+        </a>
+        <button type="button" class="btn btn--primary btn--auto" id="acceptTermsBtn">
+          Accept &amp; Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/auth.js"></script>
+</body>
+</html>

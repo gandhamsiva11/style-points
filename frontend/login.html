@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Style Points</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <main class="auth-shell auth-shell--narrow">
+    <section class="auth-card" aria-labelledby="pageTitle">
+      <header class="brand-row">
+        <a href="/" class="brand-link" aria-label="Style Points Home">
+          <span class="brand-monogram" aria-hidden="true">SS</span>
+          <div class="brand-copy">
+            <h1 id="pageTitle">Welcome back</h1>
+            <p id="pageSubtitle">Sign in to your Style Points account</p>
+          </div>
+        </a>
+        <a href="/" class="back-store-link">← Store</a>
+      </header>
+
+      <nav class="auth-tabs" id="loginTabs" aria-label="Account navigation">
+        <a href="/signup" class="auth-tab">Sign Up</a>
+        <a href="/login" class="auth-tab is-active" aria-current="page">Sign In</a>
+      </nav>
+
+      <!-- Sign In Form -->
+      <form id="loginForm" class="form-stack" novalidate>
+        <div id="loginAlert" class="alert is-hidden" role="alert" aria-live="polite"></div>
+
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <div class="input-box">
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              placeholder="james@example.com"
+              autocomplete="email"
+              maxlength="190"
+              aria-describedby="loginEmailError"
+              required
+            >
+          </div>
+          <span class="field-error" id="loginEmailError"></span>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="input-box input-box--has-toggle">
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              maxlength="128"
+              aria-describedby="loginPasswordError"
+              required
+            >
+            <button
+              type="button"
+              class="icon-btn"
+              data-toggle-password="loginPassword"
+              aria-label="Show password"
+            ></button>
+          </div>
+          <span class="field-error" id="loginPasswordError"></span>
+        </div>
+
+        <div class="check-row">
+          <div class="check-control">
+            <input type="checkbox" id="rememberEmail" name="rememberEmail">
+            <label for="rememberEmail">Remember email</label>
+          </div>
+          <a href="/terms" class="text-link--muted">Terms &amp; Privacy</a>
+        </div>
+
+        <button type="submit" class="btn btn--primary" id="loginSubmitBtn">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Authenticated Session Overview -->
+      <div id="sessionPanel" class="session-panel is-hidden">
+        <div class="alert alert--success" role="status">
+          You are signed in securely to Style Points.
+        </div>
+
+        <div class="session-profile">
+          <div class="avatar" id="sessionAvatar" aria-hidden="true">U</div>
+          <div class="session-meta">
+            <h2 id="sessionName">Member</h2>
+            <p id="sessionEmail">member@example.com</p>
+          </div>
+        </div>
+
+        <dl class="kv-list">
+          <div class="kv-item">
+            <dt>Member ID</dt>
+            <dd id="sessionId">—</dd>
+          </div>
+          <div class="kv-item">
+            <dt>Phone</dt>
+            <dd id="sessionPhone">—</dd>
+          </div>
+          <div class="kv-item">
+            <dt>Role</dt>
+            <dd id="sessionRole">CUSTOMER</dd>
+          </div>
+          <div class="kv-item">
+            <dt>Protection</dt>
+            <dd>Scrypt + CSRF</dd>
+          </div>
+        </dl>
+
+        <div class="session-actions">
+          <a href="/" class="btn btn--primary">Back to Store</a>
+          <button type="button" class="btn btn--secondary" id="signOutBtn">Sign Out</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="shell-footer">
+      <span class="shell-footer__badge">
+        <span class="dot-indicator" aria-hidden="true"></span>
+        Scrypt Auth · CSRF Protected
+      </span>
+      <nav class="shell-footer__links" aria-label="Footer links">
+        <a href="/terms" class="text-link--muted">Terms</a>
+        <a href="/signup" class="text-link--muted">Create Account</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script src="/auth.js"></script>
+</body>
+</html>

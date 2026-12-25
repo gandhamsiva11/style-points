@@ -1,0 +1,8 @@
+.env
+database/.secret_key
+database/*.db
+database/*.db-wal
+database/*.db-shm
+__pycache__/
+*.pyc
+.pytest_cache/

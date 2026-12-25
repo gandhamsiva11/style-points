@@ -1,0 +1,12 @@
+.git/
+.gitignore
+.env
+.vscode/
+__pycache__/
+*.pyc
+database/.secret_key
+database/*.db
+database/*.db-wal
+database/*.db-shm
+tests/
+README.md
