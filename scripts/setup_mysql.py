@@ -116,16 +116,24 @@ def apply_schema_and_migrate(
                     if row:
                         user_id_map[int(u["id"])] = int(row["id"])
 
-                # 2. Sync product stock levels for active slugs
+                # 2. Sync product stock and updated pricing for active slugs
                 product_id_map: dict[int, int] = {}
-                for p in sconn.execute("SELECT id, slug, stock FROM products").fetchall():
+                for p in sconn.execute(
+                    "SELECT id, slug, price_cents, mrp_cents, badge, stock FROM products"
+                ).fetchall():
                     cur.execute("SELECT id FROM products WHERE slug = %s", (p["slug"],))
                     prow = cur.fetchone()
                     if prow:
                         product_id_map[int(p["id"])] = int(prow["id"])
                         cur.execute(
-                            "UPDATE products SET stock = %s WHERE id = %s",
-                            (int(p["stock"]), int(prow["id"])),
+                            "UPDATE products SET price_cents = %s, mrp_cents = %s, badge = %s, stock = %s WHERE id = %s",
+                            (
+                                int(p["price_cents"]),
+                                int(p["mrp_cents"]) if p["mrp_cents"] is not None else None,
+                                p["badge"],
+                                int(p["stock"]),
+                                int(prow["id"]),
+                            ),
                         )
 
                 # 3. Migrate orders & order_items

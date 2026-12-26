@@ -172,7 +172,7 @@
     allProducts: [],
     selectedCategory: "All",
     selectedBrand: "All",
-    maxPriceRupees: 6000,
+    maxPriceRupees: 2000,
     searchQuery: "",
     featuredOnly: false,
     sortBy: "featured",
@@ -724,7 +724,7 @@
     if (state.selectedBrand !== "All") params.set("brand", state.selectedBrand);
     if (state.searchQuery.trim()) params.set("q", state.searchQuery.trim());
     if (state.featuredOnly) params.set("featured", "1");
-    if (state.maxPriceRupees < 6000) params.set("maxPrice", String(state.maxPriceRupees * 100));
+    if (state.maxPriceRupees < 2000) params.set("maxPrice", String(state.maxPriceRupees * 100));
     params.set("sort", state.sortBy);
 
     const data = await apiRequest(`/api/products?${params.toString()}`);
@@ -735,7 +735,7 @@
       state.selectedBrand === "All" &&
       !state.searchQuery.trim() &&
       !state.featuredOnly &&
-      state.maxPriceRupees >= 6000
+      state.maxPriceRupees >= 2000
     ) {
       state.allProducts = state.products.slice();
       renderBrandsSections();
@@ -1211,12 +1211,12 @@
     state.selectedBrand = "All";
     state.searchQuery = "";
     state.featuredOnly = false;
-    state.maxPriceRupees = 6000;
+    state.maxPriceRupees = 2000;
     state.sortBy = "featured";
     document.getElementById("searchInput").value = "";
     document.getElementById("featuredOnlyToggle").checked = false;
-    document.getElementById("maxPriceRange").value = "6000";
-    document.getElementById("maxPriceLabel").textContent = "Rs.6,000.00";
+    document.getElementById("maxPriceRange").value = "2000";
+    document.getElementById("maxPriceLabel").textContent = "Rs.2,000.00";
     document.getElementById("sortSelect").value = "featured";
     setBrandFilter("All");
     setCategoryFilter("All");
@@ -1283,7 +1283,7 @@
     });
 
     document.getElementById("maxPriceRange").addEventListener("input", (ev) => {
-      state.maxPriceRupees = Number(ev.target.value || 6000);
+      state.maxPriceRupees = Number(ev.target.value || 2000);
       document.getElementById("maxPriceLabel").textContent = formatMoney(state.maxPriceRupees * 100);
       loadProducts().catch((e) => showToast(e.message, true));
     });

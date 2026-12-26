@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=2.1">
 </head>
 <body>
   <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
@@ -32,15 +32,21 @@
     <div class="ambient-grid"></div>
   </div>
 
-  <!-- Top Utility Bar -->
+  <!-- Top Moving Announcement & Utility Bar -->
   <div class="utility-bar">
     <div class="container utility-inner">
-      <div class="utility-left">
-        <a href="#/about">About Us</a>
-        <span class="utility-sep" aria-hidden="true">|</span>
-        <a href="#/faq">Shipping &amp; FAQ</a>
-        <span class="utility-sep" aria-hidden="true">|</span>
-        <span>Complimentary Express Shipping over Rs.1,500</span>
+      <div class="utility-marquee" aria-label="Store announcements">
+        <div class="utility-marquee-track">
+          <span>Complimentary Express Shipping over Rs.1,500</span>
+          <span class="utility-sep" aria-hidden="true">✦</span>
+          <span>New Branded Collection — Every Piece Below Rs.2,000</span>
+          <span class="utility-sep" aria-hidden="true">✦</span>
+          <span>36 Curated Styles · 12 Official Partner Brands</span>
+          <span class="utility-sep" aria-hidden="true">✦</span>
+          <span>Complimentary Express Shipping over Rs.1,500</span>
+          <span class="utility-sep" aria-hidden="true">✦</span>
+          <span>New Branded Collection — Every Piece Below Rs.2,000</span>
+        </div>
       </div>
       <div class="utility-right">
         <a href="/login">Sign In</a>
@@ -225,7 +231,7 @@
 
       <section class="hero-banner" aria-labelledby="heroHeading">
         <div class="hero-copy">
-          <span class="hero-eyebrow">STYLE POINTS · BRANDED COLLECTION ’26</span>
+          <span class="hero-eyebrow">STYLE POINTS · BRANDED COLLECTION ’26 · ALL UNDER Rs.2,000</span>
           <h1 id="heroHeading">Vogue Tides</h1>
           <p class="hero-subtitle">Softness Echoes Everywhere</p>
           <div class="hero-pill">Calm drifts through every silhouette</div>
@@ -369,8 +375,8 @@
 
           <div class="filter-controls-right">
             <label class="price-range-inline">
-              <span>Max: <strong id="maxPriceLabel">Rs.6,000.00</strong></span>
-              <input id="maxPriceRange" type="range" min="1000" max="6000" step="250" value="6000" aria-label="Maximum price in Rupees">
+              <span>Max: <strong id="maxPriceLabel">Rs.2,000.00</strong></span>
+              <input id="maxPriceRange" type="range" min="500" max="2000" step="100" value="2000" aria-label="Maximum price in Rupees">
             </label>
 
             <label class="toggle-chip">
@@ -646,6 +652,27 @@
         <p class="footer-copy">Copyright © 2026 Style Points · All rights reserved</p>
       </div>
     </div>
+
+    <div class="bottom-bar">
+      <div class="container bottom-bar-inner">
+        <nav class="bottom-bar-links" aria-label="Bottom bar links">
+          <a href="#/about">About Us</a>
+          <span class="utility-sep" aria-hidden="true">|</span>
+          <a href="#/faq">Shipping &amp; FAQ</a>
+          <span class="utility-sep" aria-hidden="true">|</span>
+          <a href="#/products">Shop Under Rs.2,000</a>
+          <span class="utility-sep" aria-hidden="true">|</span>
+          <a href="#/contact">Contact Us</a>
+          <span class="utility-sep" aria-hidden="true">|</span>
+          <a href="/terms">Terms &amp; Privacy</a>
+        </nav>
+        <div class="bottom-bar-meta">
+          <span>Complimentary Express Shipping over Rs.1,500</span>
+          <span class="utility-sep" aria-hidden="true">·</span>
+          <span>v2.1</span>
+        </div>
+      </div>
+    </div>
   </footer>
 
   <!-- Quick View Modal (3D Rotate + Prev/Next Sheet) -->
@@ -903,6 +930,6 @@
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js" defer></script>
+  <script src="/app.js?v=2.1" defer></script>
 </body>
 </html>

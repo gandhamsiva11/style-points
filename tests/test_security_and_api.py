@@ -163,6 +163,7 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
         status, cap_data, _ = self.client.request("GET", "/api/products?maxPrice=100000")
         self.assertEqual(status, 200)
         self.assertTrue(all(p["priceCents"] <= 100000 for p in cap_data["products"]))
+        self.assertTrue(all(p["priceCents"] < 200000 for p in data["products"]))
         self.assertTrue(all(p.get("imageUrl", "").startswith("/assets/products/") for p in data["products"]))
         self.assertTrue(all(p.get("rating", 0) >= 4.0 for p in data["products"]))
 
