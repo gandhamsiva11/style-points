@@ -49,6 +49,10 @@ ALLOWED_CATEGORIES = frozenset(
         "Denim & Bottoms",
         "Active & Inners",
         "Accessories",
+        "Watches",
+        "Winter Store",
+        "Jackets & Sweatshirts",
+        "Formal Shoes",
     }
 )
 ALLOWED_BRANDS = frozenset(
@@ -66,6 +70,10 @@ ALLOWED_BRANDS = frozenset(
         "BIBA",
         "PUMA SPORT",
         "FLIPKART GEN-Z MEN",
+        "CURREN & LOUIS DEVIN",
+        "FLIPKART WINTER STORE",
+        "WROGN & METRONAUT",
+        "BATA & LIBERTY",
     }
 )
 ALLOWED_SECTIONS = frozenset({"trending", "recent", "featured"})

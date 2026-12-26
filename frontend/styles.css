@@ -440,6 +440,77 @@ body {
   color: var(--muted);
 }
 
+/* Top Category Bar (Watches, Winter Store, Jackets & Sweatshirts, Formal Shoes) */
+.top-category-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(71, 48, 32, 0.12);
+  flex-wrap: wrap;
+}
+
+.top-cat-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.top-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(71, 48, 32, 0.18);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--espresso);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.top-cat-pill:hover,
+.top-cat-pill.is-active {
+  background: var(--espresso);
+  color: #fff;
+  border-color: var(--espresso);
+  transform: translateY(-1px);
+}
+
+.top-cat-tag {
+  font-size: 0.65rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: var(--radius-pill);
+  background: rgba(189, 136, 99, 0.22);
+  color: var(--espresso);
+}
+
+.top-cat-pill:hover .top-cat-tag,
+.top-cat-pill.is-active .top-cat-tag {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.top-cat-ext {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--espresso);
+  text-decoration: none;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(189, 136, 99, 0.45);
+  background: rgba(189, 136, 99, 0.14);
+}
+
+.top-cat-ext:hover {
+  background: var(--camel);
+  color: #fff;
+}
+
 /* Main Content */
 .main-content {
   padding-block: 1.5rem 3.2rem;

@@ -93,6 +93,34 @@
       url: "https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802",
       siteLabel: "flipkart.com/gen-z-men",
     },
+    {
+      name: "CURREN & LOUIS DEVIN",
+      tagline: "Men's Watches · Flipkart Popularity Pick",
+      description: "Chronograph quartz watches, two-tone emerald straps, and dress analog dials by Curren, Louis Devin, SKMEI, Fogg & Daniel Radcliffe.",
+      url: "https://www.flipkart.com/watches/pr?sid=r18%2Cf13&sort=popularity&p%5B%5D=facets.ideal_for%255B%255D%3DMen&param=4579",
+      siteLabel: "flipkart.com/watches",
+    },
+    {
+      name: "FLIPKART WINTER STORE",
+      tagline: "Winter Store · Knitwear, Overcoats & Warm Sets",
+      description: "Ribbed pullovers, wool-blend winter overcoats, cozy mufflers, and cold-weather essentials curated from Flipkart Winter Store.",
+      url: "https://www.flipkart.com/ls-bf-winter-at-store?param=89876567",
+      siteLabel: "flipkart.com/winter-store",
+    },
+    {
+      name: "WROGN & METRONAUT",
+      tagline: "Jackets & Sweatshirts · Flipkart Winter Wear",
+      description: "Solid casual bomber jackets, colorblock zip layers, and heavyweight fleece sweatshirts from Wrogn, Metronaut, Wildcraft & Force NXT.",
+      url: "https://www.flipkart.com/clothing-and-accessories/winter-wear/~cs-63f0r16b4e/pr?sid=clo%2Cqvw&collection-tab-name=Jackets%2C+Swearshirts&param=2435",
+      siteLabel: "flipkart.com/jackets-sweatshirts",
+    },
+    {
+      name: "BATA & LIBERTY",
+      tagline: "Men's Formal Shoes · Flipkart Footwear Collection",
+      description: "Tan PU-sole Oxfords, black leather token Derbies, and metal-buckle slip-on formal loafers from Bata, Liberty Fortune & Rockfield.",
+      url: "https://www.flipkart.com/mens-footwear/mens-formal-shoes/pr?sid=osp%2Ccil%2Cssb&param=wj432w",
+      siteLabel: "flipkart.com/formal-shoes",
+    },
   ];
 
   const BRAND_URL_MAP = new Map(BRAND_CATALOG.map((b) => [b.name, b]));
@@ -105,16 +133,20 @@
     { category: "Denim & Bottoms", sub: "Jeans & Trousers", type: "denim", color: "#1e3a5f", accent: "#d4a373", imageUrl: "/assets/products/selvedge_denim_outfit.jpg" },
     { category: "Active & Inners", sub: "Sport & Thermals", type: "hoodie", color: "#5c4b43", accent: "#e6ccb2", imageUrl: "/assets/products/tech_fleece_activewear.jpg" },
     { category: "Accessories", sub: "Totes, Caps & Frames", type: "tote", color: "#473020", accent: "#c7b2a1", imageUrl: "/assets/products/accessories_collection.jpg" },
+    { category: "Watches", sub: "Chronograph & Analog", type: "watch", color: "#1f4d3b", accent: "#bd8863", imageUrl: "/assets/products/mens_watches.jpg" },
+    { category: "Winter Store", sub: "Coats & Sweaters", type: "sweater", color: "#c7b2a1", accent: "#473020", imageUrl: "/assets/products/winter_store_knitwear.jpg" },
+    { category: "Jackets & Sweatshirts", sub: "Bombers & Fleece", type: "jacket", color: "#473020", accent: "#bd8863", imageUrl: "/assets/products/winter_jackets_sweatshirts.jpg" },
+    { category: "Formal Shoes", sub: "Oxfords & Derbies", type: "shoe", color: "#9c5a2d", accent: "#252525", imageUrl: "/assets/products/mens_formal_shoes.jpg" },
   ];
 
   const GENZ_SHORTCUTS = [
+    { label: "Watches (Men)", tag: "From Rs.549", imageUrl: "/assets/products/mens_watches.jpg", brand: "All", category: "Watches" },
+    { label: "Winter Store", tag: "49–63% Off", imageUrl: "/assets/products/winter_store_knitwear.jpg", brand: "All", category: "Winter Store" },
+    { label: "Jackets & Sweatshirts", tag: "From Rs.478", imageUrl: "/assets/products/winter_jackets_sweatshirts.jpg", brand: "All", category: "Jackets & Sweatshirts" },
+    { label: "Formal Shoes", tag: "From Rs.544", imageUrl: "/assets/products/mens_formal_shoes.jpg", brand: "All", category: "Formal Shoes" },
     { label: "Boxy & Leather Shirts", tag: "50% Off", imageUrl: "/assets/products/black_formal_shirt.jpg", brand: "FLIPKART GEN-Z MEN", category: "Men Formal & Casual" },
-    { label: "Varsity & Mesh Tees", tag: "From Rs.499", imageUrl: "/assets/products/maroon_shirt_chinos.jpg", brand: "FLIPKART GEN-Z MEN", category: "Active & Inners" },
-    { label: "Doomsday Hoodies", tag: "New Drop", imageUrl: "/assets/products/tech_fleece_activewear.jpg", brand: "FLIPKART GEN-Z MEN", category: "Active & Inners" },
     { label: "Barrel Fits & Denim", tag: "Min 50% Off", imageUrl: "/assets/products/selvedge_denim_outfit.jpg", brand: "FLIPKART GEN-Z MEN", category: "Denim & Bottoms" },
-    { label: "Korean Trousers", tag: "Film Drop", imageUrl: "/assets/products/beige_formal_blazer.jpg", brand: "FLIPKART GEN-Z MEN", category: "Denim & Bottoms" },
-    { label: "Indie-Core Kurtas", tag: "Rs.399 Deal", imageUrl: "/assets/products/royal_silk_sherwani.jpg", brand: "FLIPKART GEN-Z MEN", category: "Men Traditional" },
-    { label: "Gen-Z AW ’26 Store", tag: "10 Drops", imageUrl: "/assets/products/selvedge_denim_outfit.jpg", brand: "FLIPKART GEN-Z MEN", category: "All" },
+    { label: "Doomsday Hoodies", tag: "New Drop", imageUrl: "/assets/products/tech_fleece_activewear.jpg", brand: "FLIPKART GEN-Z MEN", category: "Active & Inners" },
     { label: "Flipkart Live ↗", tag: "Official", imageUrl: "/assets/products/accessories_collection.jpg", externalUrl: "https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802" },
   ];
 
@@ -203,6 +235,9 @@
     tote: ["M86 58 C86 24 134 24 134 58 L156 58 L164 170 L56 170 L64 58 Z"],
     cap: ["M56 108 C56 58 164 58 164 108 L184 122 C156 132 82 132 56 118 Z"],
     sunglasses: ["M42 86 L98 86 L94 122 C74 126 50 122 42 108 Z", "M122 86 L178 86 L178 108 C170 122 146 126 126 122 Z", "M98 92 L122 92"],
+    watch: ["M90 22 L130 22 L130 58 L90 58 Z", "M90 142 L130 142 L130 178 L90 178 Z", "M74 100 A36 36 0 1 0 146 100 A36 36 0 1 0 74 100 Z"],
+    sweater: ["M64 34 L94 26 C104 38 116 38 126 26 L156 34 L176 82 L152 92 L144 62 L144 162 L76 162 L76 62 L68 92 L44 82 Z"],
+    shoe: ["M42 126 L86 92 L114 114 L178 122 C188 126 188 144 174 148 L44 148 Z"],
   };
 
   const state = {
@@ -1441,6 +1476,25 @@
 
     document.querySelectorAll(".cat-pill").forEach((btn) => {
       btn.addEventListener("click", () => setCategoryFilter(btn.dataset.category || "All"));
+    });
+    document.querySelectorAll(".top-cat-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".top-cat-pill").forEach((p) => p.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        if (btn.dataset.topBrand) {
+          state.selectedCategory = "All";
+          setBrandFilter(btn.dataset.topBrand);
+        } else {
+          state.selectedBrand = "All";
+          document.querySelectorAll(".brand-pill").forEach((p) => {
+            const active = p.dataset.brand === "All";
+            p.classList.toggle("is-active", active);
+            p.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          setCategoryFilter(btn.dataset.topCategory || "All");
+        }
+        navigateTo("/products");
+      });
     });
     document.querySelectorAll(".brand-pill").forEach((btn) => {
       btn.addEventListener("click", () => setBrandFilter(btn.dataset.brand || "All"));
