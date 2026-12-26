@@ -107,6 +107,38 @@
     { category: "Accessories", sub: "Totes, Caps & Frames", type: "tote", color: "#473020", accent: "#c7b2a1", imageUrl: "/assets/products/accessories_collection.jpg" },
   ];
 
+  const GENZ_SHORTCUTS = [
+    { label: "Boxy & Leather Shirts", tag: "50% Off", imageUrl: "/assets/products/black_formal_shirt.jpg", brand: "FLIPKART GEN-Z MEN", category: "Men Formal & Casual" },
+    { label: "Varsity & Mesh Tees", tag: "From Rs.499", imageUrl: "/assets/products/maroon_shirt_chinos.jpg", brand: "FLIPKART GEN-Z MEN", category: "Active & Inners" },
+    { label: "Doomsday Hoodies", tag: "New Drop", imageUrl: "/assets/products/tech_fleece_activewear.jpg", brand: "FLIPKART GEN-Z MEN", category: "Active & Inners" },
+    { label: "Barrel Fits & Denim", tag: "Min 50% Off", imageUrl: "/assets/products/selvedge_denim_outfit.jpg", brand: "FLIPKART GEN-Z MEN", category: "Denim & Bottoms" },
+    { label: "Korean Trousers", tag: "Film Drop", imageUrl: "/assets/products/beige_formal_blazer.jpg", brand: "FLIPKART GEN-Z MEN", category: "Denim & Bottoms" },
+    { label: "Indie-Core Kurtas", tag: "Rs.399 Deal", imageUrl: "/assets/products/royal_silk_sherwani.jpg", brand: "FLIPKART GEN-Z MEN", category: "Men Traditional" },
+    { label: "Gen-Z AW ’26 Store", tag: "10 Drops", imageUrl: "/assets/products/selvedge_denim_outfit.jpg", brand: "FLIPKART GEN-Z MEN", category: "All" },
+    { label: "Flipkart Live ↗", tag: "Official", imageUrl: "/assets/products/accessories_collection.jpg", externalUrl: "https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802" },
+  ];
+
+  const GENZ_TREND_CARDS = [
+    { title: "Leather Shirts & Zip Shackets", offer: "Min. 50% Off", slug: "fk-genz-oxblood-leather-shirt", imageUrl: "/assets/products/black_formal_shirt.jpg", note: "Oxblood & boxy AW '26 tailoring" },
+    { title: "Barrel Fits & Wide Jeans", offer: "Min. 50% Off", slug: "fk-genz-barrel-wash-jeans", imageUrl: "/assets/products/selvedge_denim_outfit.jpg", note: "Vintage faded wide-leg architecture" },
+    { title: "Raglan & Worldwide Tees", offer: "From Rs.499", slug: "fk-genz-raglan-varsity-tee", imageUrl: "/assets/products/tech_fleece_activewear.jpg", note: "Oversized varsity & mesh drop-shoulder" },
+    { title: "Indie Core Festive Kurtas", offer: "69% Off · Rs.399", slug: "fk-genz-indie-jacquard-kurta", imageUrl: "/assets/products/royal_silk_sherwani.jpg", note: "Desi glam jacquard weave for celebrations" },
+  ];
+
+  const GENZ_FILM_PALETTES = [
+    { name: "DUSTY SAGE × RED EARTH", slug: "fk-genz-dusty-sage-korean-pants", swatchA: "#556b5d", swatchB: "#a84a32", caption: "Pleated Korean Pants + Red-Earth Knit" },
+    { name: "TEAL × CLOUD DANCER", slug: "fk-genz-teal-camp-shirt", swatchA: "#2b6777", swatchB: "#f3ede7", caption: "Ocean-Teal Boxy Shirt + Cream Drape" },
+    { name: "ELECTRIC INDIGO × PASTELS", slug: "fk-genz-cobalt-utility-bomber", swatchA: "#263c7a", swatchB: "#d4a373", caption: "Cobalt Utility Bomber + Warm Ivory" },
+    { name: "WAX PAPER × BERRY JAM", slug: "fk-genz-oxblood-leather-shirt", swatchA: "#473020", swatchB: "#5c242b", caption: "Oxblood Shacket + Espresso Heritage" },
+  ];
+
+  const PRICE_STEAL_TIERS = [
+    { label: "Under Rs.499", maxRupees: 500, sub: "Varsity Tees & Indie Kurtas", badge: "STEAL DEAL" },
+    { label: "Under Rs.999", maxRupees: 1000, sub: "Mesh Jerseys, Polos & Camp Shirts", badge: "HOT PICK" },
+    { label: "Under Rs.1,499", maxRupees: 1500, sub: "Barrel Jeans, Korean Pants & Shackets", badge: "BEST VALUE" },
+    { label: "Under Rs.1,999", maxRupees: 2000, sub: "Full AW ’26 Outerwear, Blazers & Sarees", badge: "ALL STORE" },
+  ];
+
   const BLOG_POSTS = [
     {
       tag: "EVERYDAY ELEGANCE",
@@ -524,6 +556,136 @@
     }
   }
 
+  function renderGenZFlipkartSections() {
+    const shortcutsEl = document.getElementById("genzShortcutsRow");
+    if (shortcutsEl) {
+      shortcutsEl.replaceChildren();
+      for (const item of GENZ_SHORTCUTS) {
+        if (item.externalUrl) {
+          const link = el("a", "fk-shortcut-tile");
+          link.href = item.externalUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          const imgWrap = el("div", "fk-shortcut-img");
+          imgWrap.appendChild(buildProductMedia({ name: item.label, imageUrl: item.imageUrl }, 74));
+          link.append(imgWrap, el("span", "fk-shortcut-tag", item.tag), el("strong", "", item.label));
+          attachCard3dTilt(link);
+          shortcutsEl.appendChild(link);
+        } else {
+          const btn = el("button", "fk-shortcut-tile");
+          btn.type = "button";
+          const imgWrap = el("div", "fk-shortcut-img");
+          imgWrap.appendChild(buildProductMedia({ name: item.label, imageUrl: item.imageUrl }, 74));
+          btn.append(imgWrap, el("span", "fk-shortcut-tag", item.tag), el("strong", "", item.label));
+          btn.addEventListener("click", () => {
+            state.selectedBrand = item.brand || "All";
+            state.selectedCategory = item.category || "All";
+            document.querySelectorAll(".brand-pill").forEach((p) => {
+              const active = p.dataset.brand === state.selectedBrand;
+              p.classList.toggle("is-active", active);
+              p.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+            document.querySelectorAll(".cat-pill").forEach((p) => {
+              const active = p.dataset.category === state.selectedCategory;
+              p.classList.toggle("is-active", active);
+              p.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+            loadProducts().catch((e) => showToast(e.message, true));
+            navigateTo("/products");
+          });
+          attachCard3dTilt(btn);
+          shortcutsEl.appendChild(btn);
+        }
+      }
+    }
+
+    const binderEl = document.getElementById("genzTrendBinderGrid");
+    if (binderEl) {
+      binderEl.replaceChildren();
+      for (const t of GENZ_TREND_CARDS) {
+        const card = el("button", "fk-binder-card glass-panel");
+        card.type = "button";
+        const rings = el("div", "fk-binder-rings");
+        rings.setAttribute("aria-hidden", "true");
+        rings.append(el("span"), el("span"), el("span"), el("span"));
+        const media = el("div", "fk-binder-media");
+        media.appendChild(buildProductMedia({ name: t.title, imageUrl: t.imageUrl }, 150));
+        card.append(
+          rings,
+          media,
+          el("span", "fk-off-ribbon", t.offer),
+          el("h3", "", t.title),
+          el("p", "muted-sub", t.note)
+        );
+        card.addEventListener("click", () => {
+          const found = state.allProducts.find((p) => p.slug === t.slug);
+          if (found) {
+            openProductModal(found);
+          } else {
+            navigateTo(`/product/${t.slug}`);
+          }
+        });
+        attachCard3dTilt(card);
+        binderEl.appendChild(card);
+      }
+    }
+
+    const filmEl = document.getElementById("genzFilmGrid");
+    if (filmEl) {
+      filmEl.replaceChildren();
+      for (const f of GENZ_FILM_PALETTES) {
+        const frame = el("button", "fk-film-card");
+        frame.type = "button";
+        const holesTop = el("div", "fk-film-perfs");
+        holesTop.setAttribute("aria-hidden", "true");
+        const swatches = el("div", "fk-film-swatches");
+        const swA = el("span", "fk-film-swatch");
+        swA.style.backgroundColor = f.swatchA;
+        const swB = el("span", "fk-film-swatch");
+        swB.style.backgroundColor = f.swatchB;
+        swatches.append(swA, swB);
+        frame.append(
+          holesTop,
+          el("strong", "fk-film-title", f.name),
+          swatches,
+          el("span", "fk-film-caption", f.caption)
+        );
+        frame.addEventListener("click", () => {
+          const found = state.allProducts.find((p) => p.slug === f.slug);
+          if (found) openProductModal(found);
+          else navigateTo(`/product/${f.slug}`);
+        });
+        attachCard3dTilt(frame);
+        filmEl.appendChild(frame);
+      }
+    }
+
+    const stealsEl = document.getElementById("priceStealsGrid");
+    if (stealsEl) {
+      stealsEl.replaceChildren();
+      for (const tier of PRICE_STEAL_TIERS) {
+        const card = el("button", "fk-steal-card glass-panel");
+        card.type = "button";
+        card.append(
+          el("span", "cat-chip", tier.badge),
+          el("strong", "fk-steal-price", tier.label),
+          el("span", "muted-sub", tier.sub)
+        );
+        card.addEventListener("click", () => {
+          state.selectedBrand = "All";
+          state.selectedCategory = "All";
+          state.maxPriceRupees = tier.maxRupees;
+          document.getElementById("maxPriceRange").value = String(tier.maxRupees);
+          document.getElementById("maxPriceLabel").textContent = formatMoney(tier.maxRupees * 100);
+          loadProducts().catch((e) => showToast(e.message, true));
+          navigateTo("/products");
+        });
+        attachCard3dTilt(card);
+        stealsEl.appendChild(card);
+      }
+    }
+  }
+
   function renderBlogGrids() {
     for (const id of ["homeBlogGrid", "blogPageGrid"]) {
       const grid = document.getElementById(id);
@@ -750,6 +912,7 @@
       renderShowcaseColumns();
       renderRunwayStage();
       renderClothingRail();
+      renderGenZFlipkartSections();
       if (state.route === "/trending") renderTrendingPage();
     }
     renderProducts();
@@ -1289,6 +1452,23 @@
       });
     });
 
+    const exploreGenZBtn = document.getElementById("exploreGenZBrandBtn");
+    if (exploreGenZBtn) {
+      exploreGenZBtn.addEventListener("click", () => {
+        setBrandFilter("FLIPKART GEN-Z MEN");
+        navigateTo("/products");
+      });
+    }
+    const shopDoomsdayBtn = document.getElementById("shopDoomsdayBtn");
+    if (shopDoomsdayBtn) {
+      shopDoomsdayBtn.addEventListener("click", () => {
+        state.selectedBrand = "FLIPKART GEN-Z MEN";
+        state.selectedCategory = "Active & Inners";
+        loadProducts().catch((e) => showToast(e.message, true));
+        navigateTo("/products");
+      });
+    }
+
     document.querySelectorAll("[data-section-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-section-tab]").forEach((t) => t.classList.remove("is-active"));
@@ -1656,6 +1836,7 @@
 
   async function bootstrap() {
     renderEliteCategories();
+    renderGenZFlipkartSections();
     renderBlogGrids();
     renderFaqList();
     wireEvents();

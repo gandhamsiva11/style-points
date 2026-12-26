@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=2.2">
+  <link rel="stylesheet" href="/styles.css?v=2.3">
 </head>
 <body>
   <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
@@ -153,6 +153,11 @@
   <main id="top" class="container main-content">
     <!-- ==================== PAGE: HOME ==================== -->
     <div id="pageHome" class="page-view">
+      <!-- Flipkart-Style Gen-Z Fashion Quick Shortcut Strip -->
+      <section class="fk-shortcut-strip glass-panel" aria-label="Gen-Z Men fashion shortcuts">
+        <div id="genzShortcutsRow" class="fk-shortcuts-row"></div>
+      </section>
+
       <!-- Reel-Inspired 3D Runway Showcase & Clothing Rail Studio (Original Palette) -->
       <section class="runway-studio glass-panel" aria-labelledby="runwayStudioHeading">
         <div class="studio-top-bar">
@@ -266,6 +271,65 @@
           <a href="#/products" class="link-btn">Shop All Categories →</a>
         </div>
         <div id="eliteCategoriesGrid" class="elite-cat-grid"></div>
+      </section>
+
+      <!-- Flipkart Gen-Z Men AW '26 Lookbook, Mood Board & Doomsday Drop -->
+      <section class="fk-aw26-grid" aria-label="Gen-Z Men AW26 Lookbook and Street Style">
+        <article class="fk-aw-banner glass-panel">
+          <div class="fk-aw-oval">AUTUMN / WINTER ’26</div>
+          <h2>Setting the Scene, Not Just the Vibe</h2>
+          <p>Gen-Z Men’s Urban Drop — Oxblood leather shackets, barrel-fit denim, Korean trousers &amp; Indie-Core kurtas under Rs.2,000.</p>
+          <div class="hero-cta-row">
+            <button type="button" id="exploreGenZBrandBtn" class="btn-camel">Shop Gen-Z Men Drop →</button>
+            <a href="https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802" target="_blank" rel="noopener noreferrer" class="btn-glass-light">Open Flipkart Store ↗</a>
+          </div>
+        </article>
+
+        <article class="fk-mood-banner glass-panel">
+          <div class="fk-mood-badges">
+            <span class="promo-tag">MOOD BOARD · STREET STYLE</span>
+            <span class="fk-off-ribbon">MIN. 50% OFF</span>
+          </div>
+          <h3>The Doomsday &amp; Street Drop</h3>
+          <p>Comfortable oversized fits that stay sharp — Worldwide 88 jerseys, raglan varsity tees &amp; heavyweight 440gsm hoodies.</p>
+          <button type="button" class="btn-espresso" id="shopDoomsdayBtn">Shop Street &amp; Hoodies →</button>
+        </article>
+      </section>
+
+      <!-- Scrapbook / Ring-Binder Trend Cards -->
+      <section class="section-block" aria-labelledby="trendBinderHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="trendBinderHeading">Gen-Z Trend Binder — Lowkey Timeless, Highkey Fire</h2>
+            <p class="muted-sub">Tap any trend card to inspect in 3D or filter matching outfits</p>
+          </div>
+          <a href="#/trending" class="link-btn">All New Trends →</a>
+        </div>
+        <div id="genzTrendBinderGrid" class="fk-binder-grid"></div>
+      </section>
+
+      <!-- 35mm Film-Strip Seasonal Color Story Palettes -->
+      <section class="section-block glass-panel fk-film-panel" aria-labelledby="filmPaletteHeading">
+        <div class="section-head">
+          <div>
+            <span class="cat-chip">KODAK PORTRA ’26 PALETTES</span>
+            <h2 id="filmPaletteHeading">Mood &amp; Color Story Lookbook</h2>
+          </div>
+          <span class="muted-sub">Click any palette frame to open that exact shade</span>
+        </div>
+        <div id="genzFilmGrid" class="fk-film-grid"></div>
+      </section>
+
+      <!-- Price Steals: Less Spends, More Stylings -->
+      <section class="section-block" aria-labelledby="priceStealsHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="priceStealsHeading">Price Steals — Less Spends, More Stylings</h2>
+            <p class="muted-sub">Instant budget filters — every single piece under Rs.2,000</p>
+          </div>
+          <a href="#/products" class="link-btn">Full Catalog →</a>
+        </div>
+        <div id="priceStealsGrid" class="fk-steals-grid"></div>
       </section>
 
       <section class="promo-grid" aria-label="Featured seasonal edits">
@@ -708,7 +772,7 @@
         <div class="bottom-bar-meta">
           <span>Complimentary Express Shipping over Rs.1,500</span>
           <span class="utility-sep" aria-hidden="true">·</span>
-          <span>v2.2</span>
+          <span>v2.3</span>
         </div>
       </div>
     </div>
@@ -969,6 +1033,6 @@
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js?v=2.2" defer></script>
+  <script src="/app.js?v=2.3" defer></script>
 </body>
 </html>
