@@ -456,6 +456,14 @@
     metaRow.appendChild(el("span", "", product.category));
 
     const title = el("h3", "card-title", product.name);
+    title.tabIndex = 0;
+    title.addEventListener("click", () => openProductModal(product));
+    title.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        openProductModal(product);
+      }
+    });
     const tagline = el("p", "card-tagline", product.tagline);
 
     const ratingRow = el("div", "rating-row");
@@ -503,7 +511,7 @@
     viewBtn.type = "button";
     viewBtn.addEventListener("click", () => navigateTo(`/product/${product.slug}`));
 
-    const addBtn = el("button", "btn-espresso btn-sm", product.stock > 0 ? "Add" : "Sold Out");
+    const addBtn = el("button", "btn-espresso btn-sm", product.stock > 0 ? "Add to Cart" : "Sold Out");
     addBtn.type = "button";
     addBtn.disabled = product.stock <= 0;
     addBtn.addEventListener("click", async () => {
@@ -511,7 +519,15 @@
       await addToCart(product.id, chosenSize, 1);
     });
 
-    actions.append(viewBtn, addBtn);
+    const buyBtn = el("button", "btn-camel btn-sm", "Buy Now");
+    buyBtn.type = "button";
+    buyBtn.disabled = product.stock <= 0;
+    buyBtn.addEventListener("click", async () => {
+      const chosenSize = state.selectedSizes.get(product.id) || product.sizes[0];
+      await buyNowProduct(product.id, chosenSize, 1);
+    });
+
+    actions.append(viewBtn, addBtn, buyBtn);
     footer.append(priceStack, actions);
 
     body.append(metaRow, title, tagline, ratingRow, sizesWrap, footer);
@@ -863,10 +879,37 @@
       }
       sizeBlock.appendChild(sizePills);
 
-      const addBtn = el("button", "btn-espresso btn-lg full-width", product.stock > 0 ? "Add to Cart" : "Out of Stock");
+      let detailQty = 1;
+      const qtyBlock = el("div", "modal-size-block");
+      qtyBlock.appendChild(el("span", "field-label", "Quantity"));
+      const qtyRow = el("div", "qty-controls");
+      const qtyValEl = el("span", "qty-readout", "1");
+      const decQ = el("button", "qty-btn", "−");
+      decQ.type = "button";
+      decQ.addEventListener("click", () => {
+        detailQty = Math.max(1, detailQty - 1);
+        qtyValEl.textContent = String(detailQty);
+      });
+      const incQ = el("button", "qty-btn", "+");
+      incQ.type = "button";
+      incQ.addEventListener("click", () => {
+        detailQty = Math.min(Math.max(1, product.stock), 20, detailQty + 1);
+        qtyValEl.textContent = String(detailQty);
+      });
+      qtyRow.append(decQ, qtyValEl, incQ);
+      qtyBlock.appendChild(qtyRow);
+
+      const ctaPair = el("div", "modal-cta-pair");
+      const addBtn = el("button", "btn-espresso btn-lg", product.stock > 0 ? "Add to Cart" : "Out of Stock");
       addBtn.type = "button";
       addBtn.disabled = product.stock <= 0;
-      addBtn.addEventListener("click", () => addToCart(product.id, chosenSize, 1));
+      addBtn.addEventListener("click", () => addToCart(product.id, chosenSize, detailQty));
+
+      const buyBtn = el("button", "btn-camel btn-lg", "Buy Now");
+      buyBtn.type = "button";
+      buyBtn.disabled = product.stock <= 0;
+      buyBtn.addEventListener("click", () => buyNowProduct(product.id, chosenSize, detailQty));
+      ctaPair.append(addBtn, buyBtn);
 
       info.append(
         row,
@@ -878,7 +921,8 @@
         el("p", "modal-desc", product.description),
         colorRow,
         sizeBlock,
-        addBtn
+        qtyBlock,
+        ctaPair
       );
       layout.append(stage, info);
       box.appendChild(layout);
@@ -1034,6 +1078,8 @@
   function openProductModal(product) {
     state.activeModalProduct = product;
     state.activeModalSize = state.selectedSizes.get(product.id) || product.sizes[0] || "M";
+    state.activeModalQty = 1;
+    document.getElementById("modalQtyValue").textContent = "1";
 
     document.getElementById("modalGarmentStage").replaceChildren(
       buildProductMedia(product, 210)
@@ -1073,6 +1119,9 @@
     const addBtn = document.getElementById("modalAddToBagBtn");
     addBtn.disabled = product.stock <= 0;
     addBtn.textContent = product.stock > 0 ? "Add to Cart" : "Out of Stock";
+
+    const buyBtn = document.getElementById("modalBuyNowBtn");
+    buyBtn.disabled = product.stock <= 0;
 
     document.getElementById("productModalBackdrop").classList.remove("is-hidden");
   }
@@ -1300,9 +1349,43 @@
       state.cart = await apiRequest("/api/cart/items", { method: "POST", body: { productId, size, quantity } });
       renderCart();
       showToast("Added to your Style Points cart");
+      return true;
     } catch (err) {
       showToast(err.message, true);
+      return false;
     }
+  }
+
+  function openCheckoutModal() {
+    document.getElementById("cartDrawerBackdrop").classList.add("is-hidden");
+    document.getElementById("checkoutFormSection").classList.remove("is-hidden");
+    document.getElementById("orderSuccessSection").classList.add("is-hidden");
+    document.getElementById("checkoutError").classList.add("is-hidden");
+
+    const summary = document.getElementById("checkoutOrderSummary");
+    if (summary) {
+      summary.replaceChildren();
+      for (const item of state.cart.items || []) {
+        const line = el("div", "checkout-summary-row");
+        line.append(
+          el("span", "", `${item.quantity}× ${item.name} (${item.size})`),
+          el("strong", "", formatMoney(item.lineTotalCents))
+        );
+        summary.appendChild(line);
+      }
+    }
+    if (state.user) {
+      document.getElementById("chkName").value = state.user.fullName;
+      document.getElementById("chkEmail").value = state.user.email;
+    }
+    document.getElementById("checkoutModalBackdrop").classList.remove("is-hidden");
+  }
+
+  async function buyNowProduct(productId, size, quantity) {
+    const ok = await addToCart(productId, size, quantity || 1);
+    if (!ok) return;
+    closeProductModal();
+    openCheckoutModal();
   }
 
   async function updateCartQty(itemId, quantity) {
@@ -1623,11 +1706,23 @@
         }, 3200);
       }
     });
+    document.getElementById("runwayDetailsBtn").addEventListener("click", () => {
+      const looks = getRunwayLooks();
+      const current = looks[state.runwayIndex];
+      if (current) openProductModal(current);
+    });
     document.getElementById("runwayAddBagBtn").addEventListener("click", async () => {
       const looks = getRunwayLooks();
       const current = looks[state.runwayIndex];
       if (current) {
         await addToCart(current.id, state.runwaySize || current.sizes[0], 1);
+      }
+    });
+    document.getElementById("runwayBuyNowBtn").addEventListener("click", async () => {
+      const looks = getRunwayLooks();
+      const current = looks[state.runwayIndex];
+      if (current) {
+        await buyNowProduct(current.id, state.runwaySize || current.sizes[0], 1);
       }
     });
     attach3dDragTilt(document.getElementById("runway3dCard"), ".runway-stage-media");
@@ -1675,11 +1770,26 @@
       if (ev.target === ev.currentTarget) closeProductModal();
     });
     document.getElementById("modalFullPageLink").addEventListener("click", closeProductModal);
+    document.getElementById("modalQtyMinus").addEventListener("click", () => {
+      state.activeModalQty = Math.max(1, (state.activeModalQty || 1) - 1);
+      document.getElementById("modalQtyValue").textContent = String(state.activeModalQty);
+    });
+    document.getElementById("modalQtyPlus").addEventListener("click", () => {
+      const maxStock = state.activeModalProduct ? Math.max(1, state.activeModalProduct.stock) : 20;
+      state.activeModalQty = Math.min(maxStock, 20, (state.activeModalQty || 1) + 1);
+      document.getElementById("modalQtyValue").textContent = String(state.activeModalQty);
+    });
     document.getElementById("modalAddToBagBtn").addEventListener("click", async () => {
       if (!state.activeModalProduct) return;
-      await addToCart(state.activeModalProduct.id, state.activeModalSize, 1);
-      closeProductModal();
-      document.getElementById("cartDrawerBackdrop").classList.remove("is-hidden");
+      const ok = await addToCart(state.activeModalProduct.id, state.activeModalSize, state.activeModalQty || 1);
+      if (ok) {
+        closeProductModal();
+        document.getElementById("cartDrawerBackdrop").classList.remove("is-hidden");
+      }
+    });
+    document.getElementById("modalBuyNowBtn").addEventListener("click", async () => {
+      if (!state.activeModalProduct) return;
+      await buyNowProduct(state.activeModalProduct.id, state.activeModalSize, state.activeModalQty || 1);
     });
 
     document.getElementById("cartBtn").addEventListener("click", () => {
@@ -1692,17 +1802,7 @@
       if (ev.target === ev.currentTarget) ev.currentTarget.classList.add("is-hidden");
     });
 
-    document.getElementById("openCheckoutBtn").addEventListener("click", () => {
-      document.getElementById("cartDrawerBackdrop").classList.add("is-hidden");
-      document.getElementById("checkoutFormSection").classList.remove("is-hidden");
-      document.getElementById("orderSuccessSection").classList.add("is-hidden");
-      document.getElementById("checkoutError").classList.add("is-hidden");
-      if (state.user) {
-        document.getElementById("chkName").value = state.user.fullName;
-        document.getElementById("chkEmail").value = state.user.email;
-      }
-      document.getElementById("checkoutModalBackdrop").classList.remove("is-hidden");
-    });
+    document.getElementById("openCheckoutBtn").addEventListener("click", openCheckoutModal);
 
     document.getElementById("wishlistBtn").addEventListener("click", () => openListModal("wishlist"));
     document.getElementById("compareBtn").addEventListener("click", () => openListModal("compare"));

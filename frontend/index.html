@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=2.4">
+  <link rel="stylesheet" href="/styles.css?v=2.5">
 </head>
 <body>
   <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
@@ -239,7 +239,9 @@
               </div>
               <div class="runway-inline-actions">
                 <div id="runwaySizePills" class="size-pills"></div>
-                <button type="button" id="runwayAddBagBtn" class="btn-espresso">Add to Bag</button>
+                <button type="button" id="runwayDetailsBtn" class="utility-pill btn-sm">Details</button>
+                <button type="button" id="runwayAddBagBtn" class="btn-espresso btn-sm">Add to Cart</button>
+                <button type="button" id="runwayBuyNowBtn" class="btn-camel btn-sm">Buy Now</button>
               </div>
             </div>
           </div>
@@ -818,7 +820,7 @@
         <div class="bottom-bar-meta">
           <span>Complimentary Express Shipping over Rs.1,500</span>
           <span class="utility-sep" aria-hidden="true">·</span>
-          <span>v2.4</span>
+          <span>v2.5</span>
         </div>
       </div>
     </div>
@@ -858,8 +860,19 @@
             <span class="field-label">Select Size</span>
             <div id="modalSizeButtons" class="size-pills"></div>
           </div>
+          <div class="modal-size-block">
+            <span class="field-label">Quantity</span>
+            <div class="qty-controls">
+              <button type="button" id="modalQtyMinus" class="qty-btn" aria-label="Decrease quantity">−</button>
+              <span id="modalQtyValue" class="qty-readout">1</span>
+              <button type="button" id="modalQtyPlus" class="qty-btn" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
           <div class="modal-actions-row">
-            <button type="button" id="modalAddToBagBtn" class="btn-espresso btn-lg full-width">Add to Cart</button>
+            <div class="modal-cta-pair">
+              <button type="button" id="modalAddToBagBtn" class="btn-espresso btn-lg">Add to Cart</button>
+              <button type="button" id="modalBuyNowBtn" class="btn-camel btn-lg">Buy Now</button>
+            </div>
             <a id="modalFullPageLink" href="#/products" class="utility-pill">Full Product Page →</a>
           </div>
         </div>
@@ -1031,8 +1044,9 @@
       <button type="button" id="closeCheckoutModal" class="modal-close" aria-label="Close checkout">✕</button>
 
       <div id="checkoutFormSection">
-        <span class="cat-chip">Secure Checkout</span>
+        <span class="cat-chip">Secure Checkout · Live MySQL Order</span>
         <h2 id="checkoutModalTitle">Delivery Details</h2>
+        <div id="checkoutOrderSummary" class="checkout-items-preview"></div>
         <form id="checkoutForm" class="stack-form" novalidate>
           <label class="field-group">
             <span>Full Name</span>
@@ -1079,6 +1093,6 @@
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js?v=2.4" defer></script>
+  <script src="/app.js?v=2.5" defer></script>
 </body>
 </html>
