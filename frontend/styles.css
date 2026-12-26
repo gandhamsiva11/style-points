@@ -502,6 +502,10 @@ body {
   gap: 0.85rem;
 }
 
+.hero-visual {
+  perspective: 1100px;
+}
+
 .hero-glass-card {
   padding: 1.2rem;
   border-radius: 20px;
@@ -510,6 +514,19 @@ body {
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+  animation: heroCard3dFloat 6.5s ease-in-out infinite;
+}
+
+.hero-glass-card:hover {
+  animation-play-state: paused;
+  box-shadow: 0 28px 56px rgba(38, 22, 12, 0.38);
+}
+
+@keyframes heroCard3dFloat {
+  0%, 100% { transform: rotateY(-3deg) rotateX(2deg) translateY(0px); }
+  50% { transform: rotateY(4deg) rotateX(-2deg) translateY(-7px); }
 }
 
 .hero-card-top {
@@ -891,6 +908,7 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
   gap: 1.25rem;
+  perspective: 1200px;
 }
 
 .product-card {
@@ -904,13 +922,15 @@ body {
   box-shadow: 0 14px 32px rgba(71, 48, 32, 0.08);
   backdrop-filter: var(--blur-md);
   -webkit-backdrop-filter: var(--blur-md);
-  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 220ms ease;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(189, 136, 99, 0.6);
-  box-shadow: 0 20px 40px rgba(71, 48, 32, 0.14);
+  transform: perspective(960px) translateY(-6px) rotateX(2deg) scale(1.01);
+  border-color: rgba(189, 136, 99, 0.65);
+  box-shadow: 0 24px 48px rgba(71, 48, 32, 0.16);
 }
 
 .card-visual {
@@ -2323,15 +2343,15 @@ body {
 
 .runway-3d-viewport.is-spinning .runway-stage-media,
 .modal-garment-stage.is-spinning > * {
-  animation: spin360Stage 5.5s linear infinite;
+  animation: spin360Stage 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 @keyframes spin360Stage {
-  0% { transform: rotateY(0deg) scale(1); }
-  25% { transform: rotateY(16deg) scale(1.03); }
-  50% { transform: rotateY(0deg) scale(1.05); }
-  75% { transform: rotateY(-16deg) scale(1.03); }
-  100% { transform: rotateY(0deg) scale(1); }
+  0% { transform: rotateY(0deg) rotateX(0deg) scale(1); }
+  25% { transform: rotateY(90deg) rotateX(4deg) scale(1.03); }
+  50% { transform: rotateY(180deg) rotateX(0deg) scale(1.05); }
+  75% { transform: rotateY(270deg) rotateX(-4deg) scale(1.03); }
+  100% { transform: rotateY(360deg) rotateX(0deg) scale(1); }
 }
 
 .stage-drag-hint {
@@ -2442,11 +2462,12 @@ body {
   padding: 0;
   cursor: pointer;
   transform-origin: top center;
-  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .rail-hanger-card:hover {
-  transform: rotate(-3deg) translateY(2px);
+  transform: perspective(760px) rotateY(10deg) rotateZ(-3.5deg) translateY(3px) scale(1.02);
 }
 
 .hanger-hook {
@@ -2595,6 +2616,13 @@ body {
   border-radius: 12px;
   overflow: hidden;
   background: #f4eee6;
+  transform-style: preserve-3d;
+  animation: outfitFloat3d 4.8s ease-in-out infinite;
+}
+
+@keyframes outfitFloat3d {
+  0%, 100% { transform: perspective(600px) rotateY(-4deg) translateY(0); }
+  50% { transform: perspective(600px) rotateY(4deg) translateY(-4px); }
 }
 
 .outfit-slot-controls {
@@ -2646,6 +2674,9 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .orb,
+  .hero-glass-card,
+  .outfit-slot-media,
+  .utility-marquee-track,
   .runway-3d-viewport.is-spinning .runway-stage-media,
   .modal-garment-stage.is-spinning > * { animation: none; }
   .product-card, .elite-cat-card, .utility-pill, .curtain-panel, .rail-hanger-card { transition: none; }

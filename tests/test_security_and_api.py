@@ -132,9 +132,9 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
     def test_branded_collection_seed_and_brand_filter(self) -> None:
         status, data, _ = self.client.request("GET", "/api/products")
         self.assertEqual(status, 200)
-        self.assertEqual(len(data["products"]), 36)
+        self.assertEqual(len(data["products"]), 46)
 
-        for brand_name in ("RAYMOND", "ZARA STUDIO", "BIBA"):
+        for brand_name in ("RAYMOND", "ZARA STUDIO", "BIBA", "FLIPKART GEN-Z MEN"):
             brand_q = urllib.parse.quote(brand_name)
             status, brand_data, _ = self.client.request("GET", f"/api/products?brand={brand_q}")
             self.assertEqual(status, 200)
@@ -147,7 +147,7 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
 
         s_br, br_data, _ = self.client.request("GET", "/api/brands")
         self.assertEqual(s_br, 200)
-        self.assertEqual(len(br_data["brands"]), 12)
+        self.assertEqual(len(br_data["brands"]), 13)
 
         from scripts.setup_mysql import _split_sql_statements
 

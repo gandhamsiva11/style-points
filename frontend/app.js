@@ -86,6 +86,13 @@
       url: "https://in.puma.com/",
       siteLabel: "in.puma.com",
     },
+    {
+      name: "FLIPKART GEN-Z MEN",
+      tagline: "Gen-Z AW '26 Urban Drop · Flipkart Store",
+      description: "Oversized streetwear tees, oxblood leather shackets, washed barrel-fit denim, Korean pleated trousers, and Indie-Core kurtas — all under Rs.2,000.",
+      url: "https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802",
+      siteLabel: "flipkart.com/gen-z-men",
+    },
   ];
 
   const BRAND_URL_MAP = new Map(BRAND_CATALOG.map((b) => [b.name, b]));
@@ -442,6 +449,7 @@
 
     body.append(metaRow, title, tagline, ratingRow, sizesWrap, footer);
     card.append(visual, body);
+    attachCard3dTilt(card);
     return card;
   }
 
@@ -916,7 +924,7 @@
 
   function getRunwayLooks() {
     const featured = state.allProducts.filter((p) => p.featured);
-    return (featured.length >= 6 ? featured : state.allProducts).slice(0, 6);
+    return (featured.length >= 8 ? featured : state.allProducts).slice(0, 8);
   }
 
   function renderRunwayStage() {
@@ -962,7 +970,7 @@
     const track = document.getElementById("clothingRailTrack");
     if (!track) return;
     track.replaceChildren();
-    const railItems = state.allProducts.slice(0, 12);
+    const railItems = state.allProducts.slice(0, 16);
     document.getElementById("railCountBadge").textContent = `${railItems.length} Hanging`;
 
     for (const product of railItems) {
@@ -1023,6 +1031,26 @@
 
     const total = topItem.priceCents + bottomItem.priceCents + accItem.priceCents;
     document.getElementById("outfitTotalPrice").textContent = formatMoney(total);
+  }
+
+  function attachCard3dTilt(cardEl) {
+    if (!cardEl) return;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    cardEl.addEventListener("pointermove", (ev) => {
+      if (ev.pointerType === "touch") return;
+      const rect = cardEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = (ev.clientX - rect.left) / rect.width - 0.5;
+      const ny = (ev.clientY - rect.top) / rect.height - 0.5;
+      const rotY = (nx * 10).toFixed(2);
+      const rotX = (-ny * 8).toFixed(2);
+      cardEl.style.transform = `perspective(960px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px) scale(1.015)`;
+    });
+    cardEl.addEventListener("pointerleave", () => {
+      cardEl.style.transform = "";
+    });
   }
 
   function attach3dDragTilt(viewportEl, innerSelector) {
@@ -1369,6 +1397,7 @@
       }
     });
     attach3dDragTilt(document.getElementById("runway3dCard"), ".runway-stage-media");
+    attachCard3dTilt(document.querySelector(".hero-glass-card"));
 
     // 3D Outfit Studio Modal
     document.getElementById("openOutfitBuilderBtn").addEventListener("click", () => {

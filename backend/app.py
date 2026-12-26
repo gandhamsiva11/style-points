@@ -65,6 +65,7 @@ ALLOWED_BRANDS = frozenset(
         "PETER ENGLAND",
         "BIBA",
         "PUMA SPORT",
+        "FLIPKART GEN-Z MEN",
     }
 )
 ALLOWED_SECTIONS = frozenset({"trending", "recent", "featured"})
