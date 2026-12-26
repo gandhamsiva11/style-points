@@ -1618,6 +1618,46 @@ body {
   color: var(--espresso);
 }
 
+.about-leadership {
+  grid-column: 1 / -1;
+}
+
+.founders-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.founder-tile {
+  padding: 1.05rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(71, 48, 32, 0.14);
+}
+
+.founder-tile h3 {
+  margin: 0.45rem 0 0.55rem;
+  color: var(--espresso);
+  font-size: 1.08rem;
+}
+
+.founder-link {
+  color: var(--espresso);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.founder-link:hover {
+  text-decoration: underline;
+}
+
+.footer-about-founders {
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(71, 48, 32, 0.14);
+}
+
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -2589,6 +2629,7 @@ body {
   .modal-product-layout,
   .about-grid,
   .contact-layout,
+  .founders-row,
   .outfit-slots-grid {
     grid-template-columns: 1fr;
   }
