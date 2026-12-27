@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=2.7">
+  <link rel="stylesheet" href="/styles.css?v=2.8">
 </head>
 <body>
   <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
@@ -41,7 +41,7 @@
           <span class="utility-sep" aria-hidden="true">✦</span>
           <span>New Branded Collection — Every Piece Below Rs.2,000</span>
           <span class="utility-sep" aria-hidden="true">✦</span>
-          <span>28 Unique Branded Clothes · 17 Brands · Watches, Winter Store, Jackets &amp; Formal Shoes</span>
+          <span>42 Unique Products · 23 Brands · Sports Shoes, AP &amp; Fastrack Watches, Bags &amp; Street Drop</span>
           <span class="utility-sep" aria-hidden="true">✦</span>
           <span>Complimentary Express Shipping over Rs.1,500</span>
           <span class="utility-sep" aria-hidden="true">✦</span>
@@ -131,10 +131,13 @@
             <button type="button" class="mega-cat-item" data-category="Denim & Bottoms">Denim &amp; Bottoms — Selvedge Jeans &amp; Chinos</button>
             <button type="button" class="mega-cat-item" data-category="Active & Inners">Active &amp; Inners — Sportswear &amp; Thermals</button>
             <button type="button" class="mega-cat-item" data-category="Accessories">Accessories — Totes, Caps &amp; Eyewear</button>
-            <button type="button" class="mega-cat-item" data-category="Watches">Watches — Men Chronograph &amp; Analog</button>
+            <button type="button" class="mega-cat-item" data-category="Watches">Watches — AP Royale, Fastrack, Allen Solly &amp; Curren</button>
             <button type="button" class="mega-cat-item" data-category="Winter Store">Winter Store — Sweaters, Coats &amp; Knits</button>
-            <button type="button" class="mega-cat-item" data-category="Jackets & Sweatshirts">Jackets &amp; Sweatshirts — Bombers &amp; Fleece</button>
+            <button type="button" class="mega-cat-item" data-category="Jackets & Sweatshirts">Jackets &amp; Sweatshirts — Puffers, Bombers &amp; Fleece</button>
+            <button type="button" class="mega-cat-item" data-category="T-Shirts & Streetwear">T-Shirts &amp; Streetwear — Doomsday &amp; Oversized Tees</button>
             <button type="button" class="mega-cat-item" data-category="Formal Shoes">Formal Shoes — Oxfords, Derbies &amp; Loafers</button>
+            <button type="button" class="mega-cat-item" data-category="Sports Shoes">Sports Shoes — Nike, Puma &amp; Campus Runners</button>
+            <button type="button" class="mega-cat-item" data-category="College & Travel Bags">College &amp; Travel Bags — Skybags, American Tourister &amp; Wildcraft</button>
             <button type="button" class="mega-cat-item" data-category="All">View Entire Collection</button>
           </div>
         </div>
@@ -159,13 +162,21 @@
       <!-- Featured Flipkart-Matched Collections Top Bar -->
       <nav class="top-category-bar" aria-label="Watches, Winter Store, Jackets &amp; Formal Shoes Top Bar">
         <div class="top-cat-pills">
+          <button type="button" class="top-cat-pill" data-top-category="Sports Shoes">
+            <span>Sports Shoes</span>
+            <span class="top-cat-tag">Nike · Puma</span>
+          </button>
           <button type="button" class="top-cat-pill" data-top-category="Watches">
             <span>Watches</span>
-            <span class="top-cat-tag">From Rs.549</span>
+            <span class="top-cat-tag">AP · Fastrack · Allen Solly</span>
           </button>
-          <button type="button" class="top-cat-pill" data-top-category="Winter Store">
-            <span>Winter Store</span>
-            <span class="top-cat-tag">Knit &amp; Coats</span>
+          <button type="button" class="top-cat-pill" data-top-category="College & Travel Bags">
+            <span>College &amp; Travel Bags</span>
+            <span class="top-cat-tag">From Rs.1,099</span>
+          </button>
+          <button type="button" class="top-cat-pill" data-top-category="T-Shirts & Streetwear">
+            <span>Street T-Shirts</span>
+            <span class="top-cat-tag">Doomsday Drop</span>
           </button>
           <button type="button" class="top-cat-pill" data-top-category="Jackets & Sweatshirts">
             <span>Jackets &amp; Sweatshirts</span>
@@ -175,12 +186,12 @@
             <span>Formal Shoes</span>
             <span class="top-cat-tag">From Rs.1,109</span>
           </button>
-          <button type="button" class="top-cat-pill" data-top-brand="FLIPKART GEN-Z MEN">
-            <span>Gen-Z Men AW ’26</span>
-            <span class="top-cat-tag">New Drops</span>
+          <button type="button" class="top-cat-pill" data-top-category="Winter Store">
+            <span>Winter Store</span>
+            <span class="top-cat-tag">Knit &amp; Coats</span>
           </button>
           <button type="button" class="top-cat-pill" data-top-category="All">
-            <span>All 28 Under Rs.2,000</span>
+            <span>All 42 Under Rs.2,000</span>
           </button>
         </div>
         <a href="https://www.flipkart.com/ls-bf-winter-at-store?param=89876567" target="_blank" rel="noopener noreferrer" class="top-cat-ext">Flipkart Winter Store ↗</a>
@@ -313,12 +324,57 @@
         <div id="eliteCategoriesGrid" class="elite-cat-grid"></div>
       </section>
 
+      <!-- Big Style Points Marketplace Departments -->
+      <section class="section-block" aria-labelledby="marketHubHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="marketHubHeading">Style Points Mega Market Departments</h2>
+            <p class="muted-sub">Shop sports footwear, designer watches, college &amp; travel gear, and street apparel under Rs.2,000</p>
+          </div>
+          <a href="#/products" class="link-btn">Open Full Market →</a>
+        </div>
+        <div class="market-hub-grid">
+          <article class="market-hub-card glass-panel">
+            <div>
+              <span class="cat-chip">SPORTS FOOTWEAR</span>
+              <h3>Sports Shoes Market</h3>
+              <p>Nike Air-Cushion, Puma Nitro Knit, and Campus Orbit court trainers built for track &amp; gym.</p>
+            </div>
+            <button type="button" class="btn-espresso btn-sm" data-jump-category="Sports Shoes">Shop Sports Shoes →</button>
+          </article>
+          <article class="market-hub-card glass-panel">
+            <div>
+              <span class="cat-chip">WATCHES VAULT</span>
+              <h3>AP, Fastrack &amp; Allen Solly</h3>
+              <p>AP Royale Octagon steel chronos, Fastrack sporty dials, Allen Solly leather, Curren &amp; SKMEI watches.</p>
+            </div>
+            <button type="button" class="btn-camel btn-sm" data-jump-category="Watches">Shop All Watches →</button>
+          </article>
+          <article class="market-hub-card glass-panel">
+            <div>
+              <span class="cat-chip">BACKPACKS &amp; TRAVEL</span>
+              <h3>College &amp; Travelling Bags</h3>
+              <p>Skybags 32L laptop packs, American Tourister 45L cabin duffels &amp; Wildcraft travel rucksacks.</p>
+            </div>
+            <button type="button" class="btn-espresso btn-sm" data-jump-category="College & Travel Bags">Shop College &amp; Travel →</button>
+          </article>
+          <article class="market-hub-card glass-panel">
+            <div>
+              <span class="cat-chip">STREET MARKET</span>
+              <h3>Doomsday Tees &amp; Jackets</h3>
+              <p>280gsm Doomsday drop tees, Wrogn acid-wash tees, matte puffer jackets &amp; Puma varsity bombers.</p>
+            </div>
+            <button type="button" class="btn-camel btn-sm" data-jump-category="T-Shirts & Streetwear">Shop Street Drop →</button>
+          </article>
+        </div>
+      </section>
+
       <!-- Flipkart Gen-Z Men AW '26 Lookbook, Mood Board & Doomsday Drop -->
       <section class="fk-aw26-grid" aria-label="Gen-Z Men AW26 Lookbook and Street Style">
         <article class="fk-aw-banner glass-panel">
           <div class="fk-aw-oval">AUTUMN / WINTER ’26</div>
           <h2>Setting the Scene, Not Just the Vibe</h2>
-          <p>Gen-Z Men’s Urban Drop — Oxblood leather shackets, barrel-fit denim, Korean trousers &amp; Indie-Core kurtas under Rs.2,000.</p>
+          <p>Gen-Z Men’s Urban Drop — Doomsday oversized tees, quilted puffer jackets, oxblood shackets &amp; cargo trousers under Rs.2,000.</p>
           <div class="hero-cta-row">
             <button type="button" id="exploreGenZBrandBtn" class="btn-camel">Shop Gen-Z Men Drop →</button>
             <a href="https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802" target="_blank" rel="noopener noreferrer" class="btn-glass-light">Open Flipkart Store ↗</a>
@@ -331,9 +387,24 @@
             <span class="fk-off-ribbon">MIN. 50% OFF</span>
           </div>
           <h3>The Doomsday &amp; Street Drop</h3>
-          <p>Comfortable oversized fits that stay sharp — Worldwide 88 jerseys, raglan varsity tees &amp; heavyweight 440gsm hoodies.</p>
-          <button type="button" class="btn-espresso" id="shopDoomsdayBtn">Shop Street &amp; Hoodies →</button>
+          <p>Comfortable oversized fits that stay sharp — Doomsday 280gsm tees, varsity bombers, acid-wash street tees &amp; quilted winter puffers.</p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-espresso" id="shopDoomsdayBtn">Shop Street T-Shirts →</button>
+            <button type="button" class="btn-camel" id="shopDoomsdayJacketsBtn">Shop Street Jackets →</button>
+          </div>
         </article>
+      </section>
+
+      <!-- Live MOOD BOARD · STREET STYLE Product Lineup -->
+      <section class="section-block section-highlights-medium" aria-labelledby="doomsdayDropHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="doomsdayDropHeading">MOOD BOARD · STREET STYLE — T-Shirts &amp; Jackets Drop</h2>
+            <p class="muted-sub">Direct from the Doomsday &amp; Street Drop — inspect, add to cart, or buy now</p>
+          </div>
+          <a href="#/products" class="link-btn">All Street &amp; Outerwear →</a>
+        </div>
+        <div id="doomsdayDropGrid" class="product-grid product-grid-medium"></div>
       </section>
 
       <!-- Scrapbook / Ring-Binder Trend Cards -->
@@ -378,7 +449,7 @@
       <section class="section-block section-highlights-medium" aria-labelledby="homeFeaturedHeading">
         <div class="section-head">
           <h2 id="homeFeaturedHeading">Signature Collection Highlights</h2>
-          <a href="#/products" id="homeFeaturedCountLink" class="link-btn">View All 28 Pieces →</a>
+          <a href="#/products" id="homeFeaturedCountLink" class="link-btn">View All 42 Pieces →</a>
         </div>
         <div id="homeFeaturedGrid" class="product-grid product-grid-medium"></div>
       </section>
@@ -444,7 +515,10 @@
             <button type="button" class="cat-pill" data-category="Watches" aria-pressed="false">Watches</button>
             <button type="button" class="cat-pill" data-category="Winter Store" aria-pressed="false">Winter Store</button>
             <button type="button" class="cat-pill" data-category="Jackets & Sweatshirts" aria-pressed="false">Jackets &amp; Sweatshirts</button>
+            <button type="button" class="cat-pill" data-category="T-Shirts & Streetwear" aria-pressed="false">T-Shirts &amp; Streetwear</button>
             <button type="button" class="cat-pill" data-category="Formal Shoes" aria-pressed="false">Formal Shoes</button>
+            <button type="button" class="cat-pill" data-category="Sports Shoes" aria-pressed="false">Sports Shoes</button>
+            <button type="button" class="cat-pill" data-category="College & Travel Bags" aria-pressed="false">College &amp; Travel Bags</button>
           </div>
         </div>
 
@@ -469,6 +543,12 @@
             <button type="button" class="brand-pill" data-brand="FLIPKART WINTER STORE" aria-pressed="false">FLIPKART WINTER STORE</button>
             <button type="button" class="brand-pill" data-brand="WROGN & METRONAUT" aria-pressed="false">WROGN &amp; METRONAUT</button>
             <button type="button" class="brand-pill" data-brand="BATA & LIBERTY" aria-pressed="false">BATA &amp; LIBERTY</button>
+            <button type="button" class="brand-pill" data-brand="AP ROYALE" aria-pressed="false">AP ROYALE</button>
+            <button type="button" class="brand-pill" data-brand="FASTRACK" aria-pressed="false">FASTRACK</button>
+            <button type="button" class="brand-pill" data-brand="CAMPUS & SPARX" aria-pressed="false">CAMPUS &amp; SPARX</button>
+            <button type="button" class="brand-pill" data-brand="SKYBAGS" aria-pressed="false">SKYBAGS</button>
+            <button type="button" class="brand-pill" data-brand="AMERICAN TOURISTER" aria-pressed="false">AMERICAN TOURISTER</button>
+            <button type="button" class="brand-pill" data-brand="WILDCRAFT" aria-pressed="false">WILDCRAFT</button>
           </div>
         </div>
 
@@ -814,7 +894,7 @@
           <span class="utility-sep" aria-hidden="true">·</span>
           <span>Gemini AI Ready</span>
           <span class="utility-sep" aria-hidden="true">·</span>
-          <span>v2.7</span>
+          <span>v2.8</span>
         </div>
       </div>
     </div>
@@ -1132,6 +1212,6 @@
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js?v=2.7" defer></script>
+  <script src="/app.js?v=2.8" defer></script>
 </body>
 </html>

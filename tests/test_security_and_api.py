@@ -132,7 +132,7 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
     def test_branded_collection_seed_and_brand_filter(self) -> None:
         status, data, _ = self.client.request("GET", "/api/products")
         self.assertEqual(status, 200)
-        self.assertEqual(len(data["products"]), 28)
+        self.assertEqual(len(data["products"]), 42)
 
         # Every product must have a unique image (zero copy-type duplicates)
         image_urls = [p.get("imageUrl", "") for p in data["products"]]
@@ -144,7 +144,13 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
             "BIBA",
             "FLIPKART GEN-Z MEN",
             "CURREN & LOUIS DEVIN",
-            "FLIPKART WINTER STORE",
+            "AP ROYALE",
+            "FASTRACK",
+            "ALLEN SOLLY",
+            "CAMPUS & SPARX",
+            "SKYBAGS",
+            "AMERICAN TOURISTER",
+            "WILDCRAFT",
             "WROGN & METRONAUT",
             "BATA & LIBERTY",
         ):
@@ -154,19 +160,19 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
             self.assertGreaterEqual(len(brand_data["products"]), 1)
             self.assertTrue(all(p["brandLine"] == brand_name for p in brand_data["products"]))
 
-        for cat_name in ("Watches", "Winter Store", "Jackets & Sweatshirts", "Formal Shoes"):
+        for cat_name in ("Watches", "Sports Shoes", "College & Travel Bags", "T-Shirts & Streetwear", "Jackets & Sweatshirts"):
             cat_q = urllib.parse.quote(cat_name)
             status, c_data, _ = self.client.request("GET", f"/api/products?category={cat_q}")
             self.assertEqual(status, 200)
-            self.assertGreaterEqual(len(c_data["products"]), 1)
+            self.assertGreaterEqual(len(c_data["products"]), 3)
 
         s_cat, cat_data, _ = self.client.request("GET", "/api/categories")
         self.assertEqual(s_cat, 200)
-        self.assertEqual(len(cat_data["categories"]), 11)
+        self.assertEqual(len(cat_data["categories"]), 14)
 
         s_br, br_data, _ = self.client.request("GET", "/api/brands")
         self.assertEqual(s_br, 200)
-        self.assertEqual(len(br_data["brands"]), 17)
+        self.assertEqual(len(br_data["brands"]), 23)
 
         from scripts.setup_mysql import _split_sql_statements
 
@@ -541,15 +547,15 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
         # 1. List & filter via /api/clothes
         s_all, all_data, _ = self.client.request("GET", "/api/clothes")
         self.assertEqual(s_all, 200)
-        self.assertEqual(all_data["total"], 28)
-        self.assertEqual(len(all_data["clothes"]), 28)
+        self.assertEqual(all_data["total"], 42)
+        self.assertEqual(len(all_data["clothes"]), 42)
 
         # 2. Live DB summary counts across categories and brands
         s_sum, sum_data, _ = self.client.request("GET", "/api/clothes/summary")
         self.assertEqual(s_sum, 200)
-        self.assertEqual(sum_data["totalClothes"], 28)
-        self.assertEqual(len(sum_data["categories"]), 11)
-        self.assertEqual(len(sum_data["brands"]), 17)
+        self.assertEqual(sum_data["totalClothes"], 42)
+        self.assertEqual(len(sum_data["categories"]), 14)
+        self.assertEqual(len(sum_data["brands"]), 23)
 
         # 3. Single cloth detail + related items from DB
         s_det, det_data, _ = self.client.request("GET", "/api/clothes/biba-mustard-banarasi-suit")

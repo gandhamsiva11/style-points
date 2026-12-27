@@ -3068,10 +3068,39 @@ body {
   }
 }
 
+.market-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.market-hub-card {
+  padding: 1.15rem 1.05rem;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.market-hub-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--espresso);
+}
+
+.market-hub-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--taupe-ink);
+  line-height: 1.45;
+}
+
 @media (max-width: 1020px) {
   .fk-aw26-grid,
   .fk-binder-grid,
   .fk-steals-grid,
+  .market-hub-grid,
   .product-grid-medium {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3081,6 +3110,7 @@ body {
   .fk-aw26-grid,
   .fk-binder-grid,
   .fk-steals-grid,
+  .market-hub-grid,
   .product-grid-medium {
     grid-template-columns: 1fr;
   }

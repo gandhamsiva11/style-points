@@ -121,6 +121,48 @@
       url: "https://www.flipkart.com/mens-footwear/mens-formal-shoes/pr?sid=osp%2Ccil%2Cssb&param=wj432w",
       siteLabel: "flipkart.com/formal-shoes",
     },
+    {
+      name: "AP ROYALE",
+      tagline: "Octagonal Steel & Statement Horology",
+      description: "Architectural 8-screw octagonal bezels and brushed steel chronographs curated under Rs.2,000.",
+      url: "https://www.flipkart.com/watches/pr?sid=r18%2Cf13&sort=popularity",
+      siteLabel: "flipkart.com/watches",
+    },
+    {
+      name: "FASTRACK",
+      tagline: "Youth Sport Chronographs & Analog Dials",
+      description: "Bold Fastrack silicon-strap chronographs, matte dials, and everyday campus watches.",
+      url: "https://www.fastrack.in/",
+      siteLabel: "fastrack.in",
+    },
+    {
+      name: "CAMPUS & SPARX",
+      tagline: "Performance Sports Shoes & Court Sneakers",
+      description: "Cushioned foam-sole runners and breathable mesh court trainers built for all-day movement.",
+      url: "https://www.campusshoes.com/",
+      siteLabel: "campusshoes.com",
+    },
+    {
+      name: "SKYBAGS",
+      tagline: "College Backpacks & Laptop Campus Packs",
+      description: "Ergonomic 32L college laptop backpacks with water-resistant zippers and organizer pockets.",
+      url: "https://skybags.co.in/",
+      siteLabel: "skybags.co.in",
+    },
+    {
+      name: "AMERICAN TOURISTER",
+      tagline: "Cabin Travel Duffels & Weekend Carry-Ons",
+      description: "Lightweight 45L cabin duffel bags and travel carry-ons engineered for road trips and flights.",
+      url: "https://www.americantourister.in/",
+      siteLabel: "americantourister.in",
+    },
+    {
+      name: "WILDCRAFT",
+      tagline: "Rugged Campus Rucksacks & Trek Travel Gear",
+      description: "Weather-resistant multi-pocket rucksacks for college trips, hostel travel, and weekend treks.",
+      url: "https://wildcraft.com/",
+      siteLabel: "wildcraft.com",
+    },
   ];
 
   const BRAND_URL_MAP = new Map(BRAND_CATALOG.map((b) => [b.name, b]));
@@ -133,28 +175,31 @@
     { category: "Denim & Bottoms", sub: "Jeans & Trousers", type: "denim", color: "#1e3a5f", accent: "#d4a373", imageUrl: "/assets/products/selvedge_denim_outfit.jpg" },
     { category: "Active & Inners", sub: "Sport & Thermals", type: "hoodie", color: "#5c4b43", accent: "#e6ccb2", imageUrl: "/assets/products/tech_fleece_activewear.jpg" },
     { category: "Accessories", sub: "Totes, Caps & Frames", type: "tote", color: "#473020", accent: "#c7b2a1", imageUrl: "/assets/products/accessories_collection.jpg" },
-    { category: "Watches", sub: "Chronograph & Analog", type: "watch", color: "#1f4d3b", accent: "#bd8863", imageUrl: "/assets/products/mens_watches.jpg" },
+    { category: "Watches", sub: "AP, Fastrack & Analog", type: "watch", color: "#1f4d3b", accent: "#bd8863", imageUrl: "/assets/products/mens_watches.jpg" },
     { category: "Winter Store", sub: "Coats & Sweaters", type: "sweater", color: "#c7b2a1", accent: "#473020", imageUrl: "/assets/products/winter_store_knitwear.jpg" },
-    { category: "Jackets & Sweatshirts", sub: "Bombers & Fleece", type: "jacket", color: "#473020", accent: "#bd8863", imageUrl: "/assets/products/winter_jackets_sweatshirts.jpg" },
+    { category: "Jackets & Sweatshirts", sub: "Bombers, Puffers & Fleece", type: "jacket", color: "#473020", accent: "#bd8863", imageUrl: "/assets/products/winter_jackets_sweatshirts.jpg" },
     { category: "Formal Shoes", sub: "Oxfords & Derbies", type: "shoe", color: "#9c5a2d", accent: "#252525", imageUrl: "/assets/products/mens_formal_shoes.jpg" },
+    { category: "Sports Shoes", sub: "Nike, Puma & Campus", type: "shoe", color: "#272422", accent: "#bd8863", imageUrl: "/assets/products/nike_revolution_sports_shoes.svg" },
+    { category: "College & Travel Bags", sub: "Backpacks & Duffels", type: "tote", color: "#263c5a", accent: "#bd8863", imageUrl: "/assets/products/skybags_college_backpack.svg" },
+    { category: "T-Shirts & Streetwear", sub: "Doomsday & Boxy Tees", type: "tee", color: "#231f1d", accent: "#bd8863", imageUrl: "/assets/products/doomsday_oversized_drop_tee.svg" },
   ];
 
   const GENZ_SHORTCUTS = [
-    { label: "Watches (Men)", tag: "From Rs.549", imageUrl: "/assets/products/mens_watches.jpg", brand: "All", category: "Watches" },
+    { label: "Sports Shoes", tag: "Nike · Puma", imageUrl: "/assets/products/nike_revolution_sports_shoes.svg", brand: "All", category: "Sports Shoes" },
+    { label: "AP & Fastrack Watches", tag: "From Rs.549", imageUrl: "/assets/products/ap_royal_oak_watch.svg", brand: "All", category: "Watches" },
+    { label: "College & Travel Bags", tag: "From Rs.1,099", imageUrl: "/assets/products/skybags_college_backpack.svg", brand: "All", category: "College & Travel Bags" },
+    { label: "Doomsday Tees", tag: "From Rs.499", imageUrl: "/assets/products/doomsday_oversized_drop_tee.svg", brand: "All", category: "T-Shirts & Streetwear" },
+    { label: "Street Puffer & Jackets", tag: "From Rs.478", imageUrl: "/assets/products/doomsday_quilted_puffer.svg", brand: "All", category: "Jackets & Sweatshirts" },
+    { label: "Travel Duffels", tag: "45L Cabin", imageUrl: "/assets/products/american_tourister_travel_duffel.svg", brand: "All", category: "College & Travel Bags" },
     { label: "Winter Knitwear", tag: "52% Off", imageUrl: "/assets/products/winter_store_knitwear.jpg", brand: "All", category: "Winter Store" },
-    { label: "Jackets & Fleece", tag: "From Rs.478", imageUrl: "/assets/products/winter_jackets_sweatshirts.jpg", brand: "All", category: "Jackets & Sweatshirts" },
-    { label: "Formal Shoes", tag: "From Rs.1,109", imageUrl: "/assets/products/mens_formal_shoes.jpg", brand: "All", category: "Formal Shoes" },
-    { label: "Oxblood Shackets", tag: "50% Off", imageUrl: "/assets/products/oxblood_leather_shacket.jpg", brand: "FLIPKART GEN-Z MEN", category: "Men Formal & Casual" },
-    { label: "Utility Cargos & Denim", tag: "Trending", imageUrl: "/assets/products/olive_utility_cargos.jpg", brand: "All", category: "Denim & Bottoms" },
-    { label: "Banarasi Silk Suits", tag: "New Style", imageUrl: "/assets/products/biba_mustard_banarasi_suit.jpg", brand: "All", category: "Women Ethnic" },
     { label: "Flipkart Live ↗", tag: "Official", imageUrl: "/assets/products/rosegold_espresso_watch.jpg", externalUrl: "https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802" },
   ];
 
   const GENZ_TREND_CARDS = [
-    { title: "Oxblood Leather Zip Shacket", offer: "50% Off · Rs.1,499", slug: "fk-genz-oxblood-leather-shirt", imageUrl: "/assets/products/oxblood_leather_shacket.jpg", note: "AW '26 boxy Gen-Z outerwear tailoring" },
-    { title: "Olive Sand Utility Cargos", offer: "Trending · Rs.1,199", slug: "sp-khaki-cargo-joggers", imageUrl: "/assets/products/olive_utility_cargos.jpg", note: "Tapered stretch cotton twill cargos" },
-    { title: "Raglan Varsity Oversized Tee", offer: "Price Steal · Rs.499", slug: "fk-genz-raglan-varsity-tee", imageUrl: "/assets/products/raglan_varsity_tee.jpg", note: "Heavyweight cream & espresso streetwear" },
-    { title: "Charcoal Bandhgala Nehru Coat", offer: "Festive · Rs.1,649", slug: "pe-nehru-jacket", imageUrl: "/assets/products/charcoal_nehru_jacket.jpg", note: "Textured jacquard formal layering" },
+    { title: "Doomsday Quilted Puffer Jacket", offer: "55% Off · Rs.1,799", slug: "doomsday-quilted-puffer-jacket", imageUrl: "/assets/products/doomsday_quilted_puffer.svg", note: "Heavy street drop baffled winter outerwear" },
+    { title: "Doomsday ’26 Oversized Drop Tee", offer: "Street Drop · Rs.649", slug: "doomsday-oversized-drop-tee", imageUrl: "/assets/products/doomsday_oversized_drop_tee.svg", note: "280gsm boxy graphic t-shirt" },
+    { title: "AP Royale Octagon Steel Watch", offer: "61% Off · Rs.1,949", slug: "ap-royal-oak-chrono-watch", imageUrl: "/assets/products/ap_royal_oak_watch.svg", note: "Brushed octagonal bezel chronograph" },
+    { title: "Skybags 32L Laptop Backpack", offer: "52% Off · Rs.1,099", slug: "skybags-campus-laptop-backpack", imageUrl: "/assets/products/skybags_college_backpack.svg", note: "Padded 16-inch college & travel pack" },
   ];
 
   const PRICE_STEAL_TIERS = [
@@ -761,6 +806,27 @@
     const countLink = document.getElementById("homeFeaturedCountLink");
     if (countLink && state.allProducts.length > 0) {
       countLink.textContent = `View All ${state.allProducts.length} Pieces →`;
+    }
+
+    const doomsdayGrid = document.getElementById("doomsdayDropGrid");
+    if (doomsdayGrid) {
+      doomsdayGrid.replaceChildren();
+      const streetDrops = state.allProducts.filter(
+        (p) => p.category === "T-Shirts & Streetwear" || p.category === "Jackets & Sweatshirts"
+      );
+      const curatedOrder = [
+        "doomsday-oversized-drop-tee",
+        "doomsday-quilted-puffer-jacket",
+        "wrogn-acidwash-street-tee",
+        "puma-varsity-street-bomber",
+      ];
+      const picks = curatedOrder
+        .map((s) => streetDrops.find((p) => p.slug === s))
+        .filter(Boolean);
+      const fallbackPicks = picks.length > 0 ? picks : streetDrops.slice(0, 4);
+      for (const p of fallbackPicks) {
+        doomsdayGrid.appendChild(createProductCard(p));
+      }
     }
   }
 
@@ -1647,9 +1713,16 @@
     const shopDoomsdayBtn = document.getElementById("shopDoomsdayBtn");
     if (shopDoomsdayBtn) {
       shopDoomsdayBtn.addEventListener("click", () => {
-        state.selectedBrand = "FLIPKART GEN-Z MEN";
-        state.selectedCategory = "Active & Inners";
-        loadProducts().catch((e) => showToast(e.message, true));
+        state.selectedBrand = "All";
+        setCategoryFilter("T-Shirts & Streetwear");
+        navigateTo("/products");
+      });
+    }
+    const shopDoomsdayJacketsBtn = document.getElementById("shopDoomsdayJacketsBtn");
+    if (shopDoomsdayJacketsBtn) {
+      shopDoomsdayJacketsBtn.addEventListener("click", () => {
+        state.selectedBrand = "All";
+        setCategoryFilter("Jackets & Sweatshirts");
         navigateTo("/products");
       });
     }

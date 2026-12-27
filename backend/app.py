@@ -54,6 +54,9 @@ ALLOWED_CATEGORIES = frozenset(
         "Winter Store",
         "Jackets & Sweatshirts",
         "Formal Shoes",
+        "Sports Shoes",
+        "College & Travel Bags",
+        "T-Shirts & Streetwear",
     }
 )
 ALLOWED_BRANDS = frozenset(
@@ -75,6 +78,12 @@ ALLOWED_BRANDS = frozenset(
         "FLIPKART WINTER STORE",
         "WROGN & METRONAUT",
         "BATA & LIBERTY",
+        "AP ROYALE",
+        "FASTRACK",
+        "CAMPUS & SPARX",
+        "SKYBAGS",
+        "AMERICAN TOURISTER",
+        "WILDCRAFT",
     }
 )
 ALLOWED_SECTIONS = frozenset({"trending", "recent", "featured"})

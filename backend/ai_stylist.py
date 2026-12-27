@@ -105,13 +105,20 @@ def _match_catalog_fallback(
             ]
         ).lower()
         score = sum(3 if tok in p.get("category", "").lower() or tok in p.get("name", "").lower() else 1 for tok in tokens if tok in haystack)
-        if "watch" in lowered and p.get("category") == "Watches":
-            score += 6
-        if "shoe" in lowered and p.get("category") == "Formal Shoes":
+        if "watch" in lowered or "fastrack" in lowered or "ap " in lowered:
+            if p.get("category") == "Watches":
+                score += 6
+        if ("sport" in lowered or "running" in lowered or "sneaker" in lowered or "gym" in lowered) and p.get("category") == "Sports Shoes":
+            score += 7
+        if "shoe" in lowered and p.get("category") in {"Formal Shoes", "Sports Shoes"}:
+            score += 5
+        if ("bag" in lowered or "backpack" in lowered or "college" in lowered or "travel" in lowered or "duffel" in lowered or "rucksack" in lowered) and p.get("category") == "College & Travel Bags":
+            score += 7
+        if ("t-shirt" in lowered or "tshirt" in lowered or "tee" in lowered or "doomsday" in lowered) and p.get("category") in {"T-Shirts & Streetwear", "Jackets & Sweatshirts"}:
             score += 6
         if ("winter" in lowered or "coat" in lowered or "sweater" in lowered) and p.get("category") in {"Winter Store", "Jackets & Sweatshirts"}:
             score += 5
-        if ("jacket" in lowered or "sweatshirt" in lowered or "hoodie" in lowered) and p.get("category") in {"Jackets & Sweatshirts", "Active & Inners"}:
+        if ("jacket" in lowered or "sweatshirt" in lowered or "hoodie" in lowered or "puffer" in lowered or "bomber" in lowered) and p.get("category") in {"Jackets & Sweatshirts", "Active & Inners"}:
             score += 5
         if ("wedding" in lowered or "ethnic" in lowered or "kurta" in lowered or "saree" in lowered) and p.get("category") in {"Women Ethnic", "Men Traditional"}:
             score += 5
