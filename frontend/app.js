@@ -179,27 +179,27 @@
     { category: "Winter Store", sub: "Coats & Sweaters", type: "sweater", color: "#c7b2a1", accent: "#473020", imageUrl: "/assets/products/winter_store_knitwear.jpg" },
     { category: "Jackets & Sweatshirts", sub: "Bombers, Puffers & Fleece", type: "jacket", color: "#473020", accent: "#bd8863", imageUrl: "/assets/products/winter_jackets_sweatshirts.jpg" },
     { category: "Formal Shoes", sub: "Oxfords & Derbies", type: "shoe", color: "#9c5a2d", accent: "#252525", imageUrl: "/assets/products/mens_formal_shoes.jpg" },
-    { category: "Sports Shoes", sub: "Nike, Puma & Campus", type: "shoe", color: "#272422", accent: "#bd8863", imageUrl: "/assets/products/nike_revolution_sports_shoes.svg" },
-    { category: "College & Travel Bags", sub: "Backpacks & Duffels", type: "tote", color: "#263c5a", accent: "#bd8863", imageUrl: "/assets/products/skybags_college_backpack.svg" },
-    { category: "T-Shirts & Streetwear", sub: "Doomsday & Boxy Tees", type: "tee", color: "#231f1d", accent: "#bd8863", imageUrl: "/assets/products/doomsday_oversized_drop_tee.svg" },
+    { category: "Sports Shoes", sub: "Nike, Puma & Campus", type: "shoe", color: "#272422", accent: "#bd8863", imageUrl: "/assets/products/nike_revolution_sports_shoes.jpg" },
+    { category: "College & Travel Bags", sub: "Backpacks & Duffels", type: "tote", color: "#263c5a", accent: "#bd8863", imageUrl: "/assets/products/skybags_college_backpack.jpg" },
+    { category: "T-Shirts & Streetwear", sub: "Doomsday & Boxy Tees", type: "tee", color: "#231f1d", accent: "#bd8863", imageUrl: "/assets/products/doomsday_oversized_drop_tee.jpg" },
   ];
 
   const GENZ_SHORTCUTS = [
-    { label: "Sports Shoes", tag: "Nike · Puma", imageUrl: "/assets/products/nike_revolution_sports_shoes.svg", brand: "All", category: "Sports Shoes" },
-    { label: "AP & Fastrack Watches", tag: "From Rs.549", imageUrl: "/assets/products/ap_royal_oak_watch.svg", brand: "All", category: "Watches" },
-    { label: "College & Travel Bags", tag: "From Rs.1,099", imageUrl: "/assets/products/skybags_college_backpack.svg", brand: "All", category: "College & Travel Bags" },
-    { label: "Doomsday Tees", tag: "From Rs.499", imageUrl: "/assets/products/doomsday_oversized_drop_tee.svg", brand: "All", category: "T-Shirts & Streetwear" },
-    { label: "Street Puffer & Jackets", tag: "From Rs.478", imageUrl: "/assets/products/doomsday_quilted_puffer.svg", brand: "All", category: "Jackets & Sweatshirts" },
-    { label: "Travel Duffels", tag: "45L Cabin", imageUrl: "/assets/products/american_tourister_travel_duffel.svg", brand: "All", category: "College & Travel Bags" },
+    { label: "Sports Shoes", tag: "Nike · Puma", imageUrl: "/assets/products/nike_revolution_sports_shoes.jpg", brand: "All", category: "Sports Shoes" },
+    { label: "AP & Fastrack Watches", tag: "From Rs.549", imageUrl: "/assets/products/ap_royal_oak_watch.jpg", brand: "All", category: "Watches" },
+    { label: "College & Travel Bags", tag: "From Rs.1,099", imageUrl: "/assets/products/skybags_college_backpack.jpg", brand: "All", category: "College & Travel Bags" },
+    { label: "Doomsday Tees", tag: "From Rs.499", imageUrl: "/assets/products/doomsday_oversized_drop_tee.jpg", brand: "All", category: "T-Shirts & Streetwear" },
+    { label: "Street Puffer & Jackets", tag: "From Rs.478", imageUrl: "/assets/products/doomsday_quilted_puffer.jpg", brand: "All", category: "Jackets & Sweatshirts" },
+    { label: "Travel Duffels", tag: "45L Cabin", imageUrl: "/assets/products/american_tourister_travel_duffel.jpg", brand: "All", category: "College & Travel Bags" },
     { label: "Winter Knitwear", tag: "52% Off", imageUrl: "/assets/products/winter_store_knitwear.jpg", brand: "All", category: "Winter Store" },
     { label: "Flipkart Live ↗", tag: "Official", imageUrl: "/assets/products/rosegold_espresso_watch.jpg", externalUrl: "https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802" },
   ];
 
   const GENZ_TREND_CARDS = [
-    { title: "Doomsday Quilted Puffer Jacket", offer: "55% Off · Rs.1,799", slug: "doomsday-quilted-puffer-jacket", imageUrl: "/assets/products/doomsday_quilted_puffer.svg", note: "Heavy street drop baffled winter outerwear" },
-    { title: "Doomsday ’26 Oversized Drop Tee", offer: "Street Drop · Rs.649", slug: "doomsday-oversized-drop-tee", imageUrl: "/assets/products/doomsday_oversized_drop_tee.svg", note: "280gsm boxy graphic t-shirt" },
-    { title: "AP Royale Octagon Steel Watch", offer: "61% Off · Rs.1,949", slug: "ap-royal-oak-chrono-watch", imageUrl: "/assets/products/ap_royal_oak_watch.svg", note: "Brushed octagonal bezel chronograph" },
-    { title: "Skybags 32L Laptop Backpack", offer: "52% Off · Rs.1,099", slug: "skybags-campus-laptop-backpack", imageUrl: "/assets/products/skybags_college_backpack.svg", note: "Padded 16-inch college & travel pack" },
+    { title: "Doomsday Quilted Puffer Jacket", offer: "55% Off · Rs.1,799", slug: "doomsday-quilted-puffer-jacket", imageUrl: "/assets/products/doomsday_quilted_puffer.jpg", note: "Heavy street drop baffled winter outerwear" },
+    { title: "Doomsday ’26 Oversized Drop Tee", offer: "Street Drop · Rs.649", slug: "doomsday-oversized-drop-tee", imageUrl: "/assets/products/doomsday_oversized_drop_tee.jpg", note: "280gsm boxy graphic t-shirt" },
+    { title: "AP Royale Octagon Steel Watch", offer: "61% Off · Rs.1,949", slug: "ap-royal-oak-chrono-watch", imageUrl: "/assets/products/ap_royal_oak_watch.jpg", note: "Brushed octagonal bezel chronograph" },
+    { title: "Skybags 32L Laptop Backpack", offer: "52% Off · Rs.1,099", slug: "skybags-campus-laptop-backpack", imageUrl: "/assets/products/skybags_college_backpack.jpg", note: "Padded 16-inch college & travel pack" },
   ];
 
   const PRICE_STEAL_TIERS = [
