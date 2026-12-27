@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
+from backend.ai_stylist import generate_stylist_advice
 from backend.config import FRONTEND_DIR, Settings, load_settings
 from backend.db import Database, Transaction
 from backend.security import (
@@ -618,6 +619,10 @@ def create_handler(app: StylePointApp) -> type[BaseHTTPRequestHandler]:
 
                 if method == "POST" and path == "/api/contact":
                     self._handle_contact()
+                    return
+
+                if method == "POST" and path == "/api/ai/stylist":
+                    self._handle_ai_stylist()
                     return
 
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found"})
@@ -1421,6 +1426,56 @@ def create_handler(app: StylePointApp) -> type[BaseHTTPRequestHandler]:
                     },
                     extra_cookies=ctx["new_cookies"],
                 )
+
+        def _handle_ai_stylist(self) -> None:
+            if not app.rate_limiter.allow(
+                "ai_stylist", self._client_ip(), limit=15, window_seconds=60
+            ):
+                raise ApiError(
+                    HTTPStatus.TOO_MANY_REQUESTS,
+                    "Too many AI Stylist requests. Please wait a moment.",
+                )
+            body = self._read_json_body()
+            prompt = validate_text(body.get("prompt"), min_len=3, max_len=400)
+            prev_id = validate_text(
+                body.get("previousInteractionId"), min_len=4, max_len=160
+            )
+            if not prompt:
+                raise ApiError(
+                    HTTPStatus.BAD_REQUEST,
+                    "Please enter a styling request (3-400 characters).",
+                )
+
+            with app.db.transaction() as tx:
+                ctx = self._resolve_context(tx, create_guest_tokens=True)
+                self._require_csrf(ctx)
+                rows = tx.fetchall(
+                    "SELECT * FROM products WHERE is_active = 1 ORDER BY featured DESC, id ASC"
+                )
+                products = [_serialize_product(r) for r in rows]
+
+            try:
+                result = generate_stylist_advice(
+                    prompt,
+                    products,
+                    api_key=app.settings.gemini_api_key,
+                    model=app.settings.gemini_model,
+                    previous_interaction_id=prev_id,
+                )
+            except Exception:
+                result = generate_stylist_advice(
+                    prompt,
+                    products,
+                    api_key="",
+                    model=app.settings.gemini_model,
+                )
+                result["notice"] = "Live Gemini call unavailable; showing catalog smart matches."
+
+            self._send_json(
+                HTTPStatus.OK,
+                result,
+                extra_cookies=ctx["new_cookies"],
+            )
 
         def do_GET(self) -> None:
             parsed = urlparse(self.path)

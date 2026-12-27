@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=2.5">
+  <link rel="stylesheet" href="/styles.css?v=2.6">
 </head>
 <body>
   <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
@@ -83,6 +83,10 @@
         </label>
 
         <div class="header-utilities">
+          <button type="button" id="aiStylistBtn" class="utility-pill utility-pill-ai" aria-label="Open Gemini AI Personal Stylist">
+            <span>AI Stylist ✨</span>
+          </button>
+
           <button type="button" id="compareBtn" class="utility-pill" aria-label="Open product comparison">
             <span>Compare</span>
             <span id="compareCountBadge" class="badge-count">0</span>
@@ -820,7 +824,9 @@
         <div class="bottom-bar-meta">
           <span>Complimentary Express Shipping over Rs.1,500</span>
           <span class="utility-sep" aria-hidden="true">·</span>
-          <span>v2.5</span>
+          <span>Gemini AI Ready</span>
+          <span class="utility-sep" aria-hidden="true">·</span>
+          <span>v2.6</span>
         </div>
       </div>
     </div>
@@ -1090,9 +1096,54 @@
     </div>
   </div>
 
+  <!-- Gemini AI Personal Stylist Modal -->
+  <div id="aiStylistModalBackdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="aiStylistTitle">
+    <div class="modal-glass glass-panel">
+      <button type="button" id="closeAiStylistModal" class="modal-close" aria-label="Close AI Stylist">✕</button>
+      <div class="modal-eyebrow-row">
+        <span class="cat-chip">Gemini AI · Interactions API</span>
+        <span id="aiStylistModeBadge" class="brand-chip">Ready</span>
+      </div>
+      <h2 id="aiStylistTitle">Style Points AI Personal Stylist</h2>
+      <p class="muted-sub">Describe your occasion, budget, or style vibe — get verified in-stock outfit picks with 1-click Add to Cart &amp; Buy Now.</p>
+
+      <div class="ai-prompt-chips" role="group" aria-label="Quick outfit prompts">
+        <button type="button" class="utility-pill btn-sm ai-prompt-chip" data-ai-prompt="Wedding kurta with watch and formal shoes under Rs.2,000">Wedding + Watch + Shoes</button>
+        <button type="button" class="utility-pill btn-sm ai-prompt-chip" data-ai-prompt="Gen-Z streetwear hoodie and barrel jeans for college">Gen-Z Streetwear</button>
+        <button type="button" class="utility-pill btn-sm ai-prompt-chip" data-ai-prompt="Warm winter overcoat, sweater, and casual jacket">Winter Layering</button>
+        <button type="button" class="utility-pill btn-sm ai-prompt-chip" data-ai-prompt="Office blazer, slim trousers, and dress watch">Office Tailoring</button>
+      </div>
+
+      <form id="aiStylistForm" class="ai-prompt-form" novalidate>
+        <input
+          id="aiStylistInput"
+          type="text"
+          class="glass-input"
+          placeholder="e.g. Suggest a festive outfit with a watch under Rs.1,500..."
+          required
+          minlength="3"
+          maxlength="400"
+          autocomplete="off"
+        >
+        <button type="submit" id="aiStylistSubmitBtn" class="btn-espresso">Ask AI</button>
+        <button type="button" id="aiStylistResetBtn" class="utility-pill btn-sm">New Chat</button>
+      </form>
+
+      <p id="aiStylistError" class="form-error is-hidden" role="alert"></p>
+
+      <div id="aiStylistResult" class="ai-result-panel is-hidden">
+        <div class="ai-reply-card">
+          <p id="aiStylistReply"></p>
+          <span id="aiStylistHint" class="muted-sub"></span>
+        </div>
+        <div id="aiStylistProducts" class="ai-rec-grid"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js?v=2.5" defer></script>
+  <script src="/app.js?v=2.6" defer></script>
 </body>
 </html>

@@ -265,6 +265,7 @@
     runwaySize: "",
     modalSpinning: false,
     outfitIndexes: { top: 0, bottom: 0, acc: 0 },
+    aiInteractionId: null,
   };
 
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -1385,7 +1386,85 @@
     const ok = await addToCart(productId, size, quantity || 1);
     if (!ok) return;
     closeProductModal();
+    document.getElementById("aiStylistModalBackdrop").classList.add("is-hidden");
     openCheckoutModal();
+  }
+
+  function renderAiStylistResult(data) {
+    const panel = document.getElementById("aiStylistResult");
+    const modeBadge = document.getElementById("aiStylistModeBadge");
+    const replyEl = document.getElementById("aiStylistReply");
+    const hintEl = document.getElementById("aiStylistHint");
+    const grid = document.getElementById("aiStylistProducts");
+
+    state.aiInteractionId = data.interactionId || null;
+    modeBadge.textContent = data.mode === "gemini" ? `Gemini (${data.model || "gemini-helium"})` : "Catalog Smart Match";
+    replyEl.textContent = data.reply || "";
+    hintEl.textContent = data.followUpHint || "";
+    grid.replaceChildren();
+
+    for (const product of data.recommendations || []) {
+      const card = el("article", "ai-rec-card");
+      const thumb = el("div", "ai-rec-thumb");
+      thumb.appendChild(buildProductMedia(product, 96));
+      thumb.addEventListener("click", () => {
+        document.getElementById("aiStylistModalBackdrop").classList.add("is-hidden");
+        openProductModal(product);
+      });
+
+      const info = el("div", "ai-rec-info");
+      info.append(
+        el("span", "brand-chip", product.brandLine),
+        el("strong", "mini-title", product.name),
+        el("span", "card-price", `${formatMoney(product.priceCents)} · ${product.category}`)
+      );
+
+      const actions = el("div", "card-actions");
+      const chosenSize = (product.sizes && product.sizes[0]) || "M";
+      const detailsBtn = el("button", "utility-pill btn-sm", "Details");
+      detailsBtn.type = "button";
+      detailsBtn.addEventListener("click", () => {
+        document.getElementById("aiStylistModalBackdrop").classList.add("is-hidden");
+        navigateTo(`/product/${product.slug}`);
+      });
+      const addBtn = el("button", "btn-espresso btn-sm", "Add to Cart");
+      addBtn.type = "button";
+      addBtn.addEventListener("click", () => addToCart(product.id, chosenSize, 1));
+      const buyBtn = el("button", "btn-camel btn-sm", "Buy Now");
+      buyBtn.type = "button";
+      buyBtn.addEventListener("click", () => buyNowProduct(product.id, chosenSize, 1));
+
+      actions.append(detailsBtn, addBtn, buyBtn);
+      info.appendChild(actions);
+      card.append(thumb, info);
+      grid.appendChild(card);
+    }
+
+    panel.classList.remove("is-hidden");
+  }
+
+  async function askAiStylist(promptText) {
+    const errEl = document.getElementById("aiStylistError");
+    const submitBtn = document.getElementById("aiStylistSubmitBtn");
+    errEl.classList.add("is-hidden");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Thinking...";
+    try {
+      const data = await apiRequest("/api/ai/stylist", {
+        method: "POST",
+        body: {
+          prompt: promptText,
+          previousInteractionId: state.aiInteractionId,
+        },
+      });
+      renderAiStylistResult(data);
+    } catch (err) {
+      errEl.textContent = err.message;
+      errEl.classList.remove("is-hidden");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Ask AI";
+    }
   }
 
   async function updateCartQty(itemId, quantity) {
@@ -1974,6 +2053,43 @@
       }
     });
 
+    document.getElementById("aiStylistBtn").addEventListener("click", () => {
+      document.getElementById("aiStylistError").classList.add("is-hidden");
+      document.getElementById("aiStylistModalBackdrop").classList.remove("is-hidden");
+      document.getElementById("aiStylistInput").focus();
+    });
+    document.getElementById("closeAiStylistModal").addEventListener("click", () => {
+      document.getElementById("aiStylistModalBackdrop").classList.add("is-hidden");
+    });
+    document.getElementById("aiStylistModalBackdrop").addEventListener("click", (ev) => {
+      if (ev.target === ev.currentTarget) ev.currentTarget.classList.add("is-hidden");
+    });
+    document.querySelectorAll(".ai-prompt-chip").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const q = btn.dataset.aiPrompt || "";
+        document.getElementById("aiStylistInput").value = q;
+        if (q) await askAiStylist(q);
+      });
+    });
+    document.getElementById("aiStylistForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const q = document.getElementById("aiStylistInput").value.trim();
+      if (q.length < 3) {
+        const errEl = document.getElementById("aiStylistError");
+        errEl.textContent = "Please type at least 3 characters (e.g. 'wedding kurta').";
+        errEl.classList.remove("is-hidden");
+        return;
+      }
+      await askAiStylist(q);
+    });
+    document.getElementById("aiStylistResetBtn").addEventListener("click", () => {
+      state.aiInteractionId = null;
+      document.getElementById("aiStylistInput").value = "";
+      document.getElementById("aiStylistResult").classList.add("is-hidden");
+      document.getElementById("aiStylistError").classList.add("is-hidden");
+      document.getElementById("aiStylistModeBadge").textContent = "Ready";
+    });
+
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") {
         closeProductModal();
@@ -1982,6 +2098,7 @@
         document.getElementById("checkoutModalBackdrop").classList.add("is-hidden");
         document.getElementById("listModalBackdrop").classList.add("is-hidden");
         document.getElementById("outfitModalBackdrop").classList.add("is-hidden");
+        document.getElementById("aiStylistModalBackdrop").classList.add("is-hidden");
         catDropdown.classList.add("is-hidden");
         browseBtn.setAttribute("aria-expanded", "false");
       }

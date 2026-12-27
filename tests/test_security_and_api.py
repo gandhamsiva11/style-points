@@ -470,6 +470,69 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
         self.assertEqual(s_me, 200)
         self.assertEqual(me_data["user"]["phone"], "9843012345")
 
+    def test_gemini_ai_stylist_security_fallback_and_mocked_sdk(self) -> None:
+        from unittest.mock import MagicMock, patch
+        from backend.ai_stylist import generate_stylist_advice, resolve_gemini_model
+
+        self.assertEqual(resolve_gemini_model("gemini-2.0-flash"), "gemini-helium")
+        self.assertEqual(resolve_gemini_model("gemini-1.5-pro"), "gemini-helium")
+        self.assertEqual(resolve_gemini_model("gemini-helium"), "gemini-helium")
+
+        self.client.request("GET", "/api/auth/me")
+        s_nocsrf, _, _ = self.client.request(
+            "POST",
+            "/api/ai/stylist",
+            body={"prompt": "Suggest a wedding watch outfit"},
+            omit_csrf=True,
+        )
+        self.assertEqual(s_nocsrf, 403)
+
+        s_bad, _, _ = self.client.request(
+            "POST", "/api/ai/stylist", body={"prompt": "hi"}
+        )
+        self.assertEqual(s_bad, 400)
+
+        s_ok, data, _ = self.client.request(
+            "POST",
+            "/api/ai/stylist",
+            body={"prompt": "Wedding kurta with watch and formal shoes under Rs.2,000"},
+        )
+        self.assertEqual(s_ok, 200)
+        self.assertIn(data["mode"], ("catalog-fallback", "gemini"))
+        self.assertGreaterEqual(len(data["recommendations"]), 1)
+        self.assertTrue(all(p["priceCents"] < 200000 for p in data["recommendations"]))
+
+        _, catalog_resp, _ = self.client.request("GET", "/api/products")
+        catalog = catalog_resp["products"]
+        mock_interaction = MagicMock()
+        mock_interaction.id = "int_mock_123"
+        mock_interaction.output_text = json.dumps(
+            {
+                "reply": "Pair the Curren Chronograph Watch with formal Oxfords.",
+                "recommended_slugs": [
+                    "curren-emerald-chrono-watch",
+                    "liberty-fortune-tan-oxford",
+                    "non-existent-hallucinated-slug",
+                ],
+                "follow_up_hint": "Want to add a blazer?",
+            }
+        )
+        with patch("google.genai.Client") as mock_client_cls:
+            mock_client_cls.return_value.interactions.create.return_value = mock_interaction
+            gem_res = generate_stylist_advice(
+                "Formal watch and shoes",
+                catalog,
+                api_key="test_fake_key_for_unit_test",
+                model="gemini-helium",
+                previous_interaction_id="int_prev_1",
+            )
+        self.assertEqual(gem_res["mode"], "gemini")
+        self.assertEqual(gem_res["interactionId"], "int_mock_123")
+        self.assertEqual(
+            [p["slug"] for p in gem_res["recommendations"]],
+            ["curren-emerald-chrono-watch", "liberty-fortune-tan-oxford"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

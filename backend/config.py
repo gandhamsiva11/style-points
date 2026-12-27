@@ -54,6 +54,8 @@ class Settings:
     app_secret: str
     cookie_secure: bool
     trust_proxy: bool = False
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-helium"
     session_ttl_hours: int = 72
     max_body_bytes: int = 65536
 
@@ -98,4 +100,6 @@ def load_settings(
         app_secret=_load_or_create_secret(secret_file),
         cookie_secure=os.environ.get("COOKIE_SECURE", "false").lower() == "true",
         trust_proxy=os.environ.get("TRUST_PROXY", "false").lower() == "true",
+        gemini_api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
+        gemini_model=(os.environ.get("GEMINI_MODEL", "gemini-helium").strip() or "gemini-helium"),
     )
