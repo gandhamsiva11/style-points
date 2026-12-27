@@ -557,11 +557,28 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
         self.assertEqual(len(sum_data["categories"]), 14)
         self.assertEqual(len(sum_data["brands"]), 23)
 
-        # 3. Single cloth detail + related items from DB
+        # 3. Single cloth detail + related items + authentic specs & manufacturer info
         s_det, det_data, _ = self.client.request("GET", "/api/clothes/biba-mustard-banarasi-suit")
         self.assertEqual(s_det, 200)
         self.assertEqual(det_data["cloth"]["slug"], "biba-mustard-banarasi-suit")
         self.assertGreaterEqual(len(det_data["related"]), 1)
+        specs = det_data["cloth"]["specs"]
+        mfg = det_data["cloth"]["manufacturer"]
+        self.assertIn("highlights", specs)
+        self.assertGreaterEqual(len(specs["general"]), 10)
+        self.assertEqual(mfg["legalEntity"], "BIBA Fashion Limited")
+        self.assertIn("Gurugram", mfg["address"])
+
+        # Verify category-specific Watch and Shoes specs/manufacturers
+        s_w, w_data, _ = self.client.request("GET", "/api/clothes/fastrack-styler-chrono-watch")
+        self.assertEqual(s_w, 200)
+        self.assertEqual(w_data["cloth"]["manufacturer"]["legalEntity"], "Titan Company Limited")
+        self.assertTrue(any(row["label"] == "Dial Shape" for row in w_data["cloth"]["specs"]["general"]))
+
+        s_sh, sh_data, _ = self.client.request("GET", "/api/clothes/nike-revolution-running-shoes")
+        self.assertEqual(s_sh, 200)
+        self.assertEqual(sh_data["cloth"]["manufacturer"]["legalEntity"], "Nike India Pvt. Ltd.")
+        self.assertTrue(any(row["label"] == "Outer Material" for row in sh_data["cloth"]["specs"]["general"]))
 
         # 4. Non-admin cannot create or patch clothes via /api/clothes
         self.client.request("GET", "/api/auth/me")

@@ -17,7 +17,7 @@ from urllib.parse import parse_qs, urlparse
 
 from backend.ai_stylist import generate_stylist_advice
 from backend.config import FRONTEND_DIR, Settings, load_settings
-from backend.db import Database, Transaction
+from backend.db import Database, Transaction, build_product_metadata
 from backend.security import (
     POSTAL_RE,
     SECURITY_HEADERS,
@@ -133,11 +133,30 @@ def _serialize_product(row: dict[str, Any]) -> dict[str, Any]:
     discount_pct = 0
     if mrp_cents and mrp_cents > price_cents:
         discount_pct = round(((mrp_cents - price_cents) / mrp_cents) * 100)
+    sizes = json.loads(row["sizes_json"])
+    brand_line = row.get("brand_line") or "STYLE POINTS"
+    specs_raw = row.get("specs_json")
+    mfg_raw = row.get("manufacturer_json")
+    if specs_raw and mfg_raw:
+        specs = json.loads(specs_raw)
+        manufacturer = json.loads(mfg_raw)
+    else:
+        specs, manufacturer = build_product_metadata(
+            slug=row["slug"],
+            name=row["name"],
+            brand_line=brand_line,
+            category=row["category"],
+            tagline=row["tagline"],
+            description=row["description"],
+            color_name=row["color_name"],
+            garment_type=row["garment_type"],
+            sizes=sizes,
+        )
     return {
         "id": int(row["id"]),
         "slug": row["slug"],
         "name": row["name"],
-        "brandLine": row.get("brand_line") or "STYLE POINTS",
+        "brandLine": brand_line,
         "category": row["category"],
         "tagline": row["tagline"],
         "description": row["description"],
@@ -153,9 +172,11 @@ def _serialize_product(row: dict[str, Any]) -> dict[str, Any]:
         "imageUrl": row.get("image_url"),
         "rating": round(int(row.get("rating_tenths") or 45) / 10, 1),
         "reviewsCount": int(row.get("reviews_count") or 120),
-        "sizes": json.loads(row["sizes_json"]),
+        "sizes": sizes,
         "stock": int(row["stock"]),
         "featured": bool(row["featured"]),
+        "specs": specs,
+        "manufacturer": manufacturer,
     }
 
 

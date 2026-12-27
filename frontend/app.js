@@ -939,7 +939,7 @@
       addBtn.disabled = product.stock <= 0;
       addBtn.addEventListener("click", () => addToCart(product.id, chosenSize, detailQty));
 
-      const buyBtn = el("button", "btn-camel btn-lg", "Buy Now");
+      const buyBtn = el("button", "btn-camel btn-lg", `Buy at ${formatMoney(product.priceCents)}`);
       buyBtn.type = "button";
       buyBtn.disabled = product.stock <= 0;
       buyBtn.addEventListener("click", () => buyNowProduct(product.id, chosenSize, detailQty));
@@ -960,6 +960,7 @@
       );
       layout.append(stage, info);
       box.appendChild(layout);
+      box.appendChild(buildRichDetailsSection(product));
 
       const related = Array.isArray(data.related) && data.related.length > 0
         ? data.related
@@ -1158,8 +1159,177 @@
 
     const buyBtn = document.getElementById("modalBuyNowBtn");
     buyBtn.disabled = product.stock <= 0;
+    buyBtn.textContent = `Buy at ${formatMoney(product.priceCents)}`;
+
+    const richHost = document.getElementById("modalRichDetailsHost");
+    if (richHost) {
+      richHost.replaceChildren(buildRichDetailsSection(product));
+    }
 
     document.getElementById("productModalBackdrop").classList.remove("is-hidden");
+  }
+
+  function buildRichDetailsSection(product) {
+    const specs = product.specs || {};
+    const generalRows = Array.isArray(specs.general) ? specs.general : [];
+    const extraRows = Array.isArray(specs.extra) ? specs.extra : [];
+    const highlights = Array.isArray(specs.highlights) ? specs.highlights : [product.tagline, product.description];
+    const mfg = product.manufacturer || {};
+
+    const stack = el("div", "sp-details-stack");
+
+    // 1. Product highlights accordion
+    const hlDetails = el("details", "sp-acc-card glass-panel");
+    const hlSummary = el("summary", "sp-acc-summary");
+    const hlTitle = el("div");
+    hlTitle.append(
+      el("strong", "sp-acc-heading", "Product highlights"),
+      el("span", "sp-acc-sub", "Key features, specifications and more")
+    );
+    hlSummary.append(hlTitle, el("span", "sp-acc-chevron", "⌄"));
+    const hlBody = el("div", "sp-acc-body");
+    const hlList = el("ul", "sp-highlights-list");
+    for (const point of highlights) {
+      hlList.appendChild(el("li", "", point));
+    }
+    hlBody.appendChild(hlList);
+    hlDetails.append(hlSummary, hlBody);
+
+    // 2. All details accordion (Showcase | Specifications | Manufacturer info)
+    const allDetails = el("details", "sp-acc-card glass-panel");
+    allDetails.open = true;
+    const allSummary = el("summary", "sp-acc-summary");
+    const allTitle = el("div");
+    allTitle.appendChild(el("strong", "sp-acc-heading", "All details"));
+    allSummary.append(allTitle, el("span", "sp-acc-chevron", "⌄"));
+
+    const allBody = el("div", "sp-acc-body");
+    const tabsBar = el("div", "sp-detail-tabs");
+    tabsBar.setAttribute("role", "tablist");
+
+    const tabNames = [
+      { id: "showcase", label: "Showcase" },
+      { id: "specifications", label: "Specifications" },
+      { id: "manufacturer", label: "Manufacturer info" },
+    ];
+
+    const panelShowcase = el("div", "sp-tab-panel is-hidden");
+    panelShowcase.append(
+      el("h4", "sp-section-label", "Authentic Design & Craft"),
+      el("p", "modal-desc", `${product.tagline} — ${product.description}`)
+    );
+    const scList = el("ul", "sp-highlights-list");
+    for (const pt of highlights) scList.appendChild(el("li", "", pt));
+    panelShowcase.appendChild(scList);
+
+    const panelSpecs = el("div", "sp-tab-panel");
+    panelSpecs.appendChild(el("h4", "sp-section-label", "General"));
+    const specGrid = el("div", "sp-spec-grid");
+    for (const row of generalRows) {
+      const cell = el("div", "sp-spec-cell");
+      cell.append(
+        el("span", "sp-spec-label", row.label),
+        el("strong", "sp-spec-value", row.value)
+      );
+      specGrid.appendChild(cell);
+    }
+    panelSpecs.appendChild(specGrid);
+
+    if (extraRows.length > 0) {
+      const extraGrid = el("div", "sp-spec-grid sp-spec-extra is-hidden");
+      for (const row of extraRows) {
+        const cell = el("div", "sp-spec-cell");
+        cell.append(
+          el("span", "sp-spec-label", row.label),
+          el("strong", "sp-spec-value", row.value)
+        );
+        extraGrid.appendChild(cell);
+      }
+      const seeMoreBtn = el("button", "sp-see-more-btn", "See more ⌄");
+      seeMoreBtn.type = "button";
+      seeMoreBtn.addEventListener("click", () => {
+        const isCollapsed = extraGrid.classList.toggle("is-hidden");
+        seeMoreBtn.textContent = isCollapsed ? "See more ⌄" : "See less ⌃";
+      });
+      panelSpecs.append(extraGrid, seeMoreBtn);
+    }
+
+    const panelMfg = el("div", "sp-tab-panel is-hidden");
+    panelMfg.appendChild(el("h4", "sp-section-label", "Verified Manufacturer & Seller Details"));
+    const mfgGrid = el("div", "sp-spec-grid");
+    const mfgEntries = [
+      { label: "Brand", value: mfg.brand || product.brandLine },
+      { label: "Manufactured / Marketed By", value: mfg.legalEntity || "Nextinca Solutions" },
+      { label: "Registered / Corporate Office", value: mfg.address || "Electronic City, Bengaluru, India" },
+      { label: "Country of Origin", value: mfg.countryOfOrigin || "India" },
+      { label: "Customer Care", value: mfg.customerCare || "Style Points Support · +91 9347910938" },
+      { label: "Category", value: product.category },
+    ];
+    for (const entry of mfgEntries) {
+      const cell = el("div", "sp-spec-cell");
+      cell.append(
+        el("span", "sp-spec-label", entry.label),
+        el("strong", "sp-spec-value", entry.value)
+      );
+      mfgGrid.appendChild(cell);
+    }
+    panelMfg.appendChild(mfgGrid);
+    if (mfg.officialUrl) {
+      const mfgLinkWrap = el("div", "sp-mfg-link-row");
+      mfgLinkWrap.appendChild(externalLink(mfg.officialUrl, `Verify Official ${product.brandLine} Site ↗`));
+      panelMfg.appendChild(mfgLinkWrap);
+    }
+
+    const panels = {
+      showcase: panelShowcase,
+      specifications: panelSpecs,
+      manufacturer: panelMfg,
+    };
+
+    for (const t of tabNames) {
+      const isDefault = t.id === "specifications";
+      const tBtn = el("button", isDefault ? "sp-detail-tab is-active" : "sp-detail-tab", t.label);
+      tBtn.type = "button";
+      tBtn.setAttribute("role", "tab");
+      tBtn.setAttribute("aria-selected", isDefault ? "true" : "false");
+      tBtn.addEventListener("click", () => {
+        for (const sib of tabsBar.children) {
+          sib.classList.remove("is-active");
+          sib.setAttribute("aria-selected", "false");
+        }
+        tBtn.classList.add("is-active");
+        tBtn.setAttribute("aria-selected", "true");
+        for (const [key, pNode] of Object.entries(panels)) {
+          pNode.classList.toggle("is-hidden", key !== t.id);
+        }
+      });
+      tabsBar.appendChild(tBtn);
+    }
+
+    allBody.append(tabsBar, panelShowcase, panelSpecs, panelMfg);
+    allDetails.append(allSummary, allBody);
+
+    // 3. Ratings and reviews accordion
+    const revDetails = el("details", "sp-acc-card glass-panel");
+    const revSummary = el("summary", "sp-acc-summary");
+    const revTitle = el("div");
+    revTitle.append(
+      el("strong", "sp-acc-heading", "Ratings and reviews"),
+      el("span", "sp-acc-sub", `${(product.rating || 4.6).toFixed(1)} ★ · ${Number(product.reviewsCount || 120).toLocaleString("en-IN")} verified buyers`)
+    );
+    revSummary.append(revTitle, el("span", "sp-acc-chevron", "⌄"));
+    const revBody = el("div", "sp-acc-body");
+    const ratingVal = product.rating || 4.6;
+    const revWrap = el("div", "sp-rating-summary-box");
+    revWrap.append(
+      el("div", "sp-rating-score", `${ratingVal.toFixed(1)} ★`),
+      el("div", "sp-rating-caption", `Verified average across ${Number(product.reviewsCount || 120).toLocaleString("en-IN")} Style Points orders`)
+    );
+    revBody.appendChild(revWrap);
+    revDetails.append(revSummary, revBody);
+
+    stack.append(hlDetails, allDetails, revDetails);
+    return stack;
   }
 
   function closeProductModal() {

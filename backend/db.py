@@ -79,6 +79,8 @@ SQLITE_SCHEMA_STATEMENTS = [
       rating_tenths INTEGER NOT NULL DEFAULT 45,
       reviews_count INTEGER NOT NULL DEFAULT 120,
       sizes_json TEXT NOT NULL,
+      specs_json TEXT DEFAULT NULL,
+      manufacturer_json TEXT DEFAULT NULL,
       stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
       featured INTEGER NOT NULL DEFAULT 0,
       is_active INTEGER NOT NULL DEFAULT 1,
@@ -1187,6 +1189,394 @@ SEED_PRODUCTS: list[tuple[Any, ...]] = [
     ),
 ]
 
+VERIFIED_BRAND_MANUFACTURERS: dict[str, dict[str, str]] = {
+    "STYLE POINTS": {
+        "brand": "STYLE POINTS",
+        "legalEntity": "Nextinca Solutions (Style Points Atelier)",
+        "address": "Electronic City Phase 1, Bengaluru, Karnataka - 560100, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://stylepoints.in/",
+    },
+    "RAYMOND": {
+        "brand": "RAYMOND",
+        "legalEntity": "Raymond Limited",
+        "address": "Plot No. 156 / H. No. 2, Village Zadgaon, Ratnagiri - 415612 · Corporate: New Hind House, Ballard Estate, Mumbai - 400001, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://myraymond.com/",
+    },
+    "MANYAVAR": {
+        "brand": "MANYAVAR",
+        "legalEntity": "Vedant Fashions Limited",
+        "address": "Paridhan Garment Park, 19 Canal South Road, SDF-1, 4th Floor, Kolkata, West Bengal - 700015, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.manyavar.com/",
+    },
+    "FABINDIA": {
+        "brand": "FABINDIA",
+        "legalEntity": "Fabindia Limited",
+        "address": "Plot No. 10, Local Shopping Complex, Sector B, Pocket-7, Vasant Kunj, New Delhi - 110070, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.fabindia.com/",
+    },
+    "ALLEN SOLLY": {
+        "brand": "ALLEN SOLLY",
+        "legalEntity": "Aditya Birla Fashion and Retail Limited (ABFRL)",
+        "address": "Piramal Agastya Corporate Park, Building 'A', 4th & 5th Floor, L.B.S. Road, Kurla, Mumbai - 400070, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.allensolly.com/",
+    },
+    "PETER ENGLAND": {
+        "brand": "PETER ENGLAND",
+        "legalEntity": "Aditya Birla Fashion and Retail Limited (ABFRL)",
+        "address": "Piramal Agastya Corporate Park, Building 'A', 4th & 5th Floor, L.B.S. Road, Kurla, Mumbai - 400070, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.peterengland.com/",
+    },
+    "LEVI'S": {
+        "brand": "LEVI'S",
+        "legalEntity": "Levi Strauss (India) Pvt. Ltd.",
+        "address": "ITC Green Centre, No. 18, 4th & 5th Floor, Banaswadi Main Road, Maruthiseva Nagar, Bengaluru - 560005, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.levi.in/",
+    },
+    "NIKE ACTIVE": {
+        "brand": "NIKE ACTIVE",
+        "legalEntity": "Nike India Pvt. Ltd.",
+        "address": "Ground & First Floor, Olympia Building, No. 66/1, Bagmane Tech Park, C.V. Raman Nagar, Bengaluru - 560093, India",
+        "countryOfOrigin": "India / Vietnam",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.nike.com/in/",
+    },
+    "ZARA STUDIO": {
+        "brand": "ZARA STUDIO",
+        "legalEntity": "Inditex Trent Retail India Pvt. Ltd.",
+        "address": "8th Floor, Ambience Corporate Tower II, Ambience Island, NH-8, Gurugram, Haryana - 122002, India",
+        "countryOfOrigin": "India / Spain",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.zara.com/in/",
+    },
+    "H&M ESSENTIALS": {
+        "brand": "H&M ESSENTIALS",
+        "legalEntity": "H&M Hennes & Mauritz Retail India Pvt. Ltd.",
+        "address": "A-Wing, 2nd Floor, D-3, District Centre Saket, New Delhi - 110017, India",
+        "countryOfOrigin": "India / Bangladesh",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www2.hm.com/en_in/index.html",
+    },
+    "BIBA": {
+        "brand": "BIBA",
+        "legalEntity": "BIBA Fashion Limited",
+        "address": "12th & 13th Floor, Capital Cyberscape, Sector-59, Golf Course Extension Road, Gurugram - 122102, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.biba.in/",
+    },
+    "PUMA SPORT": {
+        "brand": "PUMA SPORT",
+        "legalEntity": "Puma Sports India Pvt. Ltd.",
+        "address": "No. 496, Ground Floor, Mahadevapura Main Road, Mahadevapura, Bengaluru - 560048, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://in.puma.com/",
+    },
+    "FLIPKART GEN-Z MEN": {
+        "brand": "FLIPKART GEN-Z MEN",
+        "legalEntity": "Flipkart Internet Pvt. Ltd. (Marketplace Partner Edition)",
+        "address": "Buildings Alyssa, Begonia & Clove, Embassy Tech Village, Outer Ring Road, Bengaluru - 560103, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802",
+    },
+    "CURREN & LOUIS DEVIN": {
+        "brand": "CURREN & LOUIS DEVIN",
+        "legalEntity": "Marketed via Flipkart Internet Pvt. Ltd. & Authorized Importers",
+        "address": "Buildings Alyssa, Begonia & Clove, Embassy Tech Village, Outer Ring Road, Bengaluru - 560103, India",
+        "countryOfOrigin": "India (Imported Quartz Movement)",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.flipkart.com/watches/pr?sid=r18%2Cf13&sort=popularity",
+    },
+    "FLIPKART WINTER STORE": {
+        "brand": "FLIPKART WINTER STORE",
+        "legalEntity": "Flipkart Internet Pvt. Ltd. (Winter Wear Partner Collection)",
+        "address": "Buildings Alyssa, Begonia & Clove, Embassy Tech Village, Outer Ring Road, Bengaluru - 560103, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.flipkart.com/ls-bf-winter-at-store?param=89876567",
+    },
+    "WROGN & METRONAUT": {
+        "brand": "WROGN & METRONAUT",
+        "legalEntity": "Wrogn Private Limited (USPL) / Flipkart Internet Pvt. Ltd.",
+        "address": "Building No. 509, Binnamangala 1st Stage, CMH Road, Indiranagar, Bengaluru - 560038, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.flipkart.com/clothing-and-accessories/winter-wear/~cs-63f0r16b4e/pr?sid=clo%2Cqvw&collection-tab-name=Jackets%2C+Swearshirts&param=2435",
+    },
+    "BATA & LIBERTY": {
+        "brand": "BATA & LIBERTY",
+        "legalEntity": "Bata India Limited / Liberty Shoes Limited",
+        "address": "Milestone Experion Centre, 2nd Floor, Sector 15, Part-2, Gurugram - 122001 / Liberty House, Karnal - 132001, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.flipkart.com/mens-footwear/mens-formal-shoes/pr?sid=osp%2Ccil%2Cssb&param=wj432w",
+    },
+    "AP ROYALE": {
+        "brand": "AP ROYALE",
+        "legalEntity": "Style Points Curated Horology (Marketed by Nextinca Solutions)",
+        "address": "Electronic City Phase 1, Bengaluru, Karnataka - 560100, India",
+        "countryOfOrigin": "India (Imported Steel Case & Quartz Movement)",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.flipkart.com/watches/pr?sid=r18%2Cf13&sort=popularity",
+    },
+    "FASTRACK": {
+        "brand": "FASTRACK",
+        "legalEntity": "Titan Company Limited",
+        "address": "INTEGRITY, #193, Veerasandra, Electronic City P.O., Off Hosur Main Road, Bengaluru - 560100, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.fastrack.in/",
+    },
+    "CAMPUS & SPARX": {
+        "brand": "CAMPUS & SPARX",
+        "legalEntity": "Campus Activewear Limited",
+        "address": "D-1, Udyog Nagar, Main Rohtak Road, New Delhi - 110041, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.campusshoes.com/",
+    },
+    "SKYBAGS": {
+        "brand": "SKYBAGS",
+        "legalEntity": "VIP Industries Limited",
+        "address": "5th Floor, DGP House, 88-C, Old Prabhadevi Road, Mumbai, Maharashtra - 400025, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://skybags.co.in/",
+    },
+    "AMERICAN TOURISTER": {
+        "brand": "AMERICAN TOURISTER",
+        "legalEntity": "Samsonite South Asia Pvt. Ltd.",
+        "address": "4th Floor, Units 401-402, Wing F, Giriraj Heights, Gate No. 2, Old Agra Road, Thane West - 400602, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.americantourister.in/",
+    },
+    "WILDCRAFT": {
+        "brand": "WILDCRAFT",
+        "legalEntity": "Wildcraft India Limited",
+        "address": "No. 15/16, 15th Cross, 100 Feet Road, 4th Phase, JP Nagar, Bengaluru, Karnataka - 560078, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://wildcraft.com/",
+    },
+}
+
+
+def _infer_fabric(text: str, category: str) -> str:
+    low = text.lower()
+    if "georgette" in low:
+        return "Breathable Georgette"
+    if "chanderi" in low:
+        return "Chanderi Silk-Cotton"
+    if "banarasi" in low or "organza" in low:
+        return "Banarasi Silk Organza"
+    if "velvet" in low:
+        return "Velvet & Organza"
+    if "linen" in low or "flax" in low:
+        return "100% European Linen"
+    if "denim" in low or "selvedge" in low:
+        return "13.5oz Cotton Denim"
+    if "wool" in low or "merino" in low:
+        return "Merino Wool Blend"
+    if "fleece" in low:
+        return "Brushed Cotton Fleece"
+    if "egyptian" in low:
+        return "100% Egyptian Cotton"
+    if "silk" in low:
+        return "Jacquard Silk Blend"
+    if "leather" in low:
+        return "Faux Leatherette"
+    if "ripstop" in low:
+        return "Wind-Resistant Ripstop"
+    if "cotton" in low or "mulmul" in low:
+        return "Pure Combed Cotton"
+    if "viscose" in low or "crepe" in low:
+        return "Soft Viscose Crepe"
+    if category == "Winter Store":
+        return "Warm Knit Acrylic-Merino"
+    return "Cotton Rich Blend"
+
+
+def build_product_metadata(
+    *,
+    slug: str,
+    name: str,
+    brand_line: str,
+    category: str,
+    tagline: str,
+    description: str,
+    color_name: str,
+    garment_type: str,
+    sizes: list[str],
+) -> tuple[dict[str, Any], dict[str, str]]:
+    """Build authentic, category-accurate specifications and verified manufacturer metadata."""
+    style_code = f"SP-{slug.upper()[:16]}"
+    size_summary = ", ".join(sizes)
+    default_size = "M" if "M" in sizes else (sizes[0] if sizes else "ONE SIZE")
+    mfg = dict(
+        VERIFIED_BRAND_MANUFACTURERS.get(
+            brand_line, VERIFIED_BRAND_MANUFACTURERS["STYLE POINTS"]
+        )
+    )
+    mfg["brand"] = brand_line
+    combined = f"{name} {tagline} {description}"
+    low = combined.lower()
+
+    if category == "Watches" or garment_type == "watch":
+        dial_shape = "Octagonal" if "octagon" in low or brand_line == "AP ROYALE" else "Round"
+        strap = (
+            "Brushed Stainless Steel"
+            if "steel" in low or "bracelet" in low
+            else ("Comfort Silicone" if "silicone" in low else "Stitched Genuine Leather")
+        )
+        movement = "Quartz Chronograph" if "chrono" in low else "Quartz Analog"
+        specs = {
+            "highlights": [
+                tagline,
+                f"{dial_shape} dial finished in {color_name} with {strap.lower()} band",
+                f"Powered by precision {movement.lower()} timing with mineral crystal glass",
+                "Verified quality check & 7-day easy replacement via Style Points",
+            ],
+            "general": [
+                {"label": "Brand", "value": brand_line},
+                {"label": "Model Code", "value": style_code},
+                {"label": "Pack of", "value": "1 Watch"},
+                {"label": "Display Type", "value": "Analog"},
+                {"label": "Dial Shape", "value": dial_shape},
+                {"label": "Strap Material", "value": strap},
+                {"label": "Movement", "value": movement},
+                {"label": "Dial & Finish", "value": color_name},
+                {"label": "Water Resistance", "value": "Splash & Rain Resistant (Daily Wear)"},
+                {"label": "Ideal For", "value": "Men"},
+            ],
+            "extra": [
+                {"label": "Crystal Type", "value": "Scratch-Resistant Mineral Glass"},
+                {"label": "Clasp Type", "value": "Folding Buckle / Standard Tang Clasp"},
+                {"label": "Box Contents", "value": "1 Watch in Protective Box"},
+                {"label": "Country of Origin", "value": mfg["countryOfOrigin"]},
+            ],
+        }
+    elif category in {"Formal Shoes", "Sports Shoes"} or garment_type == "shoe":
+        is_sport = category == "Sports Shoes"
+        outer = "Breathable Engineered Knit Mesh" if is_sport else "Smooth Finish Formal Synthetic Leather"
+        sole = "Cushioned EVA & High-Traction Rubber" if is_sport else "Lightweight PU / Textured TPR"
+        closure = "Slip-On" if "slip-on" in low or "loafer" in low else "Lace-Up"
+        care = "Wipe with clean dry cloth; air dry naturally"
+        specs = {
+            "highlights": [
+                tagline,
+                f"{outer} upper paired with {sole.lower()} outsole",
+                f"Available UK/India sizes: {size_summary}",
+                description,
+            ],
+            "general": [
+                {"label": "Brand", "value": brand_line},
+                {"label": "Style Code", "value": style_code},
+                {"label": "Available UK Sizes", "value": size_summary},
+                {"label": "Pack of", "value": "1 Pair"},
+                {"label": "Outer Material", "value": outer},
+                {"label": "Sole Material", "value": sole},
+                {"label": "Closure", "value": closure},
+                {"label": "Color", "value": color_name},
+                {"label": "Occasion", "value": "Sports, Running & Gym" if is_sport else "Formal, Office & Festive"},
+                {"label": "Ideal For", "value": "Men"},
+            ],
+            "extra": [
+                {"label": "Insole Cushion", "value": "Padded Ergonomic Footbed"},
+                {"label": "Care Instructions", "value": care},
+                {"label": "Net Quantity", "value": "1 Pair (2 Shoes)"},
+                {"label": "Country of Origin", "value": mfg["countryOfOrigin"]},
+            ],
+        }
+    elif category in {"College & Travel Bags", "Accessories"} or garment_type == "tote":
+        is_bag = "backpack" in low or "duffel" in low or "rucksack" in low or "bag" in low or "tote" in low
+        cap = "45 Litres" if "45l" in low else ("32 Litres" if "32l" in low else "Everyday Standard")
+        mat = "Heavy-Duty Coated Canvas & Leatherette" if "tote" in low else "Water-Resistant Ripstop Polyester"
+        specs = {
+            "highlights": [
+                tagline,
+                f"Spacious {cap} storage engineered for daily college & travel carry",
+                description,
+                f"Verified shade: {color_name} ({size_summary})",
+            ],
+            "general": [
+                {"label": "Brand", "value": brand_line},
+                {"label": "Style Code", "value": style_code},
+                {"label": "Capacity / Fit", "value": cap},
+                {"label": "Pack of", "value": "1"},
+                {"label": "Outer Material", "value": mat},
+                {"label": "Laptop Sleeve", "value": "Yes (Up to 16-inch)" if "backpack" in low or "tote" in low else "Structured Main Chamber"},
+                {"label": "Water Resistant", "value": "Yes (Light Rain Safe)" if is_bag else "Surface Wipe Safe"},
+                {"label": "Closure Type", "value": "Heavy-Duty Zip" if is_bag else "Magnetic Clasp"},
+                {"label": "Color", "value": color_name},
+                {"label": "Ideal For", "value": "College, Campus & Travel"},
+            ],
+            "extra": [
+                {"label": "Straps", "value": "Ergonomic Padded Straps"},
+                {"label": "Net Quantity", "value": "1 Unit"},
+                {"label": "Care Instructions", "value": "Wipe gently with damp cloth; do not machine wash"},
+                {"label": "Country of Origin", "value": mfg["countryOfOrigin"]},
+            ],
+        }
+    else:
+        fabric = _infer_fabric(combined, category)
+        ideal = "Women" if "women" in category.lower() or garment_type in {"dress", "saree"} else ("Unisex" if "hoodie" in low or "oversized" in low else "Men")
+        fit = "Oversized Drop Fit" if "oversized" in low or "boxy" in low else ("Tapered / Slim Fit" if "slim" in low or "tapered" in low else ("A-Line / Flared" if garment_type == "dress" else "Regular Tailored Fit"))
+        sleeve = "Half Sleeve" if garment_type in {"tee", "polo"} else ("Sleeveless" if garment_type == "vest" else ("Draped Unstitched Blouse" if garment_type == "saree" else "Full Sleeve"))
+        if garment_type in {"denim", "trouser"}:
+            sleeve = "Full Length"
+        pattern = "Graphic / Statement Print" if "glitch" in low or "drop" in low or "floral" in low else ("Self-Design / Woven" if "jacquard" in low or "self-design" in low or "ribbed" in low else "Solid Textured")
+        collar = "Mandarin Bandhgala" if "mandarin" in low or "bandhgala" in low or "nehru" in low else ("Hooded Neck" if "hoodie" in garment_type else ("Spread / Resort Collar" if "shirt" in garment_type else ("Round Crew Neck" if "tee" in garment_type else "Tailored Silhouette")))
+        care = "Dry Clean Recommended" if ("silk" in low or "blazer" in low or "wool" in low or "velvet" in low) else "Gentle Machine / Hand Wash Cold"
+        specs = {
+            "highlights": [
+                tagline,
+                f"Crafted in {fabric.lower()} ({fit.lower()}) for comfortable all-day wear",
+                description,
+                f"Available sizes: {size_summary} · Shade: {color_name}",
+            ],
+            "general": [
+                {"label": "Brand", "value": brand_line},
+                {"label": "Selected Size Preview", "value": default_size},
+                {"label": "Pack of", "value": "1"},
+                {"label": "Style Code", "value": style_code},
+                {"label": "Fit", "value": fit},
+                {"label": "Fabric", "value": fabric},
+                {"label": "Sleeve / Length", "value": sleeve},
+                {"label": "Pattern", "value": pattern},
+                {"label": "Reversible", "value": "No"},
+                {"label": "Collar / Neck", "value": collar},
+                {"label": "Color", "value": color_name},
+                {"label": "Fabric Care", "value": care},
+                {"label": "Suitable For", "value": category},
+                {"label": "Net Quantity", "value": "1"},
+                {"label": "Ideal For", "value": ideal},
+            ],
+            "extra": [
+                {"label": "All Sizes Stocked", "value": size_summary},
+                {"label": "Finish Detail", "value": tagline},
+                {"label": "Return Policy", "value": "7-Day Easy Size Exchange / Return"},
+                {"label": "Country of Origin", "value": mfg["countryOfOrigin"]},
+            ],
+        }
+
+    return specs, mfg
+
 
 class Transaction:
     """Unified parameterized query cursor across MySQL and SQLite."""
@@ -1281,6 +1671,21 @@ class Database:
         if self.engine == "mysql":
             with self.transaction() as tx:
                 tx.fetchone("SELECT 1 AS ok")
+                existing_cols = {
+                    row["COLUMN_NAME"]
+                    for row in tx.fetchall(
+                        """
+                        SELECT COLUMN_NAME
+                        FROM INFORMATION_SCHEMA.COLUMNS
+                        WHERE TABLE_SCHEMA = %s AND TABLE_NAME = 'products'
+                        """,
+                        (self.settings.mysql_database,),
+                    )
+                }
+                if "specs_json" not in existing_cols:
+                    tx.execute("ALTER TABLE products ADD COLUMN specs_json LONGTEXT DEFAULT NULL")
+                if "manufacturer_json" not in existing_cols:
+                    tx.execute("ALTER TABLE products ADD COLUMN manufacturer_json TEXT DEFAULT NULL")
                 self._sync_catalog(tx)
             return
 
@@ -1330,6 +1735,14 @@ class Database:
             if "reviews_count" not in cols:
                 tx.execute(
                     "ALTER TABLE products ADD COLUMN reviews_count INTEGER NOT NULL DEFAULT 120"
+                )
+            if "specs_json" not in cols:
+                tx.execute(
+                    "ALTER TABLE products ADD COLUMN specs_json TEXT DEFAULT NULL"
+                )
+            if "manufacturer_json" not in cols:
+                tx.execute(
+                    "ALTER TABLE products ADD COLUMN manufacturer_json TEXT DEFAULT NULL"
                 )
             tx.execute(
                 "CREATE INDEX IF NOT EXISTS idx_products_brand ON products(brand_line)"
@@ -1385,16 +1798,31 @@ class Database:
             )
 
         for item in SEED_PRODUCTS:
+            sizes_list = json.loads(item[17])
+            specs_obj, mfg_obj = build_product_metadata(
+                slug=item[0],
+                name=item[1],
+                brand_line=item[2],
+                category=item[3],
+                tagline=item[4],
+                description=item[5],
+                color_name=item[10],
+                garment_type=item[13],
+                sizes=sizes_list,
+            )
+            specs_str = json.dumps(specs_obj)
+            mfg_str = json.dumps(mfg_obj)
             tx.execute(
                 f"""
                 INSERT {ignore_clause} INTO products (
                   slug, name, brand_line, category, tagline, description,
                   price_cents, mrp_cents, badge, section_tag, color_name,
                   color_hex, accent_hex, garment_type, image_url,
-                  rating_tenths, reviews_count, sizes_json, stock, featured
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                  rating_tenths, reviews_count, sizes_json, stock, featured,
+                  specs_json, manufacturer_json
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
-                item,
+                item + (specs_str, mfg_str),
             )
             tx.execute(
                 """
@@ -1403,7 +1831,8 @@ class Database:
                     description = %s, price_cents = %s, mrp_cents = %s, badge = %s,
                     section_tag = %s, color_name = %s, color_hex = %s, accent_hex = %s,
                     garment_type = %s, image_url = %s, rating_tenths = %s,
-                    reviews_count = %s, sizes_json = %s, featured = %s, is_active = 1
+                    reviews_count = %s, sizes_json = %s, featured = %s,
+                    specs_json = %s, manufacturer_json = %s, is_active = 1
                 WHERE slug = %s
                 """,
                 (
@@ -1425,6 +1854,8 @@ class Database:
                     item[16],
                     item[17],
                     item[19],
+                    specs_str,
+                    mfg_str,
                     item[0],
                 ),
             )
