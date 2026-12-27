@@ -990,40 +990,57 @@
       }
     }
 
+    function createSpotlightCard(item, starSymbol, fallbackAlt) {
+      const found = state.allProducts.find((p) => p.slug === item.slug);
+      const card = el("button", `shoe-brand-card ${item.theme}`);
+      card.type = "button";
+      card.setAttribute("aria-label", `Inspect ${item.brandMark} ${item.offer}`);
+
+      const stage = el("div", "shoe-brand-stage");
+      const img = el("img", "shoe-brand-photo women-brand-photo");
+      img.src = item.imageUrl;
+      img.alt = `${item.brandMark} ${fallbackAlt}`;
+      img.loading = "lazy";
+
+      const pill = el("span", "shoe-brand-pill", item.brandMark);
+      pill.style.color = item.accentColor;
+
+      if (starSymbol) {
+        const accent = el("span", "shoe-leaf-accent");
+        accent.setAttribute("aria-hidden", "true");
+        accent.textContent = starSymbol;
+        stage.append(img, pill, accent);
+      } else {
+        stage.append(img, pill);
+      }
+
+      const caption = el("span", "shoe-brand-offer", item.offer);
+      card.append(stage, caption);
+
+      const sizesList = found && Array.isArray(found.sizes) ? found.sizes : [];
+      if (sizesList.length > 0) {
+        const sizesRow = el("div", "shoe-brand-sizes");
+        for (const sz of sizesList.slice(0, 6)) {
+          sizesRow.appendChild(el("span", "mini-size-chip", sz));
+        }
+        card.appendChild(sizesRow);
+      }
+
+      card.addEventListener("click", () => {
+        if (found) {
+          openProductModal(found);
+        } else {
+          navigateTo(`/product/${item.slug}`);
+        }
+      });
+      return card;
+    }
+
     const shoesGrid = document.getElementById("shoesBrandGrid");
     if (shoesGrid) {
       shoesGrid.replaceChildren();
       for (const sb of SHOE_BRAND_SPOTLIGHT) {
-        const card = el("button", `shoe-brand-card ${sb.theme}`);
-        card.type = "button";
-        card.setAttribute("aria-label", `Inspect ${sb.brandMark} ${sb.offer}`);
-
-        const stage = el("div", "shoe-brand-stage");
-        const img = el("img", "shoe-brand-photo");
-        img.src = sb.imageUrl;
-        img.alt = `${sb.brandMark} Sports Shoes`;
-        img.loading = "lazy";
-
-        const pill = el("span", "shoe-brand-pill", sb.brandMark);
-        pill.style.color = sb.accentColor;
-
-        const leafCorner = el("span", "shoe-leaf-accent");
-        leafCorner.setAttribute("aria-hidden", "true");
-        leafCorner.textContent = "🌿";
-
-        stage.append(img, pill, leafCorner);
-        const caption = el("span", "shoe-brand-offer", sb.offer);
-        card.append(stage, caption);
-        card.addEventListener("click", () => {
-          const found = state.allProducts.find((p) => p.slug === sb.slug);
-          if (found) {
-            openProductModal(found);
-          } else {
-            navigateTo(`/product/${sb.slug}`);
-          }
-        });
-        attachCard3dTilt(card);
-        shoesGrid.appendChild(card);
+        shoesGrid.appendChild(createSpotlightCard(sb, "🌿", "Sports Shoes"));
       }
     }
 
@@ -1034,36 +1051,7 @@
         ? WOMEN_FASHION_SPOTLIGHT
         : WOMEN_FASHION_SPOTLIGHT.filter((w) => w.group === activeWomenGroup);
       for (const wb of filteredWomen) {
-        const card = el("button", `shoe-brand-card ${wb.theme}`);
-        card.type = "button";
-        card.setAttribute("aria-label", `Inspect ${wb.brandMark} ${wb.group} ${wb.offer}`);
-
-        const stage = el("div", "shoe-brand-stage");
-        const img = el("img", "shoe-brand-photo women-brand-photo");
-        img.src = wb.imageUrl;
-        img.alt = `${wb.brandMark} ${wb.group}`;
-        img.loading = "lazy";
-
-        const pill = el("span", "shoe-brand-pill", wb.brandMark);
-        pill.style.color = wb.accentColor;
-
-        const leafCorner = el("span", "shoe-leaf-accent");
-        leafCorner.setAttribute("aria-hidden", "true");
-        leafCorner.textContent = "✦";
-
-        stage.append(img, pill, leafCorner);
-        const caption = el("span", "shoe-brand-offer", wb.offer);
-        card.append(stage, caption);
-        card.addEventListener("click", () => {
-          const found = state.allProducts.find((p) => p.slug === wb.slug);
-          if (found) {
-            openProductModal(found);
-          } else {
-            navigateTo(`/product/${wb.slug}`);
-          }
-        });
-        attachCard3dTilt(card);
-        womenGrid.appendChild(card);
+        womenGrid.appendChild(createSpotlightCard(wb, "✦", wb.group));
       }
     }
   }
@@ -1724,24 +1712,8 @@
     document.getElementById("outfitTotalPrice").textContent = formatMoney(total);
   }
 
-  function attachCard3dTilt(cardEl) {
-    if (!cardEl) return;
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    cardEl.addEventListener("pointermove", (ev) => {
-      if (ev.pointerType === "touch") return;
-      const rect = cardEl.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const nx = (ev.clientX - rect.left) / rect.width - 0.5;
-      const ny = (ev.clientY - rect.top) / rect.height - 0.5;
-      const rotY = (nx * 10).toFixed(2);
-      const rotX = (-ny * 8).toFixed(2);
-      cardEl.style.transform = `perspective(960px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px) scale(1.015)`;
-    });
-    cardEl.addEventListener("pointerleave", () => {
-      cardEl.style.transform = "";
-    });
+  function attachCard3dTilt() {
+    // Standard stationary cards: dynamic pointer tilt disabled for crisp e-commerce stability
   }
 
   function attach3dDragTilt(viewportEl, innerSelector) {
