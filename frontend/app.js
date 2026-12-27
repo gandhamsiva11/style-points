@@ -141,27 +141,20 @@
 
   const GENZ_SHORTCUTS = [
     { label: "Watches (Men)", tag: "From Rs.549", imageUrl: "/assets/products/mens_watches.jpg", brand: "All", category: "Watches" },
-    { label: "Winter Store", tag: "49–63% Off", imageUrl: "/assets/products/winter_store_knitwear.jpg", brand: "All", category: "Winter Store" },
-    { label: "Jackets & Sweatshirts", tag: "From Rs.478", imageUrl: "/assets/products/winter_jackets_sweatshirts.jpg", brand: "All", category: "Jackets & Sweatshirts" },
-    { label: "Formal Shoes", tag: "From Rs.544", imageUrl: "/assets/products/mens_formal_shoes.jpg", brand: "All", category: "Formal Shoes" },
-    { label: "Boxy & Leather Shirts", tag: "50% Off", imageUrl: "/assets/products/black_formal_shirt.jpg", brand: "FLIPKART GEN-Z MEN", category: "Men Formal & Casual" },
-    { label: "Barrel Fits & Denim", tag: "Min 50% Off", imageUrl: "/assets/products/selvedge_denim_outfit.jpg", brand: "FLIPKART GEN-Z MEN", category: "Denim & Bottoms" },
-    { label: "Doomsday Hoodies", tag: "New Drop", imageUrl: "/assets/products/tech_fleece_activewear.jpg", brand: "FLIPKART GEN-Z MEN", category: "Active & Inners" },
-    { label: "Flipkart Live ↗", tag: "Official", imageUrl: "/assets/products/accessories_collection.jpg", externalUrl: "https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802" },
+    { label: "Winter Knitwear", tag: "52% Off", imageUrl: "/assets/products/winter_store_knitwear.jpg", brand: "All", category: "Winter Store" },
+    { label: "Jackets & Fleece", tag: "From Rs.478", imageUrl: "/assets/products/winter_jackets_sweatshirts.jpg", brand: "All", category: "Jackets & Sweatshirts" },
+    { label: "Formal Shoes", tag: "From Rs.1,109", imageUrl: "/assets/products/mens_formal_shoes.jpg", brand: "All", category: "Formal Shoes" },
+    { label: "Oxblood Shackets", tag: "50% Off", imageUrl: "/assets/products/oxblood_leather_shacket.jpg", brand: "FLIPKART GEN-Z MEN", category: "Men Formal & Casual" },
+    { label: "Utility Cargos & Denim", tag: "Trending", imageUrl: "/assets/products/olive_utility_cargos.jpg", brand: "All", category: "Denim & Bottoms" },
+    { label: "Banarasi Silk Suits", tag: "New Style", imageUrl: "/assets/products/biba_mustard_banarasi_suit.jpg", brand: "All", category: "Women Ethnic" },
+    { label: "Flipkart Live ↗", tag: "Official", imageUrl: "/assets/products/rosegold_espresso_watch.jpg", externalUrl: "https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802" },
   ];
 
   const GENZ_TREND_CARDS = [
-    { title: "Leather Shirts & Zip Shackets", offer: "Min. 50% Off", slug: "fk-genz-oxblood-leather-shirt", imageUrl: "/assets/products/black_formal_shirt.jpg", note: "Oxblood & boxy AW '26 tailoring" },
-    { title: "Barrel Fits & Wide Jeans", offer: "Min. 50% Off", slug: "fk-genz-barrel-wash-jeans", imageUrl: "/assets/products/selvedge_denim_outfit.jpg", note: "Vintage faded wide-leg architecture" },
-    { title: "Raglan & Worldwide Tees", offer: "From Rs.499", slug: "fk-genz-raglan-varsity-tee", imageUrl: "/assets/products/tech_fleece_activewear.jpg", note: "Oversized varsity & mesh drop-shoulder" },
-    { title: "Indie Core Festive Kurtas", offer: "69% Off · Rs.399", slug: "fk-genz-indie-jacquard-kurta", imageUrl: "/assets/products/royal_silk_sherwani.jpg", note: "Desi glam jacquard weave for celebrations" },
-  ];
-
-  const GENZ_FILM_PALETTES = [
-    { name: "DUSTY SAGE × RED EARTH", slug: "fk-genz-dusty-sage-korean-pants", swatchA: "#556b5d", swatchB: "#a84a32", caption: "Pleated Korean Pants + Red-Earth Knit" },
-    { name: "TEAL × CLOUD DANCER", slug: "fk-genz-teal-camp-shirt", swatchA: "#2b6777", swatchB: "#f3ede7", caption: "Ocean-Teal Boxy Shirt + Cream Drape" },
-    { name: "ELECTRIC INDIGO × PASTELS", slug: "fk-genz-cobalt-utility-bomber", swatchA: "#263c7a", swatchB: "#d4a373", caption: "Cobalt Utility Bomber + Warm Ivory" },
-    { name: "WAX PAPER × BERRY JAM", slug: "fk-genz-oxblood-leather-shirt", swatchA: "#473020", swatchB: "#5c242b", caption: "Oxblood Shacket + Espresso Heritage" },
+    { title: "Oxblood Leather Zip Shacket", offer: "50% Off · Rs.1,499", slug: "fk-genz-oxblood-leather-shirt", imageUrl: "/assets/products/oxblood_leather_shacket.jpg", note: "AW '26 boxy Gen-Z outerwear tailoring" },
+    { title: "Olive Sand Utility Cargos", offer: "Trending · Rs.1,199", slug: "sp-khaki-cargo-joggers", imageUrl: "/assets/products/olive_utility_cargos.jpg", note: "Tapered stretch cotton twill cargos" },
+    { title: "Raglan Varsity Oversized Tee", offer: "Price Steal · Rs.499", slug: "fk-genz-raglan-varsity-tee", imageUrl: "/assets/products/raglan_varsity_tee.jpg", note: "Heavyweight cream & espresso streetwear" },
+    { title: "Charcoal Bandhgala Nehru Coat", offer: "Festive · Rs.1,649", slug: "pe-nehru-jacket", imageUrl: "/assets/products/charcoal_nehru_jacket.jpg", note: "Textured jacquard formal layering" },
   ];
 
   const PRICE_STEAL_TIERS = [
@@ -682,36 +675,6 @@
       }
     }
 
-    const filmEl = document.getElementById("genzFilmGrid");
-    if (filmEl) {
-      filmEl.replaceChildren();
-      for (const f of GENZ_FILM_PALETTES) {
-        const frame = el("button", "fk-film-card");
-        frame.type = "button";
-        const holesTop = el("div", "fk-film-perfs");
-        holesTop.setAttribute("aria-hidden", "true");
-        const swatches = el("div", "fk-film-swatches");
-        const swA = el("span", "fk-film-swatch");
-        swA.style.backgroundColor = f.swatchA;
-        const swB = el("span", "fk-film-swatch");
-        swB.style.backgroundColor = f.swatchB;
-        swatches.append(swA, swB);
-        frame.append(
-          holesTop,
-          el("strong", "fk-film-title", f.name),
-          swatches,
-          el("span", "fk-film-caption", f.caption)
-        );
-        frame.addEventListener("click", () => {
-          const found = state.allProducts.find((p) => p.slug === f.slug);
-          if (found) openProductModal(found);
-          else navigateTo(`/product/${f.slug}`);
-        });
-        attachCard3dTilt(frame);
-        filmEl.appendChild(frame);
-      }
-    }
-
     const stealsEl = document.getElementById("priceStealsGrid");
     if (stealsEl) {
       stealsEl.replaceChildren();
@@ -792,8 +755,12 @@
 
     const homeFeatured = document.getElementById("homeFeaturedGrid");
     homeFeatured.replaceChildren();
-    for (const p of state.allProducts.filter((item) => item.featured).slice(0, 8)) {
+    for (const p of state.allProducts.filter((item) => item.featured).slice(0, 4)) {
       homeFeatured.appendChild(createProductCard(p));
+    }
+    const countLink = document.getElementById("homeFeaturedCountLink");
+    if (countLink && state.allProducts.length > 0) {
+      countLink.textContent = `View All ${state.allProducts.length} Pieces →`;
     }
   }
 
@@ -813,8 +780,8 @@
     relGrid.replaceChildren();
 
     try {
-      const data = await apiRequest(`/api/products/${encodeURIComponent(slug)}`);
-      const product = data.product;
+      const data = await apiRequest(`/api/clothes/${encodeURIComponent(slug)}`);
+      const product = data.cloth || data.product;
       const brandInfo = BRAND_URL_MAP.get(product.brandLine);
       let chosenSize = state.selectedSizes.get(product.id) || product.sizes[0] || "M";
 
@@ -928,9 +895,11 @@
       layout.append(stage, info);
       box.appendChild(layout);
 
-      const related = state.allProducts
-        .filter((p) => p.id !== product.id && (p.brandLine === product.brandLine || p.category === product.category))
-        .slice(0, 4);
+      const related = Array.isArray(data.related) && data.related.length > 0
+        ? data.related
+        : state.allProducts
+            .filter((p) => p.id !== product.id && (p.brandLine === product.brandLine || p.category === product.category))
+            .slice(0, 4);
       for (const rel of related) relGrid.appendChild(createProductCard(rel));
     } catch (err) {
       box.replaceChildren(el("p", "form-error", err.message));
@@ -977,8 +946,8 @@
     if (state.maxPriceRupees < 2000) params.set("maxPrice", String(state.maxPriceRupees * 100));
     params.set("sort", state.sortBy);
 
-    const data = await apiRequest(`/api/products?${params.toString()}`);
-    state.products = data.products || [];
+    const data = await apiRequest(`/api/clothes?${params.toString()}`);
+    state.products = data.clothes || data.products || [];
     if (
       state.allProducts.length === 0 &&
       state.selectedCategory === "All" &&
@@ -2011,7 +1980,9 @@
           receipt.appendChild(row);
         }
         await refreshCart();
+        state.allProducts = [];
         await loadProducts();
+        apiRequest("/api/clothes/summary").catch(() => null);
         showToast(`Order ${order.orderNumber} confirmed`);
       } catch (err) {
         errEl.textContent = err.message;

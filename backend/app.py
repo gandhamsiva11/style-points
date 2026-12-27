@@ -538,8 +538,12 @@ def create_handler(app: StylePointApp) -> type[BaseHTTPRequestHandler]:
                     )
                     return
 
-                if method == "GET" and path == "/api/products":
+                if method == "GET" and (path == "/api/products" or path == "/api/clothes"):
                     self._handle_list_products(query)
+                    return
+
+                if method == "GET" and path == "/api/clothes/summary":
+                    self._handle_clothes_summary()
                     return
 
                 if method == "GET" and path == "/api/categories":
@@ -553,6 +557,20 @@ def create_handler(app: StylePointApp) -> type[BaseHTTPRequestHandler]:
                 if method == "GET" and path.startswith("/api/products/"):
                     slug = path[len("/api/products/") :].strip("/")
                     self._handle_get_product(slug)
+                    return
+
+                if method == "GET" and path.startswith("/api/clothes/"):
+                    slug = path[len("/api/clothes/") :].strip("/")
+                    self._handle_get_product(slug)
+                    return
+
+                if method == "POST" and path == "/api/clothes":
+                    self._handle_admin_create_product()
+                    return
+
+                if method == "PATCH" and path.startswith("/api/clothes/"):
+                    slug = path[len("/api/clothes/") :].strip("/")
+                    self._handle_admin_update_cloth(slug)
                     return
 
                 if method == "GET" and path == "/api/auth/me":
@@ -749,9 +767,66 @@ def create_handler(app: StylePointApp) -> type[BaseHTTPRequestHandler]:
 
             with app.db.transaction() as tx:
                 rows = tx.fetchall(sql, tuple(params))
+            serialized = [_serialize_product(r) for r in rows]
             self._send_json(
                 HTTPStatus.OK,
-                {"products": [_serialize_product(r) for r in rows]},
+                {
+                    "clothes": serialized,
+                    "products": serialized,
+                    "total": len(serialized),
+                },
+            )
+
+        def _handle_clothes_summary(self) -> None:
+            with app.db.transaction() as tx:
+                cat_rows = tx.fetchall(
+                    """
+                    SELECT category, COUNT(*) AS item_count,
+                           MIN(price_cents) AS min_price_cents,
+                           MAX(price_cents) AS max_price_cents
+                    FROM products
+                    WHERE is_active = 1
+                    GROUP BY category
+                    ORDER BY MIN(id) ASC
+                    """
+                )
+                brand_rows = tx.fetchall(
+                    """
+                    SELECT brand_line, COUNT(*) AS item_count,
+                           MIN(price_cents) AS min_price_cents,
+                           MAX(price_cents) AS max_price_cents
+                    FROM products
+                    WHERE is_active = 1
+                    GROUP BY brand_line
+                    ORDER BY MIN(id) ASC
+                    """
+                )
+                tot_row = tx.fetchone(
+                    "SELECT COUNT(*) AS total_clothes FROM products WHERE is_active = 1"
+                )
+            self._send_json(
+                HTTPStatus.OK,
+                {
+                    "totalClothes": int((tot_row or {}).get("total_clothes") or 0),
+                    "categories": [
+                        {
+                            "category": r["category"],
+                            "count": int(r["item_count"]),
+                            "minPriceCents": int(r["min_price_cents"] or 0),
+                            "maxPriceCents": int(r["max_price_cents"] or 0),
+                        }
+                        for r in cat_rows
+                    ],
+                    "brands": [
+                        {
+                            "brand": r["brand_line"],
+                            "count": int(r["item_count"]),
+                            "minPriceCents": int(r["min_price_cents"] or 0),
+                            "maxPriceCents": int(r["max_price_cents"] or 0),
+                        }
+                        for r in brand_rows
+                    ],
+                },
             )
 
         def _handle_get_product(self, slug: str) -> None:
@@ -761,9 +836,25 @@ def create_handler(app: StylePointApp) -> type[BaseHTTPRequestHandler]:
                 row = tx.fetchone(
                     "SELECT * FROM products WHERE slug = %s AND is_active = 1", (slug,)
                 )
-            if not row:
-                raise ApiError(HTTPStatus.NOT_FOUND, "Product not found")
-            self._send_json(HTTPStatus.OK, {"product": _serialize_product(row)})
+                if not row:
+                    raise ApiError(HTTPStatus.NOT_FOUND, "Product not found")
+                related_rows = tx.fetchall(
+                    """
+                    SELECT * FROM products
+                    WHERE is_active = 1
+                      AND id != %s
+                      AND (category = %s OR brand_line = %s)
+                    ORDER BY CASE WHEN category = %s THEN 0 ELSE 1 END, featured DESC, id ASC
+                    LIMIT 4
+                    """,
+                    (row["id"], row["category"], row["brand_line"], row["category"]),
+                )
+            product = _serialize_product(row)
+            related = [_serialize_product(r) for r in related_rows]
+            self._send_json(
+                HTTPStatus.OK,
+                {"cloth": product, "product": product, "related": related},
+            )
 
         def _handle_register(self) -> None:
             if not app.rate_limiter.allow(
@@ -1351,8 +1442,78 @@ def create_handler(app: StylePointApp) -> type[BaseHTTPRequestHandler]:
                     ),
                 )
                 row = tx.fetchone("SELECT * FROM products WHERE id = %s", (tx.lastrowid,))
+                created = _serialize_product(row)
                 self._send_json(
-                    HTTPStatus.CREATED, {"product": _serialize_product(row)}
+                    HTTPStatus.CREATED, {"cloth": created, "product": created}
+                )
+
+        def _handle_admin_update_cloth(self, slug: str) -> None:
+            if not SLUG_RE.match(slug):
+                raise ApiError(HTTPStatus.BAD_REQUEST, "Invalid product identifier")
+            body = self._read_json_body()
+            with app.db.transaction() as tx:
+                ctx = self._resolve_context(tx, create_guest_tokens=False)
+                self._require_csrf(ctx)
+                if not ctx["user"]:
+                    raise ApiError(HTTPStatus.UNAUTHORIZED, "Authentication required")
+                if ctx["user"]["role"] != "admin":
+                    raise ApiError(HTTPStatus.FORBIDDEN, "Admin privileges required")
+
+                existing = tx.fetchone(
+                    "SELECT * FROM products WHERE slug = %s", (slug,)
+                )
+                if not existing:
+                    raise ApiError(HTTPStatus.NOT_FOUND, "Cloth not found")
+
+                updates: list[str] = []
+                params: list[Any] = []
+                if "priceCents" in body:
+                    price_cents = validate_positive_int(
+                        body.get("priceCents"), min_val=100, max_val=200000
+                    )
+                    if price_cents is None:
+                        raise ApiError(HTTPStatus.BAD_REQUEST, "Invalid priceCents (must be Rs.1 to Rs.2,000)")
+                    updates.append("price_cents = %s")
+                    params.append(price_cents)
+                if "stock" in body:
+                    stock_val = validate_positive_int(
+                        body.get("stock"), min_val=0, max_val=100_000
+                    )
+                    if stock_val is None:
+                        raise ApiError(HTTPStatus.BAD_REQUEST, "Invalid stock value")
+                    updates.append("stock = %s")
+                    params.append(stock_val)
+                if "tagline" in body:
+                    tagline = validate_text(body.get("tagline"), min_len=2, max_len=200)
+                    if not tagline:
+                        raise ApiError(HTTPStatus.BAD_REQUEST, "Invalid tagline")
+                    updates.append("tagline = %s")
+                    params.append(tagline)
+                if "badge" in body:
+                    badge = validate_text(body.get("badge"), min_len=1, max_len=40)
+                    if not badge:
+                        raise ApiError(HTTPStatus.BAD_REQUEST, "Invalid badge")
+                    updates.append("badge = %s")
+                    params.append(badge)
+                if "featured" in body:
+                    updates.append("featured = %s")
+                    params.append(1 if body.get("featured") else 0)
+                if "isActive" in body:
+                    updates.append("is_active = %s")
+                    params.append(1 if body.get("isActive") else 0)
+
+                if not updates:
+                    raise ApiError(HTTPStatus.BAD_REQUEST, "No valid fields to update")
+
+                params.append(slug)
+                tx.execute(
+                    f"UPDATE products SET {', '.join(updates)} WHERE slug = %s",
+                    tuple(params),
+                )
+                row = tx.fetchone("SELECT * FROM products WHERE slug = %s", (slug,))
+                updated = _serialize_product(row)
+                self._send_json(
+                    HTTPStatus.OK, {"cloth": updated, "product": updated}
                 )
 
         def _handle_newsletter(self) -> None:

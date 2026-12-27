@@ -982,6 +982,29 @@ body {
   perspective: 1200px;
 }
 
+.product-grid-medium {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.product-grid-medium .product-card {
+  padding: 0.78rem;
+  border-radius: 16px;
+}
+
+.product-grid-medium .card-visual {
+  height: 190px;
+  border-radius: 12px;
+}
+
+.product-grid-medium .card-title {
+  font-size: 0.94rem;
+}
+
+.product-grid-medium .card-tagline {
+  display: none;
+}
+
 .product-card {
   display: flex;
   flex-direction: column;
@@ -2882,7 +2905,6 @@ body {
 }
 
 .fk-binder-grid,
-.fk-film-grid,
 .fk-steals-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2932,72 +2954,6 @@ body {
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid rgba(71, 48, 32, 0.14);
-}
-
-.fk-film-panel {
-  padding: 1.5rem;
-  background: linear-gradient(155deg, rgba(45, 32, 24, 0.92), rgba(71, 48, 32, 0.88));
-  color: #f7f4ef;
-}
-
-.fk-film-panel h2,
-.fk-film-panel .muted-sub {
-  color: #f7f4ef;
-}
-
-.fk-film-panel .cat-chip {
-  display: inline-block;
-  margin-bottom: 0.45rem;
-  background: rgba(247, 244, 239, 0.94);
-  color: var(--espresso);
-}
-
-.fk-film-card {
-  padding: 0.9rem;
-  border-radius: 14px;
-  border: 1px dashed rgba(212, 163, 115, 0.48);
-  background: rgba(25, 17, 12, 0.72);
-  color: #f7f4ef;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  text-align: left;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  transition: transform 220ms ease, border-color 180ms ease;
-}
-
-.fk-film-card:hover {
-  border-color: var(--camel);
-}
-
-.fk-film-perfs {
-  height: 8px;
-  background-image: repeating-linear-gradient(90deg, rgba(247, 244, 239, 0.65) 0 10px, transparent 10px 18px);
-  opacity: 0.7;
-}
-
-.fk-film-title {
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  color: #f3d9c3;
-}
-
-.fk-film-swatches {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.4rem;
-}
-
-.fk-film-swatch {
-  height: 44px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-.fk-film-caption {
-  font-size: 0.74rem;
-  color: rgba(247, 244, 239, 0.82);
 }
 
 .fk-steal-card {
@@ -3115,8 +3071,8 @@ body {
 @media (max-width: 1020px) {
   .fk-aw26-grid,
   .fk-binder-grid,
-  .fk-film-grid,
-  .fk-steals-grid {
+  .fk-steals-grid,
+  .product-grid-medium {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -3124,8 +3080,8 @@ body {
 @media (max-width: 600px) {
   .fk-aw26-grid,
   .fk-binder-grid,
-  .fk-film-grid,
-  .fk-steals-grid {
+  .fk-steals-grid,
+  .product-grid-medium {
     grid-template-columns: 1fr;
   }
 }

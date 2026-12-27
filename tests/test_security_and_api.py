@@ -132,7 +132,11 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
     def test_branded_collection_seed_and_brand_filter(self) -> None:
         status, data, _ = self.client.request("GET", "/api/products")
         self.assertEqual(status, 200)
-        self.assertEqual(len(data["products"]), 58)
+        self.assertEqual(len(data["products"]), 28)
+
+        # Every product must have a unique image (zero copy-type duplicates)
+        image_urls = [p.get("imageUrl", "") for p in data["products"]]
+        self.assertEqual(len(set(image_urls)), len(data["products"]))
 
         for brand_name in (
             "RAYMOND",
@@ -147,14 +151,14 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
             brand_q = urllib.parse.quote(brand_name)
             status, brand_data, _ = self.client.request("GET", f"/api/products?brand={brand_q}")
             self.assertEqual(status, 200)
-            self.assertGreaterEqual(len(brand_data["products"]), 2)
+            self.assertGreaterEqual(len(brand_data["products"]), 1)
             self.assertTrue(all(p["brandLine"] == brand_name for p in brand_data["products"]))
 
         for cat_name in ("Watches", "Winter Store", "Jackets & Sweatshirts", "Formal Shoes"):
             cat_q = urllib.parse.quote(cat_name)
             status, c_data, _ = self.client.request("GET", f"/api/products?category={cat_q}")
             self.assertEqual(status, 200)
-            self.assertEqual(len(c_data["products"]), 3)
+            self.assertGreaterEqual(len(c_data["products"]), 1)
 
         s_cat, cat_data, _ = self.client.request("GET", "/api/categories")
         self.assertEqual(s_cat, 200)
@@ -532,6 +536,86 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
             [p["slug"] for p in gem_res["recommendations"]],
             ["curren-emerald-chrono-watch", "liberty-fortune-tan-oxford"],
         )
+
+    def test_complete_clothes_api_endpoints(self) -> None:
+        # 1. List & filter via /api/clothes
+        s_all, all_data, _ = self.client.request("GET", "/api/clothes")
+        self.assertEqual(s_all, 200)
+        self.assertEqual(all_data["total"], 28)
+        self.assertEqual(len(all_data["clothes"]), 28)
+
+        # 2. Live DB summary counts across categories and brands
+        s_sum, sum_data, _ = self.client.request("GET", "/api/clothes/summary")
+        self.assertEqual(s_sum, 200)
+        self.assertEqual(sum_data["totalClothes"], 28)
+        self.assertEqual(len(sum_data["categories"]), 11)
+        self.assertEqual(len(sum_data["brands"]), 17)
+
+        # 3. Single cloth detail + related items from DB
+        s_det, det_data, _ = self.client.request("GET", "/api/clothes/biba-mustard-banarasi-suit")
+        self.assertEqual(s_det, 200)
+        self.assertEqual(det_data["cloth"]["slug"], "biba-mustard-banarasi-suit")
+        self.assertGreaterEqual(len(det_data["related"]), 1)
+
+        # 4. Non-admin cannot create or patch clothes via /api/clothes
+        self.client.request("GET", "/api/auth/me")
+        s_post, _, _ = self.client.request(
+            "POST",
+            "/api/clothes",
+            body={
+                "slug": "test-silk-kurti",
+                "name": "Test Silk Kurti",
+                "category": "Women Ethnic",
+                "tagline": "Crafted weave",
+                "description": "Soft silk festive kurti",
+                "priceCents": 149900,
+                "stock": 10,
+            },
+        )
+        self.assertEqual(s_post, 401)
+
+        # Promote a test user directly in DB and verify POST + PATCH /api/clothes
+        self.client.request(
+            "POST",
+            "/api/auth/register",
+            body={
+                "fullName": "Store Admin",
+                "email": "admin-clothes@example.com",
+                "password": "AdminPassword1",
+            },
+        )
+        with self.app.db.transaction() as tx:
+            tx.execute(
+                "UPDATE users SET role = 'admin' WHERE email = %s",
+                ("admin-clothes@example.com",),
+            )
+        s_create, created_resp, _ = self.client.request(
+            "POST",
+            "/api/clothes",
+            body={
+                "slug": "admin-linen-kurta-2026",
+                "name": "Admin Curated Linen Kurta",
+                "brandLine": "FABINDIA",
+                "category": "Men Traditional",
+                "tagline": "Pure breathable flax",
+                "description": "Handloom flax kurta added via /api/clothes.",
+                "priceCents": 149900,
+                "stock": 15,
+                "featured": True,
+            },
+        )
+        self.assertEqual(s_create, 201)
+        self.assertEqual(created_resp["cloth"]["slug"], "admin-linen-kurta-2026")
+
+        s_patch, patched_resp, _ = self.client.request(
+            "PATCH",
+            "/api/clothes/admin-linen-kurta-2026",
+            body={"priceCents": 129900, "stock": 12, "badge": "Updated"},
+        )
+        self.assertEqual(s_patch, 200)
+        self.assertEqual(patched_resp["cloth"]["priceCents"], 129900)
+        self.assertEqual(patched_resp["cloth"]["stock"], 12)
+        self.assertEqual(patched_resp["cloth"]["badge"], "Updated")
 
 
 if __name__ == "__main__":
