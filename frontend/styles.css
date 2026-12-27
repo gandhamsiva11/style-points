@@ -3369,6 +3369,49 @@ body {
 .sb-bg-vectorx .shoe-brand-stage { background: linear-gradient(155deg, #1e1b4b, #831843); }
 .sb-bg-dsc .shoe-brand-stage { background: linear-gradient(155deg, #f5f3ff, #e2e8f0); }
 
+/* Women's Boutique Tabbed Spotlight Styles & Framing */
+.women-tab-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.women-tab-pill {
+  border: 1px solid rgba(71, 48, 32, 0.22);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--espresso);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.women-tab-pill:hover,
+.women-tab-pill.is-active {
+  background: var(--espresso);
+  color: #fff;
+  border-color: var(--espresso);
+}
+
+.women-brand-photo {
+  object-position: top center;
+}
+
+.wb-bg-veromoda .shoe-brand-stage { background: linear-gradient(155deg, #d1fae5, #a7f3d0); }
+.wb-bg-and .shoe-brand-stage { background: linear-gradient(155deg, #f4f4f5, #e4e4e7); }
+.wb-bg-mango .shoe-brand-stage { background: linear-gradient(155deg, #f5f5f4, #d6d3d1); }
+.wb-bg-w .shoe-brand-stage { background: linear-gradient(155deg, #fee2e2, #fecaca); }
+.wb-bg-global .shoe-brand-stage { background: linear-gradient(155deg, #dbeafe, #e0e7ff); }
+.wb-bg-soch .shoe-brand-stage { background: linear-gradient(155deg, #ccfbf1, #d1fae5); }
+.wb-bg-nalli .shoe-brand-stage { background: linear-gradient(155deg, #fef3c7, #fde68a); }
+.wb-bg-soch-saree .shoe-brand-stage { background: linear-gradient(155deg, #f3e8ff, #e9d5ff); }
+.wb-bg-mango-shirt .shoe-brand-stage { background: linear-gradient(155deg, #f1f5f9, #e2e8f0); }
+.wb-bg-veromoda-shirt .shoe-brand-stage { background: linear-gradient(155deg, #cffafe, #e0f2fe); }
+.wb-bg-only .shoe-brand-stage { background: linear-gradient(155deg, #dbeafe, #bfdbfe); }
+.wb-bg-levis-women .shoe-brand-stage { background: linear-gradient(155deg, #eff6ff, #dbeafe); }
+
 @media (max-width: 960px) {
   .shoes-brand-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

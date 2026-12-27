@@ -234,6 +234,9 @@ SEED_CATEGORIES: list[tuple[Any, ...]] = [
     ("sports-shoes", "Sports Shoes", "Running & Training Kicks", "shoe", "/assets/products/nike_revolution_sports_shoes.jpg", 12),
     ("college-travel-bags", "College & Travel Bags", "Backpacks & Duffels", "tote", "/assets/products/skybags_college_backpack.jpg", 13),
     ("tshirts-streetwear", "T-Shirts & Streetwear", "Doomsday & Oversized Tees", "tee", "/assets/products/doomsday_oversized_drop_tee.jpg", 14),
+    ("women-sarees", "Women Sarees", "Kanjeevaram, Organza & Handloom", "saree", "/assets/products/nalli_crimson_silk_saree.jpg", 15),
+    ("women-shirts", "Women Shirts", "Poplin & Striped Tailored Tops", "shirt", "/assets/products/mango_white_poplin_shirt.jpg", 16),
+    ("women-jeans", "Women Jeans", "High-Rise Wide-Leg & Straight Denim", "denim", "/assets/products/only_wideleg_women_jeans.jpg", 17),
 ]
 
 SEED_BRANDS: list[tuple[Any, ...]] = [
@@ -270,6 +273,14 @@ SEED_BRANDS: list[tuple[Any, ...]] = [
     ("nivia", "NIVIA", "Badminton, Turf & Indoor Court Footwear", "High-grip non-marking mesh court shoes engineered for fast lateral agility.", "https://www.niviasports.com/", "niviasports.com"),
     ("vector-x", "VECTOR X", "Indoor Gum-Sole Court & Futsal Trainers", "Breathable synthetic court shoes with herringbone non-marking gum outsoles.", "https://www.vector-x.com/", "vector-x.com"),
     ("dsc", "DSC", "Fearless Cricket & Multi-Sport Runners", "Lightweight breathable neon-trimmed cricket and athletic field trainers by Delux Sports.", "https://www.dsc-cricket.com/", "dsc-cricket.com"),
+    ("vero-moda", "VERO MODA", "European Women Western Dresses & Tailored Shirts", "Clean modern silhouettes, pleated wrap midi dresses, and oversized striped cotton shirts for women.", "https://www.veromoda.in/", "veromoda.in"),
+    ("only-denim", "ONLY", "Women's Vintage Wide-Leg Denim & Casuals", "High-rise vintage wash wide-leg jeans and casual everyday women's fashion under Rs.2,000.", "https://www.only.in/", "only.in"),
+    ("mango-women", "MANGO", "Mediterranean Women Tailoring, Blazers & Poplin", "Structured monochrome studio blazers and organic combed poplin shirts designed for modern women.", "https://shop.mango.com/in", "shop.mango.com/in"),
+    ("and-design", "AND", "Anita Dongre Contemporary Women Eveningwear", "Sleek satin bias-cut cocktail dresses and refined city eveningwear silhouettes.", "https://www.andindia.com/", "andindia.com"),
+    ("w-for-woman", "W FOR WOMAN", "Modern Indian Women Traditional Kurtas & Sets", "Crimson thread-embroidered traditional kurtas and coordinated ethnic bottoms for festive and office wear.", "https://wforwoman.com/", "wforwoman.com"),
+    ("global-desi", "GLOBAL DESI", "Boho-Chic Indian Women Traditional Kurtas", "Indigo block-printed ethnic kurtis and artisanal mirror-accented dupattas.", "https://www.globaldesi.in/", "globaldesi.in"),
+    ("soch-ethnic", "SOCH", "Signature Women Traditional Suits & Organza Sarees", "Teal embroidered Anarkali suits and sheer floral organza sarees for celebrations.", "https://www.soch.com/", "soch.com"),
+    ("nalli-silks", "NALLI", "Heritage Kanjeevaram & Pure Silk Sarees Since 1928", "Authentic crimson temple-border Kanjeevaram sarees with heirloom zari weaving from Chennai.", "https://www.nalli.com/", "nalli.com"),
 ]
 
 SEED_PRODUCTS: list[tuple[Any, ...]] = [
@@ -1417,6 +1428,270 @@ SEED_PRODUCTS: list[tuple[Any, ...]] = [
         25,
         0,
     ),
+    (
+        "veromoda-emerald-wrap-dress",
+        "Vero Moda Emerald Ruffle Shoulder Midi Dress",
+        "VERO MODA",
+        "Women Western",
+        "Fluid emerald green V-neck western midi dress",
+        "Flattering draped V-neck sleeveless midi dress with flutter ruffle shoulder trim in breathable emerald crepe.",
+        174900,
+        349900,
+        "50% Off",
+        "featured",
+        "Emerald Green",
+        "#047857",
+        "#d4a373",
+        "dress",
+        "/assets/products/veromoda_emerald_dress.jpg",
+        47,
+        1840,
+        json.dumps(["XS", "S", "M", "L", "XL"]),
+        24,
+        1,
+    ),
+    (
+        "and-noir-satin-dress",
+        "AND Obsidian Slit Satin Evening Gown Dress",
+        "AND",
+        "Women Western",
+        "Lustrous noir bias-drape evening gown dress",
+        "Sleek midnight-black satin western evening dress with sweetheart neckline, ruched waist, and graceful side slit.",
+        189900,
+        379900,
+        "50% Off",
+        "trending",
+        "Obsidian Satin",
+        "#18181b",
+        "#bd8863",
+        "dress",
+        "/assets/products/and_satin_evening_dress.jpg",
+        48,
+        1490,
+        json.dumps(["XS", "S", "M", "L", "XL"]),
+        18,
+        1,
+    ),
+    (
+        "mango-black-studio-blazer",
+        "Mango Tailored Black Peak-Lapel Women Blazer",
+        "MANGO",
+        "Women Western",
+        "Structured Mediterranean monochrome western blazer",
+        "Sharp double-welt pocket tailored black western blazer crafted in fluid viscose-twill for power dressing.",
+        194900,
+        399000,
+        "Runway Pick",
+        "featured",
+        "Jet Black",
+        "#202022",
+        "#c7b2a1",
+        "blazer",
+        "/assets/products/mango_tweed_jacket_women.jpg",
+        48,
+        1120,
+        json.dumps(["XS", "S", "M", "L"]),
+        16,
+        1,
+    ),
+    (
+        "w-woman-crimson-festive-kurta",
+        "W For Woman Crimson Mirror-Embroidered Traditional Kurta",
+        "W FOR WOMAN",
+        "Women Ethnic",
+        "Silver resham & mirror-yoke festive kurta set",
+        "Rich deep-crimson georgette straight kurta detailed with intricate silver thread paisley embroidery and matching bottom.",
+        164900,
+        329900,
+        "50% Off",
+        "featured",
+        "Crimson Maroon",
+        "#7f1d1d",
+        "#d4a373",
+        "kurta",
+        "/assets/products/w_crimson_kurta_set.jpg",
+        48,
+        2860,
+        json.dumps(["XS", "S", "M", "L", "XL"]),
+        26,
+        1,
+    ),
+    (
+        "global-desi-indigo-kurta",
+        "Global Desi Indigo Foil-Print Traditional Kurta & Dupatta",
+        "GLOBAL DESI",
+        "Women Ethnic",
+        "Artisanal indigo ethnic kurta with printed stole",
+        "Everyday-to-festive deep indigo motif printed cotton kurta paired with embroidered neckline and contrast block-print dupatta.",
+        149900,
+        299900,
+        "50% Off",
+        "trending",
+        "Deep Indigo Cream",
+        "#1e3a5f",
+        "#e6ccb2",
+        "kurta",
+        "/assets/products/globaldesi_indigo_kurta.jpg",
+        47,
+        2140,
+        json.dumps(["XS", "S", "M", "L", "XL"]),
+        28,
+        0,
+    ),
+    (
+        "soch-teal-anarkali-suit",
+        "Soch Peacock Teal Botanical Traditional Anarkali Suit",
+        "SOCH",
+        "Women Ethnic",
+        "Three-piece floral border kurta, pant & dupatta",
+        "Vibrant peacock-teal floral traditional suit crafted in soft cotton-viscose with coordinated ankle pants and flowing dupatta.",
+        179900,
+        359800,
+        "50% Off",
+        "recent",
+        "Peacock Teal",
+        "#0f766e",
+        "#e6ccb2",
+        "kurta",
+        "/assets/products/soch_teal_anarkali_suit.jpg",
+        48,
+        1950,
+        json.dumps(["S", "M", "L", "XL", "XXL"]),
+        20,
+        1,
+    ),
+    (
+        "nalli-crimson-kanjeevaram-saree",
+        "Nalli Crimson Gold-Zari Kanjeevaram Silk-Blend Saree",
+        "NALLI",
+        "Women Sarees",
+        "Heirloom temple-border zari butta silk saree",
+        "Lustrous crimson-vermilion Nalli Kanjeevaram silk-blend saree woven with traditional gold zari border and rich unstitched blouse.",
+        194900,
+        389900,
+        "Heritage Silk",
+        "featured",
+        "Crimson Gold",
+        "#b91c1c",
+        "#eab308",
+        "saree",
+        "/assets/products/nalli_crimson_silk_saree.jpg",
+        49,
+        3420,
+        json.dumps(["FREE SIZE"]),
+        15,
+        1,
+    ),
+    (
+        "soch-rose-organza-saree",
+        "Soch Lavender-Rose Botanical Print Saree with Blue Border",
+        "SOCH",
+        "Women Sarees",
+        "Featherlight summer-festive floral drape saree",
+        "Airy soft-sheen lilac-rose saree patterned with delicate ivory fern motifs, sky-blue trim, and matching blouse piece.",
+        169900,
+        339800,
+        "50% Off",
+        "recent",
+        "Lilac Rose Sky",
+        "#c084fc",
+        "#38bdf8",
+        "saree",
+        "/assets/products/soch_rose_organza_saree.jpg",
+        47,
+        1680,
+        json.dumps(["FREE SIZE"]),
+        22,
+        1,
+    ),
+    (
+        "mango-white-poplin-shirt",
+        "Mango Crisp Organic Poplin Classic Women Shirt",
+        "MANGO",
+        "Women Shirts",
+        "Tailored bright-white spread-collar poplin shirt",
+        "Clean minimalist white button-down shirt crafted in 100% combed organic cotton poplin for crisp office and café styling.",
+        134900,
+        269000,
+        "50% Off",
+        "trending",
+        "Optical White",
+        "#f8fafc",
+        "#1e293b",
+        "shirt",
+        "/assets/products/mango_white_poplin_shirt.jpg",
+        47,
+        2290,
+        json.dumps(["XS", "S", "M", "L", "XL"]),
+        30,
+        1,
+    ),
+    (
+        "veromoda-sky-stripe-shirt",
+        "Vero Moda Teal & Crimson Striped Oversized Women Shirt",
+        "VERO MODA",
+        "Women Shirts",
+        "Relaxed boyfriend-fit yarn-dyed stripe shirt",
+        "Effortless deep-teal striped collared women's shirt featuring dropped shoulders and curved hem for denim layering.",
+        119900,
+        249900,
+        "52% Off",
+        "recent",
+        "Teal Crimson Stripe",
+        "#0f4c5c",
+        "#dc2626",
+        "shirt",
+        "/assets/products/veromoda_stripe_women_shirt.jpg",
+        46,
+        1870,
+        json.dumps(["XS", "S", "M", "L"]),
+        28,
+        0,
+    ),
+    (
+        "only-highrise-wide-jeans",
+        "ONLY High-Rise Vintage Wash Wide-Leg Women Jeans",
+        "ONLY",
+        "Women Jeans",
+        "Relaxed 90s wide-leg street indigo denim",
+        "Flattering high-waisted wide-leg blue denim jeans with 5-pocket classic hardware and soft comfort-stretch finish.",
+        159900,
+        329900,
+        "52% Off",
+        "trending",
+        "Vintage Medium Blue",
+        "#2563eb",
+        "#1e293b",
+        "denim",
+        "/assets/products/only_wideleg_women_jeans.jpg",
+        48,
+        3120,
+        json.dumps(["26", "28", "30", "32", "34"]),
+        32,
+        1,
+    ),
+    (
+        "levis-724-highrise-jeans",
+        "Levi's 724 High-Rise Straight Raw-Hem Women Jeans",
+        "LEVI'S",
+        "Women Jeans",
+        "Authentic comfort-stretch straight leg women denim",
+        "Versatile Levi's 724 high-rise straight jeans in stone-washed mid-indigo cotton denim with clean raw-edge ankle cut.",
+        184900,
+        369900,
+        "50% Off",
+        "featured",
+        "Stonewash Indigo",
+        "#3b82f6",
+        "#94a3b8",
+        "denim",
+        "/assets/products/levis_highrise_women_jeans.jpg",
+        48,
+        4290,
+        json.dumps(["26", "28", "30", "32", "34"]),
+        26,
+        1,
+    ),
 ]
 
 VERIFIED_BRAND_MANUFACTURERS: dict[str, dict[str, str]] = {
@@ -1684,11 +1959,81 @@ VERIFIED_BRAND_MANUFACTURERS: dict[str, dict[str, str]] = {
         "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
         "officialUrl": "https://www.dsc-cricket.com/",
     },
+    "VERO MODA": {
+        "brand": "VERO MODA",
+        "legalEntity": "BESTSELLER Fashion India Private Limited",
+        "address": "The Lalit Residency, Part of 3rd Floor, Next to The Lalit Mumbai, Sahar Airport Road, Sahar, Andheri (East), Mumbai, Maharashtra - 400059, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.veromoda.in/",
+    },
+    "ONLY": {
+        "brand": "ONLY",
+        "legalEntity": "BESTSELLER Fashion India Private Limited",
+        "address": "The Lalit Residency, Part of 3rd Floor, Next to The Lalit Mumbai, Sahar Airport Road, Sahar, Andheri (East), Mumbai, Maharashtra - 400059, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.only.in/",
+    },
+    "MANGO": {
+        "brand": "MANGO",
+        "legalEntity": "Mango Business (India) Private Limited / Punto Fa, S.L.",
+        "address": "1 Timmy Arcade, CTS 778/B, Makwana Road, Marol, Andheri East, Mumbai, Maharashtra - 400059, India",
+        "countryOfOrigin": "Spain / India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://shop.mango.com/in",
+    },
+    "AND": {
+        "brand": "AND",
+        "legalEntity": "House of Anita Dongre Limited",
+        "address": "Plot No. R-847/1/1, TTC Industrial Area, MIDC, Rabale, Navi Mumbai, Maharashtra - 400701, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.andindia.com/",
+    },
+    "W FOR WOMAN": {
+        "brand": "W FOR WOMAN",
+        "legalEntity": "TCNS Clothing Co. Limited",
+        "address": "119-127, W-House, Mandi Road, New Manglapuri, Sultanpur, Mehrauli, New Delhi - 110030, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://wforwoman.com/",
+    },
+    "GLOBAL DESI": {
+        "brand": "GLOBAL DESI",
+        "legalEntity": "Ochre and Black Private Limited (House of Anita Dongre)",
+        "address": "Plot No. R-847/1/1, TTC Industrial Area, MIDC, Rabale, Navi Mumbai, Maharashtra - 400701, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.globaldesi.in/",
+    },
+    "SOCH": {
+        "brand": "SOCH",
+        "legalEntity": "Soch Apparels Private Limited",
+        "address": "No. 14, Bachammal Road, Cox Town, Bengaluru, Karnataka - 560005, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.soch.com/",
+    },
+    "NALLI": {
+        "brand": "NALLI",
+        "legalEntity": "Nalli Silk Sarees Private Limited",
+        "address": "No. 100, Usman Road, T. Nagar, Chennai, Tamil Nadu - 600017, India",
+        "countryOfOrigin": "India",
+        "customerCare": "Style Points Support · +91 9347910938 · gandhamsiva50@gmail.com",
+        "officialUrl": "https://www.nalli.com/",
+    },
 }
 
 
 def _infer_fabric(text: str, category: str) -> str:
     low = text.lower()
+    if "kanjeevaram" in low:
+        return "Kanjeevaram Zari Silk-Blend"
+    if "poplin" in low:
+        return "100% Combed Poplin Cotton"
+    if "satin" in low:
+        return "Lustrous Satin Crepe"
     if "georgette" in low:
         return "Breathable Georgette"
     if "chanderi" in low:
@@ -1699,8 +2044,8 @@ def _infer_fabric(text: str, category: str) -> str:
         return "Velvet & Organza"
     if "linen" in low or "flax" in low:
         return "100% European Linen"
-    if "denim" in low or "selvedge" in low:
-        return "13.5oz Cotton Denim"
+    if "denim" in low or "selvedge" in low or "jeans" in low:
+        return "98% Cotton, 2% Elastane Comfort Denim" if "women" in category.lower() or "wide" in low or "724" in low else "13.5oz Cotton Denim"
     if "wool" in low or "merino" in low:
         return "Merino Wool Blend"
     if "fleece" in low:
@@ -1843,16 +2188,110 @@ def build_product_metadata(
                 {"label": "Country of Origin", "value": mfg["countryOfOrigin"]},
             ],
         }
+    elif category == "Women Sarees" or garment_type == "saree":
+        is_lehenga = "lehenga" in low
+        weave = _infer_fabric(combined, category)
+        pattern = "Traditional Zari Butta & Temple Border" if "kanjeevaram" in low or "zari" in low else ("Zardozi Velvet Embroidery" if is_lehenga else "Printed Botanical Floral Drape")
+        specs = {
+            "highlights": [
+                tagline,
+                f"Crafted in {weave.lower()} for celebratory traditional drape",
+                "Includes 5.5m Saree + 0.8m Unstitched Blouse Piece" if not is_lehenga else "Semi-stitched Lehenga with Organza Dupatta & Choli",
+                description,
+            ],
+            "general": [
+                {"label": "Brand", "value": brand_line},
+                {"label": "Style Code", "value": style_code},
+                {"label": "Saree / Garment Length", "value": "5.5 m (+ 0.8 m Blouse)" if not is_lehenga else "Semi-Stitched Lehenga + 2.25 m Dupatta"},
+                {"label": "Blouse Piece", "value": "Yes, Unstitched Matching Piece Included" if not is_lehenga else "Yes, Embroidered Choli Included"},
+                {"label": "Fabric / Weave", "value": weave},
+                {"label": "Pattern", "value": pattern},
+                {"label": "Color", "value": color_name},
+                {"label": "Border & Pallu", "value": "Woven Zari Temple & Pallu Detail" if "zari" in low or "kanjeevaram" in low else "Contrasting Printed Floral Border"},
+                {"label": "Occasion", "value": "Festive, Wedding & Cultural Traditional"},
+                {"label": "Ideal For", "value": "Women"},
+            ],
+            "extra": [
+                {"label": "Size", "value": size_summary},
+                {"label": "Fabric Care", "value": "Dry Clean Only (Store in Muslin)"},
+                {"label": "Net Quantity", "value": "1 Set (Saree with Blouse Piece)" if not is_lehenga else "1 Set (Lehenga, Choli & Dupatta)"},
+                {"label": "Country of Origin", "value": mfg["countryOfOrigin"]},
+            ],
+        }
+    elif category == "Women Jeans" or (category == "Denim & Bottoms" and garment_type == "denim"):
+        is_women = category == "Women Jeans" or "women" in low or "724" in low or "wide-leg" in low
+        fit = "High-Rise Wide-Leg" if "wide" in low else ("High-Rise Straight Fit" if "straight" in low or "724" in low else "Mid-Rise Tapered Slim Fit")
+        fabric = _infer_fabric(combined, category)
+        rise = "High Rise" if "high" in low else "Mid Rise"
+        specs = {
+            "highlights": [
+                tagline,
+                f"Tailored {fit.lower()} silhouette with classic 5-pocket styling",
+                description,
+                f"Available waist sizes: {size_summary} · Wash: {color_name}",
+            ],
+            "general": [
+                {"label": "Brand", "value": brand_line},
+                {"label": "Selected Waist Size", "value": default_size},
+                {"label": "Style Code", "value": style_code},
+                {"label": "Fit", "value": fit},
+                {"label": "Waist Rise", "value": rise},
+                {"label": "Fabric", "value": fabric},
+                {"label": "Closure", "value": "Zip Fly & Metallic Shank Button"},
+                {"label": "Pockets", "value": "5 Classic Denim Pockets"},
+                {"label": "Distressed", "value": "No (Clean Raw-Edge / Rinse)" if "raw" in low or "clean" in low else "No"},
+                {"label": "Color", "value": color_name},
+                {"label": "Ideal For", "value": "Women" if is_women else "Men"},
+            ],
+            "extra": [
+                {"label": "All Waist Sizes", "value": size_summary},
+                {"label": "Fade / Stretch", "value": "Comfort Stretch Denim"},
+                {"label": "Fabric Care", "value": "Machine Wash Cold Inside-Out"},
+                {"label": "Country of Origin", "value": mfg["countryOfOrigin"]},
+            ],
+        }
+    elif category == "Women Shirts":
+        fabric = _infer_fabric(combined, category)
+        fit = "Oversized Boyfriend Fit" if "oversized" in low else "Relaxed Tailored Fit"
+        specs = {
+            "highlights": [
+                tagline,
+                f"Breathable {fabric.lower()} cut in a crisp {fit.lower()}",
+                description,
+                f"Available sizes: {size_summary} · Shade: {color_name}",
+            ],
+            "general": [
+                {"label": "Brand", "value": brand_line},
+                {"label": "Selected Size Preview", "value": default_size},
+                {"label": "Pack of", "value": "1"},
+                {"label": "Style Code", "value": style_code},
+                {"label": "Fit", "value": fit},
+                {"label": "Fabric", "value": fabric},
+                {"label": "Sleeve", "value": "Full Sleeve with Button Cuffs"},
+                {"label": "Pattern", "value": "Yarn-Dyed Vertical Stripe" if "stripe" in low else "Crisp Solid Poplin"},
+                {"label": "Collar", "value": "Pointed Spread Collar"},
+                {"label": "Color", "value": color_name},
+                {"label": "Fabric Care", "value": "Gentle Machine Wash Cold"},
+                {"label": "Suitable For", "value": "Office, Smart-Casual & Brunch"},
+                {"label": "Ideal For", "value": "Women"},
+            ],
+            "extra": [
+                {"label": "All Sizes Stocked", "value": size_summary},
+                {"label": "Closure", "value": "Front Full Button Placket"},
+                {"label": "Return Policy", "value": "7-Day Easy Size Exchange / Return"},
+                {"label": "Country of Origin", "value": mfg["countryOfOrigin"]},
+            ],
+        }
     else:
         fabric = _infer_fabric(combined, category)
-        ideal = "Women" if "women" in category.lower() or garment_type in {"dress", "saree"} else ("Unisex" if "hoodie" in low or "oversized" in low else "Men")
-        fit = "Oversized Drop Fit" if "oversized" in low or "boxy" in low else ("Tapered / Slim Fit" if "slim" in low or "tapered" in low else ("A-Line / Flared" if garment_type == "dress" else "Regular Tailored Fit"))
-        sleeve = "Half Sleeve" if garment_type in {"tee", "polo"} else ("Sleeveless" if garment_type == "vest" else ("Draped Unstitched Blouse" if garment_type == "saree" else "Full Sleeve"))
+        ideal = "Women" if ("women" in category.lower() or "women" in low or garment_type in {"dress", "saree"}) else ("Unisex" if "hoodie" in low or "oversized" in low else "Men")
+        fit = "Oversized Drop Fit" if "oversized" in low or "boxy" in low else ("Tapered / Slim Fit" if "slim" in low or "tapered" in low else ("A-Line / Flared" if garment_type == "dress" or "anarkali" in low else "Regular Tailored Fit"))
+        sleeve = "Half Sleeve" if garment_type in {"tee", "polo"} else ("Sleeveless" if garment_type in {"vest"} or "sleeveless" in low else "Full Sleeve")
         if garment_type in {"denim", "trouser"}:
             sleeve = "Full Length"
-        pattern = "Graphic / Statement Print" if "glitch" in low or "drop" in low or "floral" in low else ("Self-Design / Woven" if "jacquard" in low or "self-design" in low or "ribbed" in low else "Solid Textured")
-        collar = "Mandarin Bandhgala" if "mandarin" in low or "bandhgala" in low or "nehru" in low else ("Hooded Neck" if "hoodie" in garment_type else ("Spread / Resort Collar" if "shirt" in garment_type else ("Round Crew Neck" if "tee" in garment_type else "Tailored Silhouette")))
-        care = "Dry Clean Recommended" if ("silk" in low or "blazer" in low or "wool" in low or "velvet" in low) else "Gentle Machine / Hand Wash Cold"
+        pattern = "Mirror & Resham Embroidery" if "embroider" in low or "mirror" in low else ("Botanical Traditional Print" if "botanical" in low or "motif" in low else ("Graphic / Statement Print" if "glitch" in low or "drop" in low or "floral" in low else ("Self-Design / Woven" if "jacquard" in low or "self-design" in low or "ribbed" in low else "Solid Textured")))
+        collar = "Mandarin Bandhgala" if "mandarin" in low or "bandhgala" in low or "nehru" in low else ("Notch Peak Lapel" if "lapel" in low or "blazer" in low else ("Hooded Neck" if "hoodie" in garment_type else ("V-Neck Ruffle / Sweetheart" if "v-neck" in low or "sweetheart" in low else ("Spread / Resort Collar" if "shirt" in garment_type else ("Round Keyhole Neck" if garment_type == "kurta" else ("Round Crew Neck" if "tee" in garment_type else "Tailored Silhouette"))))))
+        care = "Dry Clean Recommended" if ("silk" in low or "blazer" in low or "wool" in low or "velvet" in low or "satin" in low) else "Gentle Machine / Hand Wash Cold"
         specs = {
             "highlights": [
                 tagline,

@@ -132,7 +132,7 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
     def test_branded_collection_seed_and_brand_filter(self) -> None:
         status, data, _ = self.client.request("GET", "/api/products")
         self.assertEqual(status, 200)
-        self.assertEqual(len(data["products"]), 52)
+        self.assertEqual(len(data["products"]), 64)
 
         # Every product must have a unique image (zero copy-type duplicates)
         image_urls = [p.get("imageUrl", "") for p in data["products"]]
@@ -161,6 +161,14 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
             "NIVIA",
             "VECTOR X",
             "DSC",
+            "VERO MODA",
+            "ONLY",
+            "MANGO",
+            "AND",
+            "W FOR WOMAN",
+            "GLOBAL DESI",
+            "SOCH",
+            "NALLI",
             "WROGN & METRONAUT",
             "BATA & LIBERTY",
         ):
@@ -178,11 +186,11 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
 
         s_cat, cat_data, _ = self.client.request("GET", "/api/categories")
         self.assertEqual(s_cat, 200)
-        self.assertEqual(len(cat_data["categories"]), 14)
+        self.assertEqual(len(cat_data["categories"]), 17)
 
         s_br, br_data, _ = self.client.request("GET", "/api/brands")
         self.assertEqual(s_br, 200)
-        self.assertEqual(len(br_data["brands"]), 33)
+        self.assertEqual(len(br_data["brands"]), 41)
 
         from scripts.setup_mysql import _split_sql_statements
 
@@ -557,15 +565,15 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
         # 1. List & filter via /api/clothes
         s_all, all_data, _ = self.client.request("GET", "/api/clothes")
         self.assertEqual(s_all, 200)
-        self.assertEqual(all_data["total"], 52)
-        self.assertEqual(len(all_data["clothes"]), 52)
+        self.assertEqual(all_data["total"], 64)
+        self.assertEqual(len(all_data["clothes"]), 64)
 
         # 2. Live DB summary counts across categories and brands
         s_sum, sum_data, _ = self.client.request("GET", "/api/clothes/summary")
         self.assertEqual(s_sum, 200)
-        self.assertEqual(sum_data["totalClothes"], 52)
-        self.assertEqual(len(sum_data["categories"]), 14)
-        self.assertEqual(len(sum_data["brands"]), 33)
+        self.assertEqual(sum_data["totalClothes"], 64)
+        self.assertEqual(len(sum_data["categories"]), 17)
+        self.assertEqual(len(sum_data["brands"]), 41)
 
         # 3. Single cloth detail + related items + authentic specs & manufacturer info
         s_det, det_data, _ = self.client.request("GET", "/api/clothes/biba-mustard-banarasi-suit")
@@ -595,6 +603,14 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
             ("asics-gel-blue-runner", "ASICS India Private Limited"),
             ("sg-scorch-cricket-shoes", "Sanspareils Greenlands Private Limited (SG)"),
             ("dsc-beanz-lime-shoes", "Delux Sports India Private Limited (DSC)"),
+            ("nalli-crimson-kanjeevaram-saree", "Nalli Silk Sarees Private Limited"),
+            ("w-woman-crimson-festive-kurta", "TCNS Clothing Co. Limited"),
+            ("veromoda-emerald-wrap-dress", "BESTSELLER Fashion India Private Limited"),
+            ("only-highrise-wide-jeans", "BESTSELLER Fashion India Private Limited"),
+            ("and-noir-satin-dress", "House of Anita Dongre Limited"),
+            ("global-desi-indigo-kurta", "Ochre and Black Private Limited (House of Anita Dongre)"),
+            ("soch-teal-anarkali-suit", "Soch Apparels Private Limited"),
+            ("mango-white-poplin-shirt", "Mango Business (India) Private Limited / Punto Fa, S.L."),
         ):
             s_code, p_resp, _ = self.client.request("GET", f"/api/clothes/{s_slug}")
             self.assertEqual(s_code, 200)

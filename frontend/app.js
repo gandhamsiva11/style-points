@@ -233,6 +233,62 @@
       url: "https://www.dsc-cricket.com/",
       siteLabel: "dsc-cricket.com",
     },
+    {
+      name: "VERO MODA",
+      tagline: "European Women Western Dresses & Tailored Shirts",
+      description: "Clean modern silhouettes, pleated wrap midi dresses, and oversized striped cotton shirts for women.",
+      url: "https://www.veromoda.in/",
+      siteLabel: "veromoda.in",
+    },
+    {
+      name: "ONLY",
+      tagline: "Women's Vintage Wide-Leg Denim & Casuals",
+      description: "High-rise vintage wash wide-leg jeans and casual everyday women's fashion under Rs.2,000.",
+      url: "https://www.only.in/",
+      siteLabel: "only.in",
+    },
+    {
+      name: "MANGO",
+      tagline: "Mediterranean Women Tailoring, Blazers & Poplin",
+      description: "Structured monochrome studio blazers and organic combed poplin shirts designed for modern women.",
+      url: "https://shop.mango.com/in",
+      siteLabel: "shop.mango.com/in",
+    },
+    {
+      name: "AND",
+      tagline: "Anita Dongre Contemporary Women Eveningwear",
+      description: "Sleek satin bias-cut cocktail dresses and refined city eveningwear silhouettes.",
+      url: "https://www.andindia.com/",
+      siteLabel: "andindia.com",
+    },
+    {
+      name: "W FOR WOMAN",
+      tagline: "Modern Indian Women Traditional Kurtas & Sets",
+      description: "Crimson thread-embroidered traditional kurtas and coordinated ethnic bottoms for festive and office wear.",
+      url: "https://wforwoman.com/",
+      siteLabel: "wforwoman.com",
+    },
+    {
+      name: "GLOBAL DESI",
+      tagline: "Boho-Chic Indian Women Traditional Kurtas",
+      description: "Indigo block-printed ethnic kurtis and artisanal mirror-accented dupattas.",
+      url: "https://www.globaldesi.in/",
+      siteLabel: "globaldesi.in",
+    },
+    {
+      name: "SOCH",
+      tagline: "Signature Women Traditional Suits & Organza Sarees",
+      description: "Teal embroidered Anarkali suits and sheer floral organza sarees for celebrations.",
+      url: "https://www.soch.com/",
+      siteLabel: "soch.com",
+    },
+    {
+      name: "NALLI",
+      tagline: "Heritage Kanjeevaram & Pure Silk Sarees Since 1928",
+      description: "Authentic crimson temple-border Kanjeevaram sarees with heirloom zari weaving from Chennai.",
+      url: "https://www.nalli.com/",
+      siteLabel: "nalli.com",
+    },
   ];
 
   const BRAND_URL_MAP = new Map(BRAND_CATALOG.map((b) => [b.name, b]));
@@ -252,6 +308,9 @@
     { category: "Sports Shoes", sub: "Nike, Puma & Campus", type: "shoe", color: "#272422", accent: "#bd8863", imageUrl: "/assets/products/nike_revolution_sports_shoes.jpg" },
     { category: "College & Travel Bags", sub: "Backpacks & Duffels", type: "tote", color: "#263c5a", accent: "#bd8863", imageUrl: "/assets/products/skybags_college_backpack.jpg" },
     { category: "T-Shirts & Streetwear", sub: "Doomsday & Boxy Tees", type: "tee", color: "#231f1d", accent: "#bd8863", imageUrl: "/assets/products/doomsday_oversized_drop_tee.jpg" },
+    { category: "Women Sarees", sub: "Nalli & Soch Silk Sarees", type: "saree", color: "#b91c1c", accent: "#eab308", imageUrl: "/assets/products/nalli_crimson_silk_saree.jpg" },
+    { category: "Women Shirts", sub: "Mango & Vero Moda Poplin", type: "shirt", color: "#0f4c5c", accent: "#f8fafc", imageUrl: "/assets/products/mango_white_poplin_shirt.jpg" },
+    { category: "Women Jeans", sub: "ONLY & Levi's High-Rise", type: "denim", color: "#2563eb", accent: "#1e293b", imageUrl: "/assets/products/only_wideleg_women_jeans.jpg" },
   ];
 
   const GENZ_SHORTCUTS = [
@@ -286,6 +345,23 @@
     { slug: "vectorx-court-gum-shoes", brandMark: "VECTOR X", offer: "Min. 35% Off", theme: "sb-bg-vectorx", accentColor: "#b91c1c", imageUrl: "/assets/products/vectorx_white_red_court_shoes.jpg" },
     { slug: "dsc-beanz-lime-shoes", brandMark: "DSC FEARLESS", offer: "Up to 40% Off", theme: "sb-bg-dsc", accentColor: "#1f2937", imageUrl: "/assets/products/dsc_white_lime_cricket_shoes.jpg" },
   ];
+
+  const WOMEN_FASHION_SPOTLIGHT = [
+    { slug: "veromoda-emerald-wrap-dress", brandMark: "VERO MODA", group: "Women Western", offer: "Min. 50% Off", theme: "wb-bg-veromoda", accentColor: "#047857", imageUrl: "/assets/products/veromoda_emerald_dress.jpg" },
+    { slug: "and-noir-satin-dress", brandMark: "AND", group: "Women Western", offer: "Min. 50% Off", theme: "wb-bg-and", accentColor: "#18181b", imageUrl: "/assets/products/and_satin_evening_dress.jpg" },
+    { slug: "mango-black-studio-blazer", brandMark: "MANGO", group: "Women Western", offer: "Runway Pick", theme: "wb-bg-mango", accentColor: "#1f2937", imageUrl: "/assets/products/mango_tweed_jacket_women.jpg" },
+    { slug: "w-woman-crimson-festive-kurta", brandMark: "W FOR WOMAN", group: "Women Ethnic", offer: "50% Off · Traditional", theme: "wb-bg-w", accentColor: "#7f1d1d", imageUrl: "/assets/products/w_crimson_kurta_set.jpg" },
+    { slug: "global-desi-indigo-kurta", brandMark: "GLOBAL DESI", group: "Women Ethnic", offer: "Under ₹1,499", theme: "wb-bg-global", accentColor: "#1e3a5f", imageUrl: "/assets/products/globaldesi_indigo_kurta.jpg" },
+    { slug: "soch-teal-anarkali-suit", brandMark: "SOCH", group: "Women Ethnic", offer: "50% Off · Anarkali", theme: "wb-bg-soch", accentColor: "#0f766e", imageUrl: "/assets/products/soch_teal_anarkali_suit.jpg" },
+    { slug: "nalli-crimson-kanjeevaram-saree", brandMark: "NALLI", group: "Women Sarees", offer: "Heritage Silk", theme: "wb-bg-nalli", accentColor: "#b91c1c", imageUrl: "/assets/products/nalli_crimson_silk_saree.jpg" },
+    { slug: "soch-rose-organza-saree", brandMark: "SOCH SAREES", group: "Women Sarees", offer: "Min. 50% Off", theme: "wb-bg-soch-saree", accentColor: "#9333ea", imageUrl: "/assets/products/soch_rose_organza_saree.jpg" },
+    { slug: "mango-white-poplin-shirt", brandMark: "MANGO SHIRTS", group: "Women Shirts", offer: "Under ₹1,349", theme: "wb-bg-mango-shirt", accentColor: "#0f172a", imageUrl: "/assets/products/mango_white_poplin_shirt.jpg" },
+    { slug: "veromoda-sky-stripe-shirt", brandMark: "VERO MODA", group: "Women Shirts", offer: "52% Off · Shirts", theme: "wb-bg-veromoda-shirt", accentColor: "#0f4c5c", imageUrl: "/assets/products/veromoda_stripe_women_shirt.jpg" },
+    { slug: "only-highrise-wide-jeans", brandMark: "ONLY", group: "Women Jeans", offer: "52% Off · Wide Jeans", theme: "wb-bg-only", accentColor: "#1d4ed8", imageUrl: "/assets/products/only_wideleg_women_jeans.jpg" },
+    { slug: "levis-724-highrise-jeans", brandMark: "LEVI'S WOMEN", group: "Women Jeans", offer: "50% Off · 724 Jeans", theme: "wb-bg-levis-women", accentColor: "#1e3a5f", imageUrl: "/assets/products/levis_highrise_women_jeans.jpg" },
+  ];
+
+  let activeWomenGroup = "All";
 
   const PRICE_STEAL_TIERS = [
     { label: "Under Rs.499", maxRupees: 500, sub: "Varsity Tees & Indie Kurtas", badge: "STEAL DEAL" },
@@ -948,6 +1024,46 @@
         });
         attachCard3dTilt(card);
         shoesGrid.appendChild(card);
+      }
+    }
+
+    const womenGrid = document.getElementById("womenBrandGrid");
+    if (womenGrid) {
+      womenGrid.replaceChildren();
+      const filteredWomen = activeWomenGroup === "All"
+        ? WOMEN_FASHION_SPOTLIGHT
+        : WOMEN_FASHION_SPOTLIGHT.filter((w) => w.group === activeWomenGroup);
+      for (const wb of filteredWomen) {
+        const card = el("button", `shoe-brand-card ${wb.theme}`);
+        card.type = "button";
+        card.setAttribute("aria-label", `Inspect ${wb.brandMark} ${wb.group} ${wb.offer}`);
+
+        const stage = el("div", "shoe-brand-stage");
+        const img = el("img", "shoe-brand-photo women-brand-photo");
+        img.src = wb.imageUrl;
+        img.alt = `${wb.brandMark} ${wb.group}`;
+        img.loading = "lazy";
+
+        const pill = el("span", "shoe-brand-pill", wb.brandMark);
+        pill.style.color = wb.accentColor;
+
+        const leafCorner = el("span", "shoe-leaf-accent");
+        leafCorner.setAttribute("aria-hidden", "true");
+        leafCorner.textContent = "✦";
+
+        stage.append(img, pill, leafCorner);
+        const caption = el("span", "shoe-brand-offer", wb.offer);
+        card.append(stage, caption);
+        card.addEventListener("click", () => {
+          const found = state.allProducts.find((p) => p.slug === wb.slug);
+          if (found) {
+            openProductModal(found);
+          } else {
+            navigateTo(`/product/${wb.slug}`);
+          }
+        });
+        attachCard3dTilt(card);
+        womenGrid.appendChild(card);
       }
     }
   }
@@ -1965,6 +2081,14 @@
 
     document.querySelectorAll(".cat-pill").forEach((btn) => {
       btn.addEventListener("click", () => setCategoryFilter(btn.dataset.category || "All"));
+    });
+    document.querySelectorAll("[data-women-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeWomenGroup = btn.dataset.womenGroup || "All";
+        document.querySelectorAll("[data-women-group]").forEach((p) => p.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        renderShowcaseColumns();
+      });
     });
     document.querySelectorAll(".top-cat-pill").forEach((btn) => {
       btn.addEventListener("click", () => {

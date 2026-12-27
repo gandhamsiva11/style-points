@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=3.1">
+  <link rel="stylesheet" href="/styles.css?v=3.2">
 </head>
 <body>
   <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
@@ -41,7 +41,7 @@
           <span class="utility-sep" aria-hidden="true">✦</span>
           <span>New Branded Collection — Every Piece Below Rs.2,000</span>
           <span class="utility-sep" aria-hidden="true">✦</span>
-          <span>52 Unique Products · 33 Brands · 12-Brand Sports Shoe Store, AP &amp; Fastrack Watches, Bags &amp; Street Drop</span>
+          <span>64 Unique Products · 41 Brands · Women Western, Sarees, Traditional, Shirts, Jeans, Footwear &amp; Watches</span>
           <span class="utility-sep" aria-hidden="true">✦</span>
           <span>Complimentary Express Shipping over Rs.1,500</span>
           <span class="utility-sep" aria-hidden="true">✦</span>
@@ -125,7 +125,10 @@
 
           <div id="categoriesDropdown" class="categories-dropdown glass-panel is-hidden" role="region" aria-label="All clothing categories">
             <button type="button" class="mega-cat-item" data-category="Women Ethnic">Women Ethnic — Sarees, Kurtis &amp; Lehengas</button>
-            <button type="button" class="mega-cat-item" data-category="Women Western">Women Western — Dresses &amp; Maternity</button>
+            <button type="button" class="mega-cat-item" data-category="Women Western">Women Western — Dresses, Satin Gowns &amp; Blazers</button>
+            <button type="button" class="mega-cat-item" data-category="Women Sarees">Women Sarees — Nalli Kanjeevaram &amp; Soch Organza</button>
+            <button type="button" class="mega-cat-item" data-category="Women Shirts">Women Shirts — Mango Poplin &amp; Vero Moda Stripes</button>
+            <button type="button" class="mega-cat-item" data-category="Women Jeans">Women Jeans — ONLY Wide-Leg &amp; Levi's 724 Straight</button>
             <button type="button" class="mega-cat-item" data-category="Men Formal & Casual">Men Formal &amp; Casual — Shirts &amp; Blazers</button>
             <button type="button" class="mega-cat-item" data-category="Men Traditional">Men Traditional — Kurtas, Sherwanis &amp; Dhotis</button>
             <button type="button" class="mega-cat-item" data-category="Denim & Bottoms">Denim &amp; Bottoms — Selvedge Jeans &amp; Chinos</button>
@@ -162,6 +165,26 @@
       <!-- Featured Flipkart-Matched Collections Top Bar -->
       <nav class="top-category-bar" aria-label="Watches, Winter Store, Jackets &amp; Formal Shoes Top Bar">
         <div class="top-cat-pills">
+          <button type="button" class="top-cat-pill" data-top-category="Women Western">
+            <span>Women Western</span>
+            <span class="top-cat-tag">Vero Moda · AND · Mango</span>
+          </button>
+          <button type="button" class="top-cat-pill" data-top-category="Women Sarees">
+            <span>Women Sarees</span>
+            <span class="top-cat-tag">Nalli · Soch</span>
+          </button>
+          <button type="button" class="top-cat-pill" data-top-category="Women Ethnic">
+            <span>Women Traditional</span>
+            <span class="top-cat-tag">W · Global Desi · Biba</span>
+          </button>
+          <button type="button" class="top-cat-pill" data-top-category="Women Shirts">
+            <span>Women Shirts</span>
+            <span class="top-cat-tag">Mango · Vero Moda</span>
+          </button>
+          <button type="button" class="top-cat-pill" data-top-category="Women Jeans">
+            <span>Women Jeans</span>
+            <span class="top-cat-tag">ONLY · Levi's</span>
+          </button>
           <button type="button" class="top-cat-pill" data-top-category="Sports Shoes">
             <span>Sports Shoes</span>
             <span class="top-cat-tag">Nike · Puma</span>
@@ -191,7 +214,7 @@
             <span class="top-cat-tag">Knit &amp; Coats</span>
           </button>
           <button type="button" class="top-cat-pill" data-top-category="All">
-            <span>All 52 Under Rs.2,000</span>
+            <span>All 64 Under Rs.2,000</span>
           </button>
         </div>
         <a href="https://www.flipkart.com/ls-bf-winter-at-store?param=89876567" target="_blank" rel="noopener noreferrer" class="top-cat-ext">Flipkart Winter Store ↗</a>
@@ -322,6 +345,24 @@
           <a href="#/products" class="link-btn">Shop All Categories →</a>
         </div>
         <div id="eliteCategoriesGrid" class="elite-cat-grid"></div>
+      </section>
+
+      <section id="womenBrandsSection" class="section-block" aria-labelledby="womenBrandsHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="womenBrandsHeading">Women&rsquo;s Boutique · Western, Traditional, Sarees, Shirts &amp; Jeans</h2>
+            <p class="muted-sub">Click any style to inspect real fabric specifications &amp; verified Indian corporate manufacturer info</p>
+          </div>
+          <div class="women-tab-pills" role="tablist" aria-label="Filter women's boutique">
+            <button type="button" class="women-tab-pill is-active" data-women-group="All">All Women</button>
+            <button type="button" class="women-tab-pill" data-women-group="Women Western">Western</button>
+            <button type="button" class="women-tab-pill" data-women-group="Women Ethnic">Traditional</button>
+            <button type="button" class="women-tab-pill" data-women-group="Women Sarees">Sarees</button>
+            <button type="button" class="women-tab-pill" data-women-group="Women Shirts">Shirts</button>
+            <button type="button" class="women-tab-pill" data-women-group="Women Jeans">Jeans</button>
+          </div>
+        </div>
+        <div id="womenBrandGrid" class="shoes-brand-grid"></div>
       </section>
 
       <section id="shoesBrandsSection" class="section-block" aria-labelledby="shoesBrandsHeading">
@@ -457,7 +498,7 @@
       <section class="section-block section-highlights-medium" aria-labelledby="homeFeaturedHeading">
         <div class="section-head">
           <h2 id="homeFeaturedHeading">Signature Collection Highlights</h2>
-          <a href="#/products" id="homeFeaturedCountLink" class="link-btn">View All 52 Pieces →</a>
+          <a href="#/products" id="homeFeaturedCountLink" class="link-btn">View All 64 Pieces →</a>
         </div>
         <div id="homeFeaturedGrid" class="product-grid product-grid-medium"></div>
       </section>
@@ -515,6 +556,9 @@
             <button type="button" class="cat-pill is-active" data-category="All" aria-pressed="true">All Categories</button>
             <button type="button" class="cat-pill" data-category="Women Ethnic" aria-pressed="false">Women Ethnic</button>
             <button type="button" class="cat-pill" data-category="Women Western" aria-pressed="false">Women Western</button>
+            <button type="button" class="cat-pill" data-category="Women Sarees" aria-pressed="false">Women Sarees</button>
+            <button type="button" class="cat-pill" data-category="Women Shirts" aria-pressed="false">Women Shirts</button>
+            <button type="button" class="cat-pill" data-category="Women Jeans" aria-pressed="false">Women Jeans</button>
             <button type="button" class="cat-pill" data-category="Men Formal & Casual" aria-pressed="false">Men Formal &amp; Casual</button>
             <button type="button" class="cat-pill" data-category="Men Traditional" aria-pressed="false">Men Traditional</button>
             <button type="button" class="cat-pill" data-category="Denim & Bottoms" aria-pressed="false">Denim &amp; Bottoms</button>
@@ -567,6 +611,14 @@
             <button type="button" class="brand-pill" data-brand="NIVIA" aria-pressed="false">NIVIA</button>
             <button type="button" class="brand-pill" data-brand="VECTOR X" aria-pressed="false">VECTOR X</button>
             <button type="button" class="brand-pill" data-brand="DSC" aria-pressed="false">DSC</button>
+            <button type="button" class="brand-pill" data-brand="VERO MODA" aria-pressed="false">VERO MODA</button>
+            <button type="button" class="brand-pill" data-brand="ONLY" aria-pressed="false">ONLY</button>
+            <button type="button" class="brand-pill" data-brand="MANGO" aria-pressed="false">MANGO</button>
+            <button type="button" class="brand-pill" data-brand="AND" aria-pressed="false">AND</button>
+            <button type="button" class="brand-pill" data-brand="W FOR WOMAN" aria-pressed="false">W FOR WOMAN</button>
+            <button type="button" class="brand-pill" data-brand="GLOBAL DESI" aria-pressed="false">GLOBAL DESI</button>
+            <button type="button" class="brand-pill" data-brand="SOCH" aria-pressed="false">SOCH</button>
+            <button type="button" class="brand-pill" data-brand="NALLI" aria-pressed="false">NALLI</button>
           </div>
         </div>
 
@@ -912,7 +964,7 @@
           <span class="utility-sep" aria-hidden="true">·</span>
           <span>Gemini AI Ready</span>
           <span class="utility-sep" aria-hidden="true">·</span>
-          <span>v3.1</span>
+          <span>v3.2</span>
         </div>
       </div>
     </div>
@@ -1231,6 +1283,6 @@
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js?v=3.1" defer></script>
+  <script src="/app.js?v=3.2" defer></script>
 </body>
 </html>

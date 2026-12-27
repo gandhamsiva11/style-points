@@ -57,6 +57,9 @@ ALLOWED_CATEGORIES = frozenset(
         "Sports Shoes",
         "College & Travel Bags",
         "T-Shirts & Streetwear",
+        "Women Sarees",
+        "Women Shirts",
+        "Women Jeans",
     }
 )
 ALLOWED_BRANDS = frozenset(
@@ -94,6 +97,14 @@ ALLOWED_BRANDS = frozenset(
         "NIVIA",
         "VECTOR X",
         "DSC",
+        "VERO MODA",
+        "ONLY",
+        "MANGO",
+        "AND",
+        "W FOR WOMAN",
+        "GLOBAL DESI",
+        "SOCH",
+        "NALLI",
     }
 )
 ALLOWED_SECTIONS = frozenset({"trending", "recent", "featured"})
