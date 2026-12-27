@@ -132,7 +132,7 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
     def test_branded_collection_seed_and_brand_filter(self) -> None:
         status, data, _ = self.client.request("GET", "/api/products")
         self.assertEqual(status, 200)
-        self.assertEqual(len(data["products"]), 42)
+        self.assertEqual(len(data["products"]), 52)
 
         # Every product must have a unique image (zero copy-type duplicates)
         image_urls = [p.get("imageUrl", "") for p in data["products"]]
@@ -151,6 +151,16 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
             "SKYBAGS",
             "AMERICAN TOURISTER",
             "WILDCRAFT",
+            "ASICS",
+            "REEBOK",
+            "NEW BALANCE",
+            "LOTTO",
+            "ASIAN",
+            "CONVERSE",
+            "SG",
+            "NIVIA",
+            "VECTOR X",
+            "DSC",
             "WROGN & METRONAUT",
             "BATA & LIBERTY",
         ):
@@ -172,7 +182,7 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
 
         s_br, br_data, _ = self.client.request("GET", "/api/brands")
         self.assertEqual(s_br, 200)
-        self.assertEqual(len(br_data["brands"]), 23)
+        self.assertEqual(len(br_data["brands"]), 33)
 
         from scripts.setup_mysql import _split_sql_statements
 
@@ -547,15 +557,15 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
         # 1. List & filter via /api/clothes
         s_all, all_data, _ = self.client.request("GET", "/api/clothes")
         self.assertEqual(s_all, 200)
-        self.assertEqual(all_data["total"], 42)
-        self.assertEqual(len(all_data["clothes"]), 42)
+        self.assertEqual(all_data["total"], 52)
+        self.assertEqual(len(all_data["clothes"]), 52)
 
         # 2. Live DB summary counts across categories and brands
         s_sum, sum_data, _ = self.client.request("GET", "/api/clothes/summary")
         self.assertEqual(s_sum, 200)
-        self.assertEqual(sum_data["totalClothes"], 42)
+        self.assertEqual(sum_data["totalClothes"], 52)
         self.assertEqual(len(sum_data["categories"]), 14)
-        self.assertEqual(len(sum_data["brands"]), 23)
+        self.assertEqual(len(sum_data["brands"]), 33)
 
         # 3. Single cloth detail + related items + authentic specs & manufacturer info
         s_det, det_data, _ = self.client.request("GET", "/api/clothes/biba-mustard-banarasi-suit")
@@ -579,6 +589,16 @@ class StylePointSecurityAndApiTests(unittest.TestCase):
         self.assertEqual(s_sh, 200)
         self.assertEqual(sh_data["cloth"]["manufacturer"]["legalEntity"], "Nike India Pvt. Ltd.")
         self.assertTrue(any(row["label"] == "Outer Material" for row in sh_data["cloth"]["specs"]["general"]))
+
+        # Verify newly added ASICS, SG, DSC real Indian manufacturer info
+        for s_slug, expected_entity in (
+            ("asics-gel-blue-runner", "ASICS India Private Limited"),
+            ("sg-scorch-cricket-shoes", "Sanspareils Greenlands Private Limited (SG)"),
+            ("dsc-beanz-lime-shoes", "Delux Sports India Private Limited (DSC)"),
+        ):
+            s_code, p_resp, _ = self.client.request("GET", f"/api/clothes/{s_slug}")
+            self.assertEqual(s_code, 200)
+            self.assertEqual(p_resp["cloth"]["manufacturer"]["legalEntity"], expected_entity)
 
         # 4. Non-admin cannot create or patch clothes via /api/clothes
         self.client.request("GET", "/api/auth/me")

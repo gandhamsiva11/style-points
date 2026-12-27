@@ -84,6 +84,16 @@ ALLOWED_BRANDS = frozenset(
         "SKYBAGS",
         "AMERICAN TOURISTER",
         "WILDCRAFT",
+        "ASICS",
+        "REEBOK",
+        "NEW BALANCE",
+        "LOTTO",
+        "ASIAN",
+        "CONVERSE",
+        "SG",
+        "NIVIA",
+        "VECTOR X",
+        "DSC",
     }
 )
 ALLOWED_SECTIONS = frozenset({"trending", "recent", "featured"})

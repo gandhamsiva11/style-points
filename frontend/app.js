@@ -163,6 +163,76 @@
       url: "https://wildcraft.com/",
       siteLabel: "wildcraft.com",
     },
+    {
+      name: "ASICS",
+      tagline: "GEL-Cushioned Running & Track Footwear",
+      description: "Breathable mesh GEL-cushion running shoes built for long-distance stability and road runs.",
+      url: "https://www.asics.com/in/",
+      siteLabel: "asics.com/in",
+    },
+    {
+      name: "REEBOK",
+      tagline: "Classic Leather Retro & Court Trainers",
+      description: "Clean heritage leather and suede classic runners with sculpted EVA cushioning.",
+      url: "https://reebok.abfrl.in/",
+      siteLabel: "reebok.abfrl.in",
+    },
+    {
+      name: "NEW BALANCE",
+      tagline: "Heritage Suede Runners & Street Sneakers",
+      description: "574-inspired tonal suede and ripstop mesh sneakers engineered for daily comfort.",
+      url: "https://www.newbalance.com/",
+      siteLabel: "newbalance.com",
+    },
+    {
+      name: "LOTTO",
+      tagline: "Italian Sport Mesh & Turf Footwear",
+      description: "Lightweight knitted running shoes and cushioned EVA athletic trainers.",
+      url: "https://www.lottosport.in/",
+      siteLabel: "lottosport.in",
+    },
+    {
+      name: "ASIAN",
+      tagline: "High-Top Chunky Sneakers & Value Runners",
+      description: "Street-ready textured chunky high-tops and dual-density memory foam sneakers under Rs.699.",
+      url: "https://www.asianfootwears.com/",
+      siteLabel: "asianfootwears.com",
+    },
+    {
+      name: "CONVERSE",
+      tagline: "Original Canvas Chuck Low & High-Tops",
+      description: "Timeless heavy canvas sneakers with Ortholite insole and vulcanized rubber toe cap.",
+      url: "https://www.converse.in/",
+      siteLabel: "converse.in",
+    },
+    {
+      name: "SG",
+      tagline: "Pro Cricket Studded & Turf Sports Shoes",
+      description: "Lightweight ventilated cricket and turf trainers by Sanspareils Greenlands.",
+      url: "https://shop.teamsg.in/",
+      siteLabel: "teamsg.in",
+    },
+    {
+      name: "NIVIA",
+      tagline: "Badminton, Turf & Indoor Court Footwear",
+      description: "High-grip non-marking mesh court shoes engineered for fast lateral agility.",
+      url: "https://www.niviasports.com/",
+      siteLabel: "niviasports.com",
+    },
+    {
+      name: "VECTOR X",
+      tagline: "Indoor Gum-Sole Court & Futsal Trainers",
+      description: "Breathable synthetic court shoes with herringbone non-marking gum outsoles.",
+      url: "https://www.vector-x.com/",
+      siteLabel: "vector-x.com",
+    },
+    {
+      name: "DSC",
+      tagline: "Fearless Cricket & Multi-Sport Runners",
+      description: "Lightweight breathable neon-trimmed cricket and athletic field trainers by Delux Sports.",
+      url: "https://www.dsc-cricket.com/",
+      siteLabel: "dsc-cricket.com",
+    },
   ];
 
   const BRAND_URL_MAP = new Map(BRAND_CATALOG.map((b) => [b.name, b]));
@@ -200,6 +270,21 @@
     { title: "Doomsday ’26 Oversized Drop Tee", offer: "Street Drop · Rs.649", slug: "doomsday-oversized-drop-tee", imageUrl: "/assets/products/doomsday_oversized_drop_tee.jpg", note: "280gsm boxy graphic t-shirt" },
     { title: "AP Royale Octagon Steel Watch", offer: "61% Off · Rs.1,949", slug: "ap-royal-oak-chrono-watch", imageUrl: "/assets/products/ap_royal_oak_watch.jpg", note: "Brushed octagonal bezel chronograph" },
     { title: "Skybags 32L Laptop Backpack", offer: "52% Off · Rs.1,099", slug: "skybags-campus-laptop-backpack", imageUrl: "/assets/products/skybags_college_backpack.jpg", note: "Padded 16-inch college & travel pack" },
+  ];
+
+  const SHOE_BRAND_SPOTLIGHT = [
+    { slug: "asics-gel-blue-runner", brandMark: "asics", offer: "Min. 55% Off", theme: "sb-bg-asics", accentColor: "#1d4ed8", imageUrl: "/assets/products/asics_blue_running_shoes.jpg" },
+    { slug: "puma-nitro-sprint-sneakers", brandMark: "PUMA", offer: "Min. 65% Off", theme: "sb-bg-puma", accentColor: "#111827", imageUrl: "/assets/products/puma_nitro_sports_shoes.jpg" },
+    { slug: "reebok-classic-leather-white", brandMark: "Reebok", offer: "Min. 60% Off", theme: "sb-bg-reebok", accentColor: "#b91c1c", imageUrl: "/assets/products/reebok_classic_white_shoes.jpg" },
+    { slug: "new-balance-574-charcoal", brandMark: "new balance", offer: "Min. 40% Off", theme: "sb-bg-nb", accentColor: "#dc2626", imageUrl: "/assets/products/new_balance_black_574_shoes.jpg" },
+    { slug: "lotto-vertigo-black-runner", brandMark: "lotto", offer: "Min. 50% Off", theme: "sb-bg-lotto", accentColor: "#dc2626", imageUrl: "/assets/products/lotto_black_neon_shoes.jpg" },
+    { slug: "nike-revolution-running-shoes", brandMark: "NIKE", offer: "Min. 50% Off*", theme: "sb-bg-nike", accentColor: "#111827", imageUrl: "/assets/products/nike_revolution_sports_shoes.jpg" },
+    { slug: "asian-everest-chunky-shoes", brandMark: "asian", offer: "Under ₹699", theme: "sb-bg-asian", accentColor: "#374151", imageUrl: "/assets/products/asian_olive_chunky_shoes.jpg" },
+    { slug: "converse-chuck-navy-low", brandMark: "CONVERSE", offer: "Up to 50% Off", theme: "sb-bg-converse", accentColor: "#1e3a5f", imageUrl: "/assets/products/converse_navy_canvas_shoes.jpg" },
+    { slug: "sg-scorch-cricket-shoes", brandMark: "SG", offer: "Up to 40% Off", theme: "sb-bg-sg", accentColor: "#0f172a", imageUrl: "/assets/products/sg_white_blue_cricket_shoes.jpg" },
+    { slug: "nivia-flash-court-shoes", brandMark: "NIVIA", offer: "Min. 40% Off", theme: "sb-bg-nivia", accentColor: "#1d4ed8", imageUrl: "/assets/products/nivia_black_blue_court_shoes.jpg" },
+    { slug: "vectorx-court-gum-shoes", brandMark: "VECTOR X", offer: "Min. 35% Off", theme: "sb-bg-vectorx", accentColor: "#b91c1c", imageUrl: "/assets/products/vectorx_white_red_court_shoes.jpg" },
+    { slug: "dsc-beanz-lime-shoes", brandMark: "DSC FEARLESS", offer: "Up to 40% Off", theme: "sb-bg-dsc", accentColor: "#1f2937", imageUrl: "/assets/products/dsc_white_lime_cricket_shoes.jpg" },
   ];
 
   const PRICE_STEAL_TIERS = [
@@ -826,6 +911,43 @@
       const fallbackPicks = picks.length > 0 ? picks : streetDrops.slice(0, 4);
       for (const p of fallbackPicks) {
         doomsdayGrid.appendChild(createProductCard(p));
+      }
+    }
+
+    const shoesGrid = document.getElementById("shoesBrandGrid");
+    if (shoesGrid) {
+      shoesGrid.replaceChildren();
+      for (const sb of SHOE_BRAND_SPOTLIGHT) {
+        const card = el("button", `shoe-brand-card ${sb.theme}`);
+        card.type = "button";
+        card.setAttribute("aria-label", `Inspect ${sb.brandMark} ${sb.offer}`);
+
+        const stage = el("div", "shoe-brand-stage");
+        const img = el("img", "shoe-brand-photo");
+        img.src = sb.imageUrl;
+        img.alt = `${sb.brandMark} Sports Shoes`;
+        img.loading = "lazy";
+
+        const pill = el("span", "shoe-brand-pill", sb.brandMark);
+        pill.style.color = sb.accentColor;
+
+        const leafCorner = el("span", "shoe-leaf-accent");
+        leafCorner.setAttribute("aria-hidden", "true");
+        leafCorner.textContent = "🌿";
+
+        stage.append(img, pill, leafCorner);
+        const caption = el("span", "shoe-brand-offer", sb.offer);
+        card.append(stage, caption);
+        card.addEventListener("click", () => {
+          const found = state.allProducts.find((p) => p.slug === sb.slug);
+          if (found) {
+            openProductModal(found);
+          } else {
+            navigateTo(`/product/${sb.slug}`);
+          }
+        });
+        attachCard3dTilt(card);
+        shoesGrid.appendChild(card);
       }
     }
   }
