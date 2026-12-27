@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=3.3">
+  <link rel="stylesheet" href="/styles.css?v=3.6">
 </head>
 <body>
   <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
@@ -63,7 +63,7 @@
     <div class="container header-stack">
       <div class="glass-main-bar">
         <a href="#/" class="brand" aria-label="Style Points Home">
-          <span class="brand-monogram" aria-hidden="true"><img src="/assets/icons/style-point-icon-192.png" alt="" width="38" height="38"></span>
+          <span class="brand-monogram" aria-hidden="true"><img id="brandMonogramImg" src="/assets/icons/style-point-icon-192.png" alt="" width="40" height="40"></span>
           <span class="brand-text">
             <span class="brand-wordmark">STYLE</span>
             <span class="brand-sub">POINTS</span>
@@ -79,30 +79,37 @@
             maxlength="80"
             autocomplete="off"
           >
-          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="search-icon" aria-hidden="true">
+            <svg class="ui-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+          </span>
         </label>
 
         <div class="header-utilities">
           <button type="button" id="aiStylistBtn" class="utility-pill utility-pill-ai" aria-label="Open Gemini AI Personal Stylist">
-            <span>AI Stylist ✨</span>
+            <svg class="ui-svg-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            <span>AI Stylist</span>
           </button>
 
           <button type="button" id="compareBtn" class="utility-pill" aria-label="Open product comparison">
+            <svg class="ui-svg-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.17-2.83L3 3"/><path d="m15 9 6-6"/></svg>
             <span>Compare</span>
             <span id="compareCountBadge" class="badge-count">0</span>
           </button>
 
           <button type="button" id="wishlistBtn" class="utility-pill" aria-label="Open wishlist">
+            <svg class="ui-svg-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
             <span>Wishlist</span>
             <span id="wishlistCountBadge" class="badge-count">0</span>
           </button>
 
           <button type="button" id="cartBtn" class="utility-pill utility-pill-cart" aria-label="Open shopping cart">
+            <svg class="ui-svg-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             <span>Cart</span>
             <span id="cartCountBadge" class="badge-count">0</span>
           </button>
 
           <button type="button" id="accountBtn" class="utility-pill" aria-label="Account and orders">
+            <svg class="ui-svg-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <span id="accountBtnLabel">Account</span>
           </button>
         </div>
@@ -118,9 +125,9 @@
             aria-expanded="false"
             aria-controls="categoriesDropdown"
           >
-            <span aria-hidden="true">⊞</span>
+            <svg class="ui-svg-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
             <span>Browse All Categories</span>
-            <span aria-hidden="true">▾</span>
+            <svg class="ui-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
 
           <div id="categoriesDropdown" class="categories-dropdown glass-panel is-hidden" role="region" aria-label="All clothing categories">
@@ -253,17 +260,16 @@
               <span id="runwayLookCounter" class="look-counter">LOOK 01 / 06</span>
               <div class="stage-controls">
                 <button type="button" id="runwayPrevBtn" class="icon-tool-btn" aria-label="Previous runway look">←</button>
-                <button type="button" id="runwayPlayBtn" class="icon-tool-btn" aria-label="Toggle auto-walk runway" aria-pressed="false">▶</button>
-                <button type="button" id="runwaySpinBtn" class="utility-pill btn-sm" aria-pressed="false">360° Rotate</button>
+                <button type="button" id="runwaySpinBtn" class="utility-pill btn-sm is-active" aria-pressed="true">360° Auto-Rotate</button>
                 <button type="button" id="runwayNextBtn" class="icon-tool-btn" aria-label="Next runway look">→</button>
               </div>
             </div>
 
             <div class="arch-frame">
-              <div id="runway3dCard" class="runway-3d-viewport" title="Drag or click 360° Rotate to inspect">
+              <div id="runway3dCard" class="runway-3d-viewport is-spinning" title="Auto-playing 360° · Drag to tilt 3D">
                 <div id="runwayStageMedia" class="runway-stage-media"></div>
               </div>
-              <span class="stage-drag-hint">Drag to tilt 3D · Click 360° Rotate</span>
+              <span class="stage-drag-hint">Auto-Playing Drag to tilt 3D · 360° Rotate</span>
             </div>
 
             <div class="runway-inline-card">
@@ -964,7 +970,7 @@
           <span class="utility-sep" aria-hidden="true">·</span>
           <span>Gemini AI Ready</span>
           <span class="utility-sep" aria-hidden="true">·</span>
-          <span>v3.3</span>
+          <span>v3.6</span>
         </div>
       </div>
     </div>
@@ -1283,6 +1289,6 @@
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js?v=3.3" defer></script>
+  <script src="/app.js?v=3.6" defer></script>
 </body>
 </html>

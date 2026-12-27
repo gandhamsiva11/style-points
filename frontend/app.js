@@ -459,7 +459,7 @@
     activeModalProduct: null,
     activeModalSize: "",
     runwayIndex: 0,
-    runwaySpinning: false,
+    runwaySpinning: true,
     runwayAutoTimer: null,
     runwaySize: "",
     modalSpinning: false,
@@ -2198,22 +2198,8 @@
     document.getElementById("runwaySpinBtn").addEventListener("click", (ev) => {
       state.runwaySpinning = !state.runwaySpinning;
       document.getElementById("runway3dCard").classList.toggle("is-spinning", state.runwaySpinning);
+      ev.currentTarget.classList.toggle("is-active", state.runwaySpinning);
       ev.currentTarget.setAttribute("aria-pressed", state.runwaySpinning ? "true" : "false");
-    });
-    document.getElementById("runwayPlayBtn").addEventListener("click", (ev) => {
-      if (state.runwayAutoTimer) {
-        window.clearInterval(state.runwayAutoTimer);
-        state.runwayAutoTimer = null;
-        ev.currentTarget.textContent = "▶";
-        ev.currentTarget.setAttribute("aria-pressed", "false");
-      } else {
-        ev.currentTarget.textContent = "❚❚";
-        ev.currentTarget.setAttribute("aria-pressed", "true");
-        state.runwayAutoTimer = window.setInterval(() => {
-          state.runwayIndex += 1;
-          renderRunwayStage();
-        }, 3200);
-      }
     });
     document.getElementById("runwayDetailsBtn").addEventListener("click", () => {
       const looks = getRunwayLooks();
@@ -2537,12 +2523,31 @@
     });
   }
 
+  function startRunwayAutoPlay() {
+    if (state.runwayAutoTimer) return;
+    const spinBtn = document.getElementById("runwaySpinBtn");
+    const card3d = document.getElementById("runway3dCard");
+    state.runwaySpinning = true;
+    if (card3d) card3d.classList.add("is-spinning");
+    if (spinBtn) {
+      spinBtn.classList.add("is-active");
+      spinBtn.setAttribute("aria-pressed", "true");
+    }
+    state.runwayAutoTimer = window.setInterval(() => {
+      if (state.runwaySpinning) {
+        state.runwayIndex += 1;
+        renderRunwayStage();
+      }
+    }, 3800);
+  }
+
   async function bootstrap() {
     renderEliteCategories();
     renderGenZFlipkartSections();
     renderBlogGrids();
     renderFaqList();
     wireEvents();
+    startRunwayAutoPlay();
     playCurtainReveal(false);
     if (!window.location.hash && window.location.pathname && window.location.pathname !== "/" && !window.location.pathname.endsWith("index.html")) {
       window.location.hash = `#${window.location.pathname}`;

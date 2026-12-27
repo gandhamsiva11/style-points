@@ -3375,6 +3375,13 @@ body {
 .wb-bg-only .shoe-brand-stage { background: linear-gradient(155deg, #dbeafe, #bfdbfe); }
 .wb-bg-levis-women .shoe-brand-stage { background: linear-gradient(155deg, #eff6ff, #dbeafe); }
 
+/* Header Monoline SVG UI Icons */
+.ui-svg-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
 @media (max-width: 960px) {
   .shoes-brand-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
