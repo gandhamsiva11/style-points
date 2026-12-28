@@ -1569,10 +1569,30 @@ body {
 }
 
 .top-filter-bar {
-  padding: 1.15rem 1.35rem;
+  padding: 0.9rem 1.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.85rem;
+}
+
+.filter-controls-top {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.filter-compact-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.filter-pills-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(71, 48, 32, 0.12);
 }
 
 .filter-row {

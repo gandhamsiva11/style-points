@@ -1296,6 +1296,18 @@
     document.getElementById("heroPreviewPrice").textContent = formatMoney(item.priceCents);
   }
 
+  function collapseFilterDrawer() {
+    const drawer = document.getElementById("filterPillsDrawer");
+    const btn = document.getElementById("toggleFilterDrawerBtn");
+    if (drawer && !drawer.classList.contains("is-hidden")) {
+      drawer.classList.add("is-hidden");
+    }
+    if (btn) {
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = "Browse Pills ▾";
+    }
+  }
+
   function setCategoryFilter(category) {
     state.selectedCategory = category;
     document.querySelectorAll(".cat-pill").forEach((p) => {
@@ -1303,6 +1315,9 @@
       p.classList.toggle("is-active", active);
       p.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    const catSelect = document.getElementById("filterCategorySelect");
+    if (catSelect) catSelect.value = category;
+    collapseFilterDrawer();
     loadProducts().catch((e) => showToast(e.message, true));
   }
 
@@ -1313,6 +1328,9 @@
       p.classList.toggle("is-active", active);
       p.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    const brandSelect = document.getElementById("filterBrandSelect");
+    if (brandSelect) brandSelect.value = brand;
+    collapseFilterDrawer();
     loadProducts().catch((e) => showToast(e.message, true));
   }
 
@@ -1425,6 +1443,7 @@
   }
 
   function openProductModal(product) {
+    collapseFilterDrawer();
     state.activeModalProduct = product;
     state.activeModalSize = state.selectedSizes.get(product.id) || product.sizes[0] || "M";
     state.activeModalQty = 1;
@@ -2140,6 +2159,43 @@
     document.querySelectorAll(".cat-pill").forEach((btn) => {
       btn.addEventListener("click", () => setCategoryFilter(btn.dataset.category || "All"));
     });
+
+    const catSelect = document.getElementById("filterCategorySelect");
+    const brandSelect = document.getElementById("filterBrandSelect");
+    if (catSelect) {
+      document.querySelectorAll(".cat-pill").forEach((pill) => {
+        const val = pill.dataset.category || "";
+        if (!val || val === "All") return;
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = pill.textContent.trim();
+        catSelect.appendChild(opt);
+      });
+      catSelect.value = state.selectedCategory;
+      catSelect.addEventListener("change", () => setCategoryFilter(catSelect.value || "All"));
+    }
+    if (brandSelect) {
+      document.querySelectorAll(".brand-pill").forEach((pill) => {
+        const val = pill.dataset.brand || "";
+        if (!val || val === "All") return;
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = pill.textContent.trim();
+        brandSelect.appendChild(opt);
+      });
+      brandSelect.value = state.selectedBrand;
+      brandSelect.addEventListener("change", () => setBrandFilter(brandSelect.value || "All"));
+    }
+
+    const filterDrawer = document.getElementById("filterPillsDrawer");
+    const toggleDrawerBtn = document.getElementById("toggleFilterDrawerBtn");
+    if (toggleDrawerBtn && filterDrawer) {
+      toggleDrawerBtn.addEventListener("click", () => {
+        const hiddenNow = filterDrawer.classList.toggle("is-hidden");
+        toggleDrawerBtn.setAttribute("aria-expanded", hiddenNow ? "false" : "true");
+        toggleDrawerBtn.textContent = hiddenNow ? "Browse Pills ▾" : "Hide Pills ▴";
+      });
+    }
     document.querySelectorAll("[data-women-group]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeWomenGroup = btn.dataset.womenGroup || "All";

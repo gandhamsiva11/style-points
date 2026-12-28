@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=3.7">
+  <link rel="stylesheet" href="/styles.css?v=3.8">
 </head>
 <body>
   <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
@@ -581,9 +581,64 @@
       </div>
 
       <div class="top-filter-bar glass-panel" aria-label="Product filters">
-        <div class="filter-row">
-          <span class="filter-row-label">Categories</span>
-          <div class="filter-row-pills" role="group" aria-label="Filter by category">
+        <div class="filter-controls-row filter-controls-top">
+          <div class="filter-compact-left">
+            <label class="sort-label">
+              <span>Category</span>
+              <select id="filterCategorySelect" class="glass-select" aria-label="Filter by category">
+                <option value="All">All Categories (19)</option>
+              </select>
+            </label>
+
+            <label class="sort-label">
+              <span>Brand</span>
+              <select id="filterBrandSelect" class="glass-select" aria-label="Filter by brand">
+                <option value="All">All Brands (49)</option>
+              </select>
+            </label>
+
+            <button
+              type="button"
+              id="toggleFilterDrawerBtn"
+              class="utility-pill btn-sm"
+              aria-expanded="false"
+              aria-controls="filterPillsDrawer"
+            >
+              <span>Browse Pills ▾</span>
+            </button>
+
+            <span id="activeFilterReadout" class="results-meta">Showing all categories &amp; brands</span>
+          </div>
+
+          <div class="filter-controls-right">
+            <label class="price-range-inline">
+              <span>Max: <strong id="maxPriceLabel">Rs.2,000.00</strong></span>
+              <input id="maxPriceRange" type="range" min="500" max="2000" step="100" value="2000" aria-label="Maximum price in Rupees">
+            </label>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="featuredOnlyToggle">
+              <span>Featured only</span>
+            </label>
+
+            <label class="sort-label">
+              <span>Sort by</span>
+              <select id="sortSelect" class="glass-select" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="newest">Newest</option>
+              </select>
+            </label>
+
+            <button type="button" id="sidebarResetBtn" class="utility-pill btn-sm">Reset Filters</button>
+          </div>
+        </div>
+
+        <div id="filterPillsDrawer" class="filter-pills-drawer is-hidden" role="region" aria-label="Expanded categories and brands">
+          <div class="filter-row">
+            <span class="filter-row-label">Categories</span>
+            <div class="filter-row-pills" role="group" aria-label="Filter by category">
             <button type="button" class="cat-pill is-active" data-category="All" aria-pressed="true">All Categories</button>
             <button type="button" class="cat-pill" data-category="Women Ethnic" aria-pressed="false">Women Ethnic</button>
             <button type="button" class="cat-pill" data-category="Women Western" aria-pressed="false">Women Western</button>
@@ -662,33 +717,6 @@
             <button type="button" class="brand-pill" data-brand="VAN HEUSEN" aria-pressed="false">VAN HEUSEN</button>
           </div>
         </div>
-
-        <div class="filter-controls-row">
-          <span id="activeFilterReadout" class="results-meta">Showing all categories &amp; brands</span>
-
-          <div class="filter-controls-right">
-            <label class="price-range-inline">
-              <span>Max: <strong id="maxPriceLabel">Rs.2,000.00</strong></span>
-              <input id="maxPriceRange" type="range" min="500" max="2000" step="100" value="2000" aria-label="Maximum price in Rupees">
-            </label>
-
-            <label class="toggle-chip">
-              <input type="checkbox" id="featuredOnlyToggle">
-              <span>Featured only</span>
-            </label>
-
-            <label class="sort-label">
-              <span>Sort by</span>
-              <select id="sortSelect" class="glass-select" aria-label="Sort products">
-                <option value="featured">Featured</option>
-                <option value="price_asc">Price: Low to High</option>
-                <option value="price_desc">Price: High to Low</option>
-                <option value="newest">Newest</option>
-              </select>
-            </label>
-
-            <button type="button" id="sidebarResetBtn" class="utility-pill btn-sm">Reset Filters</button>
-          </div>
         </div>
       </div>
 
@@ -1005,7 +1033,7 @@
           <span class="utility-sep" aria-hidden="true">·</span>
           <span>Gemini AI Ready</span>
           <span class="utility-sep" aria-hidden="true">·</span>
-          <span>v3.7</span>
+          <span>v3.8</span>
         </div>
       </div>
     </div>
@@ -1324,6 +1352,6 @@
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js?v=3.7" defer></script>
+  <script src="/app.js?v=3.8" defer></script>
 </body>
 </html>
