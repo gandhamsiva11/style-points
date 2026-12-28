@@ -289,6 +289,62 @@
       url: "https://www.nalli.com/",
       siteLabel: "nalli.com",
     },
+    {
+      name: "CASIO",
+      tagline: "Shock-Resistant Youth & Digital Sports Watches",
+      description: "Iconic multi-function LED sports chronographs, world-time LCD dials, and 50m resin sports watches.",
+      url: "https://www.casio.com/in/",
+      siteLabel: "casio.com/in",
+    },
+    {
+      name: "TIMEX",
+      tagline: "Ironman Marathon & Expedition Sports Watches",
+      description: "30-lap memory digital timers, Indiglo backlit sports dials, and outdoor athletic wristwear.",
+      url: "https://www.timexindia.com/",
+      siteLabel: "timexindia.com",
+    },
+    {
+      name: "SONATA",
+      tagline: "SF Super Fibre Rugged Digital Sports Watches",
+      description: "100m water-resistant matte polyurethane sports watches engineered by Titan for active training.",
+      url: "https://www.sonatawatches.in/",
+      siteLabel: "sonatawatches.in",
+    },
+    {
+      name: "US POLO ASSN.",
+      tagline: "Classic Pique Polos & Emerald Resort Co-Ords",
+      description: "Breathable combed cotton men's resort co-ords, knit collars, and iconic sporty casuals.",
+      url: "https://uspoloassn.in/",
+      siteLabel: "uspoloassn.in",
+    },
+    {
+      name: "JACK & JONES",
+      tagline: "Men's Washed Denim Shirts & Urban Outerwear",
+      description: "Indigo chambray twin-pocket denim shirts and European slim street casuals.",
+      url: "https://www.jackjones.in/",
+      siteLabel: "jackjones.in",
+    },
+    {
+      name: "MUFTI",
+      tagline: "Utility Stretch Cargos & Contemporary Men Wear",
+      description: "Multi-pocket tapered slate cargos, stretch chinos, and relaxed street casuals crafted in India.",
+      url: "https://www.muftijeans.in/",
+      siteLabel: "muftijeans.in",
+    },
+    {
+      name: "HIGHLANDER",
+      tagline: "Corduroy Overshirts, Cuban Polos & Gen-Z Layers",
+      description: "Trend-led corduroy utility shackets and textured oatmeal Cuban collar resort shirts under Rs.999.",
+      url: "https://www.highlanderclothing.com/",
+      siteLabel: "highlanderclothing.com",
+    },
+    {
+      name: "VAN HEUSEN",
+      tagline: "Flex-Stretch Tailored Blazers & Smart Workwear",
+      description: "Modern two-button power-stretch navy blazers and sharp boardroom-to-eveningwear tailoring.",
+      url: "https://www.vanheusenindia.com/",
+      siteLabel: "vanheusenindia.com",
+    },
   ];
 
   const BRAND_URL_MAP = new Map(BRAND_CATALOG.map((b) => [b.name, b]));
@@ -311,6 +367,8 @@
     { category: "Women Sarees", sub: "Nalli & Soch Silk Sarees", type: "saree", color: "#b91c1c", accent: "#eab308", imageUrl: "/assets/products/nalli_crimson_silk_saree.jpg" },
     { category: "Women Shirts", sub: "Mango & Vero Moda Poplin", type: "shirt", color: "#0f4c5c", accent: "#f8fafc", imageUrl: "/assets/products/mango_white_poplin_shirt.jpg" },
     { category: "Women Jeans", sub: "ONLY & Levi's High-Rise", type: "denim", color: "#2563eb", accent: "#1e293b", imageUrl: "/assets/products/only_wideleg_women_jeans.jpg" },
+    { category: "Sports Watches", sub: "Casio, Timex & Sonata", type: "watch", color: "#18181b", accent: "#22c55e", imageUrl: "/assets/products/casio_digital_sport_watch.jpg" },
+    { category: "Men Polos & Co-Ords", sub: "U.S. Polo & Highlander", type: "polo", color: "#059669", accent: "#e7e0d6", imageUrl: "/assets/products/uspolo_emerald_polo_men.jpg" },
   ];
 
   const GENZ_SHORTCUTS = [
@@ -362,6 +420,23 @@
   ];
 
   let activeWomenGroup = "All";
+
+  const MEN_WATCH_SPOTLIGHT = [
+    { slug: "uspolo-emerald-pique-polo", brandMark: "U.S. POLO ASSN.", group: "Men Clothing", offer: "48% Off · Co-Ord", theme: "mb-bg-uspolo", accentColor: "#047857", imageUrl: "/assets/products/uspolo_emerald_polo_men.jpg" },
+    { slug: "jackjones-indigo-denim-overshirt", brandMark: "JACK & JONES", group: "Men Clothing", offer: "50% Off · Chambray", theme: "mb-bg-jackjones", accentColor: "#1e3a8a", imageUrl: "/assets/products/jackjones_denim_shirt_men.jpg" },
+    { slug: "highlander-olive-corduroy-shirt", brandMark: "HIGHLANDER", group: "Men Clothing", offer: "57% Off · Overshirt", theme: "mb-bg-highlander", accentColor: "#365314", imageUrl: "/assets/products/highlander_corduroy_shirt_men.jpg" },
+    { slug: "mufti-charcoal-cargo-chinos", brandMark: "MUFTI", group: "Men Clothing", offer: "50% Off · Cargos", theme: "mb-bg-mufti", accentColor: "#334155", imageUrl: "/assets/products/mufti_charcoal_cargos_men.jpg" },
+    { slug: "vanheusen-navy-flex-blazer", brandMark: "VAN HEUSEN", group: "Men Clothing", offer: "57% Off · Blazer", theme: "mb-bg-vanheusen", accentColor: "#1e3a8a", imageUrl: "/assets/products/vanheusen_navy_blazer_men.jpg" },
+    { slug: "levis-trucker-indigo-jacket", brandMark: "LEVI'S JACKET", group: "Men Clothing", offer: "53% Off · Trucker", theme: "mb-bg-levismen", accentColor: "#1d4ed8", imageUrl: "/assets/products/levis_indigo_trucker_men.jpg" },
+    { slug: "fabindia-midnight-short-kurta", brandMark: "FABINDIA MEN", group: "Men Clothing", offer: "43% Off · Kurta", theme: "mb-bg-fabmen", accentColor: "#1e293b", imageUrl: "/assets/products/fabindia_navy_kurta_men.jpg" },
+    { slug: "highlander-beige-resort-coord", brandMark: "HIGHLANDER", group: "Men Clothing", offer: "Under ₹899 · Resort", theme: "mb-bg-resort", accentColor: "#78350f", imageUrl: "/assets/products/highlander_resort_shirt_men.jpg" },
+    { slug: "casio-youth-digital-sport-watch", brandMark: "CASIO", group: "Sports Watches", offer: "50m Digital · ₹1,795", theme: "mb-bg-casio", accentColor: "#166534", imageUrl: "/assets/products/casio_digital_sport_watch.jpg" },
+    { slug: "timex-marathon-digital-watch", brandMark: "TIMEX", group: "Sports Watches", offer: "47% Off · Expedition", theme: "mb-bg-timex", accentColor: "#1d4ed8", imageUrl: "/assets/products/timex_marathon_sport_watch.jpg" },
+    { slug: "sonata-sf-ocean-digital-watch", brandMark: "SONATA SF", group: "Sports Watches", offer: "Under ₹999 · 100m", theme: "mb-bg-sonata", accentColor: "#c2410c", imageUrl: "/assets/products/sonata_sf_digital_watch.jpg" },
+    { slug: "fastrack-reflex-active-sport-watch", brandMark: "FASTRACK", group: "Sports Watches", offer: "46% Off · Chrono", theme: "mb-bg-fastrack", accentColor: "#18181b", imageUrl: "/assets/products/fastrack_silicone_sport_watch.jpg" },
+  ];
+
+  let activeMenGroup = "All";
 
   const PRICE_STEAL_TIERS = [
     { label: "Under Rs.499", maxRupees: 500, sub: "Varsity Tees & Indie Kurtas", badge: "STEAL DEAL" },
@@ -1052,6 +1127,17 @@
         : WOMEN_FASHION_SPOTLIGHT.filter((w) => w.group === activeWomenGroup);
       for (const wb of filteredWomen) {
         womenGrid.appendChild(createSpotlightCard(wb, "✦", wb.group));
+      }
+    }
+
+    const menWatchesGrid = document.getElementById("menWatchesBrandGrid");
+    if (menWatchesGrid) {
+      menWatchesGrid.replaceChildren();
+      const filteredMen = activeMenGroup === "All"
+        ? MEN_WATCH_SPOTLIGHT
+        : MEN_WATCH_SPOTLIGHT.filter((m) => m.group === activeMenGroup);
+      for (const mb of filteredMen) {
+        menWatchesGrid.appendChild(createSpotlightCard(mb, mb.group === "Sports Watches" ? "⏱" : "★", mb.group));
       }
     }
   }
@@ -2058,6 +2144,14 @@
       btn.addEventListener("click", () => {
         activeWomenGroup = btn.dataset.womenGroup || "All";
         document.querySelectorAll("[data-women-group]").forEach((p) => p.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        renderShowcaseColumns();
+      });
+    });
+    document.querySelectorAll("[data-men-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeMenGroup = btn.dataset.menGroup || "All";
+        document.querySelectorAll("[data-men-group]").forEach((p) => p.classList.remove("is-active"));
         btn.classList.add("is-active");
         renderShowcaseColumns();
       });

@@ -3375,6 +3375,20 @@ body {
 .wb-bg-only .shoe-brand-stage { background: linear-gradient(155deg, #dbeafe, #bfdbfe); }
 .wb-bg-levis-women .shoe-brand-stage { background: linear-gradient(155deg, #eff6ff, #dbeafe); }
 
+/* Men's New Styles & Sports Watches Studio Backdrops */
+.mb-bg-uspolo .shoe-brand-stage { background: linear-gradient(155deg, #d1fae5, #a7f3d0); }
+.mb-bg-jackjones .shoe-brand-stage { background: linear-gradient(155deg, #dbeafe, #bfdbfe); }
+.mb-bg-highlander .shoe-brand-stage { background: linear-gradient(155deg, #ecfccb, #d9f99d); }
+.mb-bg-mufti .shoe-brand-stage { background: linear-gradient(155deg, #e2e8f0, #cbd5e1); }
+.mb-bg-vanheusen .shoe-brand-stage { background: linear-gradient(155deg, #dbeafe, #c7d2fe); }
+.mb-bg-levismen .shoe-brand-stage { background: linear-gradient(155deg, #eff6ff, #bfdbfe); }
+.mb-bg-fabmen .shoe-brand-stage { background: linear-gradient(155deg, #e2e8f0, #94a3b8); }
+.mb-bg-resort .shoe-brand-stage { background: linear-gradient(155deg, #f5f5f4, #e7e5e4); }
+.mb-bg-casio .shoe-brand-stage { background: linear-gradient(155deg, #18181b, #27272a); }
+.mb-bg-timex .shoe-brand-stage { background: linear-gradient(155deg, #1e3a8a, #2563eb); }
+.mb-bg-sonata .shoe-brand-stage { background: linear-gradient(155deg, #f4f4f5, #e4e4e7); }
+.mb-bg-fastrack .shoe-brand-stage { background: linear-gradient(155deg, #d4d4d8, #52525b); }
+
 /* Header Monoline SVG UI Icons */
 .ui-svg-icon {
   display: inline-block;

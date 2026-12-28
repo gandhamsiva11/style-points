@@ -60,6 +60,8 @@ ALLOWED_CATEGORIES = frozenset(
         "Women Sarees",
         "Women Shirts",
         "Women Jeans",
+        "Sports Watches",
+        "Men Polos & Co-Ords",
     }
 )
 ALLOWED_BRANDS = frozenset(
@@ -105,6 +107,14 @@ ALLOWED_BRANDS = frozenset(
         "GLOBAL DESI",
         "SOCH",
         "NALLI",
+        "CASIO",
+        "TIMEX",
+        "SONATA",
+        "US POLO ASSN.",
+        "JACK & JONES",
+        "MUFTI",
+        "HIGHLANDER",
+        "VAN HEUSEN",
     }
 )
 ALLOWED_SECTIONS = frozenset({"trending", "recent", "featured"})
