@@ -676,6 +676,9 @@
     document.querySelectorAll(".subnav-link").forEach((a) => {
       a.classList.toggle("is-active", a.dataset.route === route);
     });
+    document.querySelectorAll("[data-mob-route]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.mobRoute === route);
+    });
 
     if (route.startsWith("/product/")) {
       const slug = route.slice("/product/".length);
@@ -2008,6 +2011,8 @@
   function renderCart() {
     const cart = state.cart;
     document.getElementById("cartCountBadge").textContent = String(cart.itemCount || 0);
+    const mobBadge = document.getElementById("mobileCartCountBadge");
+    if (mobBadge) mobBadge.textContent = String(cart.itemCount || 0);
     document.getElementById("cartSubtotal").textContent = formatMoney(cart.subtotalCents);
     document.getElementById("cartShipping").textContent =
       cart.subtotalCents === 0 ? "Rs.0.00" : cart.shippingCents === 0 ? "Free" : formatMoney(cart.shippingCents);
@@ -2657,6 +2662,26 @@
       document.getElementById("aiStylistError").classList.add("is-hidden");
       document.getElementById("aiStylistModeBadge").textContent = "Ready";
     });
+
+    document.querySelectorAll("[data-mob-route]").forEach((btn) => {
+      btn.addEventListener("click", () => navigateTo(btn.dataset.mobRoute || "/"));
+    });
+    document.querySelectorAll("[data-mob-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.mobAction;
+        if (act === "wishlist") document.getElementById("wishlistBtn").click();
+        else if (act === "cart") document.getElementById("cartBtn").click();
+        else if (act === "account") document.getElementById("accountBtn").click();
+      });
+    });
+
+    const heroScrollBtn = document.getElementById("heroScrollDownBtn");
+    if (heroScrollBtn) {
+      heroScrollBtn.addEventListener("click", () => {
+        const target = document.getElementById("womenBrandsSection") || document.getElementById("shoesBrandsSection");
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      });
+    }
 
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") {

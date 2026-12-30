@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=3.8">
+  <link rel="stylesheet" href="/styles.css?v=3.10">
 </head>
 <body>
   <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
@@ -242,6 +242,40 @@
   <main id="top" class="container main-content">
     <!-- ==================== PAGE: HOME ==================== -->
     <div id="pageHome" class="page-view">
+      <!-- Reference 2 Luxury Opening Hero (Starting Spotlight Model) -->
+      <section id="luxuryOpeningHero" class="hero-banner hero-luxury-noir" aria-labelledby="heroHeading">
+        <svg class="hero-wave-svg" viewBox="0 0 1200 540" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 105 -20 C 125 220, 405 335, 760 365 C 980 385, 1110 430, 1165 560" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.3"/>
+        </svg>
+        <span class="hero-luxury-star" aria-hidden="true">✦</span>
+
+        <div class="hero-arch-media">
+          <div class="hero-arch-frame">
+            <img src="/assets/hero_luxury_portrait.jpg" alt="Style Points Editorial Fashion Lookbook" class="hero-arch-portrait" width="520" height="650">
+            <div class="hero-arch-featured-strip">
+              <div id="heroGarmentPreview" class="hero-mini-thumb" aria-hidden="true"></div>
+              <div class="hero-mini-copy">
+                <span id="heroPreviewBrand" class="hero-mini-brand">STYLE POINTS</span>
+                <strong id="heroPreviewTitle">White Floral Georgette Maxi</strong>
+                <span id="heroPreviewSub">Women Western · Under Rs.2,000</span>
+              </div>
+              <span id="heroPreviewPrice" class="price-pill">Rs.1,819.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-copy hero-luxury-copy">
+          <h1 id="heroHeading" class="hero-luxury-title">Style &amp;<br>Luxury</h1>
+          <p class="hero-luxury-subtitle">Remarkable Fashion &amp; Footwear for the modern wardrobe — curated under Rs.2,000</p>
+          <div class="hero-cta-row">
+            <a href="#/products" class="btn-cut-white">SHOP COLLECTION</a>
+            <a href="#/brands" class="btn-glass-light btn-sm">Explore 49 Brands</a>
+          </div>
+        </div>
+
+        <button type="button" id="heroScrollDownBtn" class="hero-scroll-arrow" aria-label="Scroll to featured collections">↓</button>
+      </section>
+
       <!-- Flipkart-Style Gen-Z Fashion Quick Shortcut Strip -->
       <section class="fk-shortcut-strip glass-panel" aria-label="Gen-Z Men fashion shortcuts">
         <div id="genzShortcutsRow" class="fk-shortcuts-row"></div>
@@ -320,37 +354,6 @@
           <div class="clothing-rail-stage">
             <div class="brass-rail-bar" aria-hidden="true"></div>
             <div id="clothingRailTrack" class="clothing-rail-track"></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="hero-banner" aria-labelledby="heroHeading">
-        <div class="hero-copy">
-          <span class="hero-eyebrow">STYLE POINTS · BRANDED COLLECTION ’26 · ALL UNDER Rs.2,000</span>
-          <h1 id="heroHeading">Vogue Tides</h1>
-          <p class="hero-subtitle">Softness Echoes Everywhere</p>
-          <div class="hero-pill">Calm drifts through every silhouette</div>
-          <div class="hero-cta-row">
-            <a href="#/products" class="btn-camel">Shop All Products</a>
-            <a href="#/brands" class="btn-glass-light">Explore Brands &amp; Official Sites</a>
-            <a href="https://www.flipkart.com/ls-aw-gen-z-men-ub-at-store?pageUID=1798267035802" target="_blank" rel="noopener noreferrer" class="btn-glass-light">Flipkart Gen-Z Men Store ↗</a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-glass-card">
-            <div class="hero-card-top">
-              <span id="heroPreviewBrand" class="brand-chip">STYLE POINTS</span>
-              <span class="hero-look-label">LOOKBOOK ’26</span>
-            </div>
-            <div id="heroGarmentPreview" class="hero-garment-stage"></div>
-            <div class="hero-card-bottom">
-              <div>
-                <strong id="heroPreviewTitle">White Floral Georgette Maxi</strong>
-                <span id="heroPreviewSub">Women Western · Ivory Bloom</span>
-              </div>
-              <span id="heroPreviewPrice" class="price-pill">Rs.1,819.00</span>
-            </div>
           </div>
         </div>
       </section>
@@ -1033,7 +1036,7 @@
           <span class="utility-sep" aria-hidden="true">·</span>
           <span>Gemini AI Ready</span>
           <span class="utility-sep" aria-hidden="true">·</span>
-          <span>v3.8</span>
+          <span>v3.10</span>
         </div>
       </div>
     </div>
@@ -1349,9 +1352,36 @@
     </div>
   </div>
 
+  <!-- Mobile App Bottom Navigation Dock (Pic 1 Mobile UI Style) -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <button type="button" class="mob-nav-item is-active" data-mob-route="/">
+      <svg class="ui-svg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-mob-route="/products">
+      <svg class="ui-svg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+      <span>Shop</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-mob-action="wishlist">
+      <svg class="ui-svg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span>Wishlist</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-mob-action="cart">
+      <span class="mob-nav-bag-wrap">
+        <svg class="ui-svg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="mobileCartCountBadge" class="mob-cart-badge">0</span>
+      </span>
+      <span>Cart</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-mob-action="account">
+      <svg class="ui-svg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js?v=3.8" defer></script>
+  <script src="/app.js?v=3.10" defer></script>
 </body>
 </html>
