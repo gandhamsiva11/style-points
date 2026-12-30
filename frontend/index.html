@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=3.10">
+  <link rel="stylesheet" href="/styles.css?v=3.11">
 </head>
 <body>
   <!-- Theatrical Espresso Velvet Curtain Reveal (keeps original palette) -->
@@ -38,13 +38,13 @@
       <div class="utility-marquee" aria-label="Store announcements">
         <div class="utility-marquee-track">
           <span>Complimentary Express Shipping over Rs.1,500</span>
-          <span class="utility-sep" aria-hidden="true">✦</span>
+          <span class="utility-sep" aria-hidden="true">·</span>
           <span>New Branded Collection — Every Piece Below Rs.2,000</span>
-          <span class="utility-sep" aria-hidden="true">✦</span>
+          <span class="utility-sep" aria-hidden="true">·</span>
           <span>76 Unique Products · 49 Brands · Men New Styles, Sports Watches, Women Western, Sarees &amp; Footwear</span>
-          <span class="utility-sep" aria-hidden="true">✦</span>
+          <span class="utility-sep" aria-hidden="true">·</span>
           <span>Complimentary Express Shipping over Rs.1,500</span>
-          <span class="utility-sep" aria-hidden="true">✦</span>
+          <span class="utility-sep" aria-hidden="true">·</span>
           <span>New Branded Collection — Every Piece Below Rs.2,000</span>
         </div>
       </div>
@@ -85,11 +85,6 @@
         </label>
 
         <div class="header-utilities">
-          <button type="button" id="aiStylistBtn" class="utility-pill utility-pill-ai" aria-label="Open Gemini AI Personal Stylist">
-            <svg class="ui-svg-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-            <span>AI Stylist</span>
-          </button>
-
           <button type="button" id="compareBtn" class="utility-pill" aria-label="Open product comparison">
             <svg class="ui-svg-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.17-2.83L3 3"/><path d="m15 9 6-6"/></svg>
             <span>Compare</span>
@@ -171,96 +166,118 @@
         </div>
       </div>
 
-      <!-- Featured Flipkart-Matched Collections Top Bar -->
-      <nav class="top-category-bar" aria-label="Watches, Winter Store, Jackets &amp; Formal Shoes Top Bar">
-        <div class="top-cat-pills">
-          <button type="button" class="top-cat-pill" data-top-category="Women Western">
-            <span>Women Western</span>
-            <span class="top-cat-tag">Vero Moda · AND · Mango</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Women Sarees">
-            <span>Women Sarees</span>
-            <span class="top-cat-tag">Nalli · Soch</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Women Ethnic">
-            <span>Women Traditional</span>
-            <span class="top-cat-tag">W · Global Desi · Biba</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Women Shirts">
-            <span>Women Shirts</span>
-            <span class="top-cat-tag">Mango · Vero Moda</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Women Jeans">
-            <span>Women Jeans</span>
-            <span class="top-cat-tag">ONLY · Levi's</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Men Polos & Co-Ords">
-            <span>Men New Styles</span>
-            <span class="top-cat-tag">U.S. Polo · Highlander · Mufti</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Sports Watches">
-            <span>Sports Watches</span>
-            <span class="top-cat-tag">Casio · Timex · Sonata</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Sports Shoes">
-            <span>Sports Shoes</span>
-            <span class="top-cat-tag">Nike · Puma</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Watches">
-            <span>Watches</span>
-            <span class="top-cat-tag">AP · Fastrack · Allen Solly</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="College & Travel Bags">
-            <span>College &amp; Travel Bags</span>
-            <span class="top-cat-tag">From Rs.1,099</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="T-Shirts & Streetwear">
-            <span>Street T-Shirts</span>
-            <span class="top-cat-tag">Doomsday Drop</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Jackets & Sweatshirts">
-            <span>Jackets &amp; Sweatshirts</span>
-            <span class="top-cat-tag">From Rs.478</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Formal Shoes">
-            <span>Formal Shoes</span>
-            <span class="top-cat-tag">From Rs.1,109</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="Winter Store">
-            <span>Winter Store</span>
-            <span class="top-cat-tag">Knit &amp; Coats</span>
-          </button>
-          <button type="button" class="top-cat-pill" data-top-category="All">
-            <span>All 76 Under Rs.2,000</span>
-          </button>
+      <!-- Compact Sidebar Trigger Bar (All Brands & Categories moved into Single Left Sidebar) -->
+      <div class="top-category-bar" aria-label="Brands and Categories Sidebar Controls">
+        <button
+          type="button"
+          id="openBrandSidebarBtn"
+          class="sidebar-trigger-btn"
+          aria-controls="brandCategorySidebar"
+          aria-expanded="false"
+        >
+          <span class="sidebar-trigger-icon" aria-hidden="true">☰</span>
+          <span>Brands &amp; Categories Sidebar</span>
+          <span id="sidebarActiveLabel" class="sidebar-active-pill">All 76 · 49 Brands</span>
+        </button>
+        <div class="top-bar-right-links">
+          <a href="#/products" class="top-cat-quick-link">Shop All Under Rs.2,000</a>
+          <a href="https://www.flipkart.com/ls-bf-winter-at-store?param=89876567" target="_blank" rel="noopener noreferrer" class="top-cat-ext">Flipkart Winter Store ↗</a>
         </div>
-        <a href="https://www.flipkart.com/ls-bf-winter-at-store?param=89876567" target="_blank" rel="noopener noreferrer" class="top-cat-ext">Flipkart Winter Store ↗</a>
-      </nav>
+      </div>
     </div>
   </header>
+
+  <!-- Single Left Side-Bar Drawer for Categories & Brands -->
+  <div id="brandSidebarBackdrop" class="side-drawer-backdrop is-hidden" aria-hidden="true"></div>
+  <aside id="brandCategorySidebar" class="brand-sidebar-drawer is-hidden" aria-label="Categories and Brands Sidebar">
+    <div class="sidebar-drawer-header">
+      <div>
+        <span class="cat-chip">Quick Navigation</span>
+        <h2 class="sidebar-drawer-title">Brands &amp; Categories</h2>
+      </div>
+      <button type="button" id="closeBrandSidebarBtn" class="modal-close sidebar-close-btn" aria-label="Close sidebar">✕</button>
+    </div>
+    <div class="sidebar-drawer-body">
+      <div class="sidebar-section-label">Storefront Collections (Under Rs.2,000)</div>
+      <nav class="top-cat-pills sidebar-pills-list" aria-label="Storefront category and brand filters">
+        <button type="button" class="top-cat-pill" data-top-category="Women Western">
+          <span>Women Western</span>
+          <span class="top-cat-tag">Vero Moda · AND · Mango</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Women Sarees">
+          <span>Women Sarees</span>
+          <span class="top-cat-tag">Nalli · Soch</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Women Ethnic">
+          <span>Women Traditional</span>
+          <span class="top-cat-tag">W · Global Desi · Biba</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Women Shirts">
+          <span>Women Shirts</span>
+          <span class="top-cat-tag">Mango · Vero Moda</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Women Jeans">
+          <span>Women Jeans</span>
+          <span class="top-cat-tag">ONLY · Levi's</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Men Polos & Co-Ords">
+          <span>Men New Styles</span>
+          <span class="top-cat-tag">U.S. Polo · Highlander · Mufti</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Sports Watches">
+          <span>Sports Watches</span>
+          <span class="top-cat-tag">Casio · Timex · Sonata</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Sports Shoes">
+          <span>Sports Shoes</span>
+          <span class="top-cat-tag">Nike · Puma</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Watches">
+          <span>Watches</span>
+          <span class="top-cat-tag">AP · Fastrack · Allen Solly</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="College & Travel Bags">
+          <span>College &amp; Travel Bags</span>
+          <span class="top-cat-tag">From Rs.1,099</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="T-Shirts & Streetwear">
+          <span>Street T-Shirts</span>
+          <span class="top-cat-tag">Doomsday Drop</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Jackets & Sweatshirts">
+          <span>Jackets &amp; Sweatshirts</span>
+          <span class="top-cat-tag">From Rs.478</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Formal Shoes">
+          <span>Formal Shoes</span>
+          <span class="top-cat-tag">From Rs.1,109</span>
+        </button>
+        <button type="button" class="top-cat-pill" data-top-category="Winter Store">
+          <span>Winter Store</span>
+          <span class="top-cat-tag">Knit &amp; Coats</span>
+        </button>
+        <button type="button" class="top-cat-pill is-active" data-top-category="All">
+          <span>All 76 Under Rs.2,000</span>
+          <span class="top-cat-tag">49 Brands</span>
+        </button>
+      </nav>
+      <div class="sidebar-section-label sidebar-ext-label">Partner Storefront</div>
+      <a href="https://www.flipkart.com/ls-bf-winter-at-store?param=89876567" target="_blank" rel="noopener noreferrer" class="top-cat-ext sidebar-ext-link">Flipkart Winter Store ↗</a>
+    </div>
+  </aside>
 
   <main id="top" class="container main-content">
     <!-- ==================== PAGE: HOME ==================== -->
     <div id="pageHome" class="page-view">
-      <!-- Reference 2 Luxury Opening Hero (Starting Spotlight Model) -->
+      <!-- Reference 2 Luxury Opening Hero (Flowing Clothing Arch Showcase, Clean No-Price / No-AI-Logo) -->
       <section id="luxuryOpeningHero" class="hero-banner hero-luxury-noir" aria-labelledby="heroHeading">
         <svg class="hero-wave-svg" viewBox="0 0 1200 540" preserveAspectRatio="none" aria-hidden="true">
           <path d="M 105 -20 C 125 220, 405 335, 760 365 C 980 385, 1110 430, 1165 560" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.3"/>
         </svg>
-        <span class="hero-luxury-star" aria-hidden="true">✦</span>
 
         <div class="hero-arch-media">
-          <div class="hero-arch-frame">
-            <img src="/assets/hero_luxury_portrait.jpg" alt="Style Points Editorial Fashion Lookbook" class="hero-arch-portrait" width="520" height="650">
-            <div class="hero-arch-featured-strip">
-              <div id="heroGarmentPreview" class="hero-mini-thumb" aria-hidden="true"></div>
-              <div class="hero-mini-copy">
-                <span id="heroPreviewBrand" class="hero-mini-brand">STYLE POINTS</span>
-                <strong id="heroPreviewTitle">White Floral Georgette Maxi</strong>
-                <span id="heroPreviewSub">Women Western · Under Rs.2,000</span>
-              </div>
-              <span id="heroPreviewPrice" class="price-pill">Rs.1,819.00</span>
-            </div>
+          <div id="heroArchStage" class="hero-arch-frame" role="button" tabindex="0" aria-label="View highlighted clothing collection">
+            <img id="heroFlowImg" src="/assets/hero_luxury_portrait.jpg" alt="Style Points Curated Clothing Collection" class="hero-arch-portrait" width="520" height="650">
           </div>
         </div>
 
@@ -281,11 +298,11 @@
         <div id="genzShortcutsRow" class="fk-shortcuts-row"></div>
       </section>
 
-      <!-- Reel-Inspired 3D Runway Showcase & Clothing Rail Studio (Original Palette) -->
+      <!-- Automatic Fashion Slideshow & Clothing Rail Studio -->
       <section class="runway-studio glass-panel" aria-labelledby="runwayStudioHeading">
         <div class="studio-top-bar">
           <div>
-            <span class="cat-chip">3D Showroom</span>
+            <span class="cat-chip">Fashion Slideshow</span>
             <h2 id="runwayStudioHeading" class="studio-title">Style Points Runway &amp; Rail</h2>
           </div>
 
@@ -294,26 +311,26 @@
             <button type="button" id="tabRailMode" class="underline-tab" role="tab" aria-selected="false">Clothing Rail</button>
           </div>
 
-          <button type="button" id="replayCurtainBtn" class="utility-pill btn-sm">Replay Curtain ✨</button>
+          <button type="button" id="replayCurtainBtn" class="utility-pill btn-sm">Replay Curtain</button>
         </div>
 
-        <!-- Tab 1: 3D Arch Runway Stage -->
+        <!-- Tab 1: Automatic Arch Runway Slideshow (2D flat, no 3D rotation) -->
         <div id="runwayModePanel" class="runway-mode-panel">
           <div class="runway-arch-stage">
             <div class="arch-stage-meta">
               <span id="runwayLookCounter" class="look-counter">LOOK 01 / 06</span>
               <div class="stage-controls">
                 <button type="button" id="runwayPrevBtn" class="icon-tool-btn" aria-label="Previous runway look">←</button>
-                <button type="button" id="runwaySpinBtn" class="utility-pill btn-sm is-active" aria-pressed="true">360° Auto-Rotate</button>
+                <span class="utility-pill btn-sm slideshow-live-pill">Auto Slideshow</span>
                 <button type="button" id="runwayNextBtn" class="icon-tool-btn" aria-label="Next runway look">→</button>
               </div>
             </div>
 
             <div class="arch-frame">
-              <div id="runway3dCard" class="runway-3d-viewport is-spinning" title="Auto-playing 360° · Drag to tilt 3D">
+              <div id="runway3dCard" class="runway-3d-viewport" title="Automatic Fashion Slideshow">
                 <div id="runwayStageMedia" class="runway-stage-media"></div>
               </div>
-              <span class="stage-drag-hint">Auto-Playing Drag to tilt 3D · 360° Rotate</span>
+              <span class="stage-drag-hint">Automatic Slideshow · Advances every 3s · Use ← / → to browse</span>
             </div>
 
             <div class="runway-inline-card">
@@ -1307,51 +1324,6 @@
     </div>
   </div>
 
-  <!-- Gemini AI Personal Stylist Modal -->
-  <div id="aiStylistModalBackdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="aiStylistTitle">
-    <div class="modal-glass glass-panel">
-      <button type="button" id="closeAiStylistModal" class="modal-close" aria-label="Close AI Stylist">✕</button>
-      <div class="modal-eyebrow-row">
-        <span class="cat-chip">Gemini AI · Interactions API</span>
-        <span id="aiStylistModeBadge" class="brand-chip">Ready</span>
-      </div>
-      <h2 id="aiStylistTitle">Style Points AI Personal Stylist</h2>
-      <p class="muted-sub">Describe your occasion, budget, or style vibe — get verified in-stock outfit picks with 1-click Add to Cart &amp; Buy Now.</p>
-
-      <div class="ai-prompt-chips" role="group" aria-label="Quick outfit prompts">
-        <button type="button" class="utility-pill btn-sm ai-prompt-chip" data-ai-prompt="Wedding kurta with watch and formal shoes under Rs.2,000">Wedding + Watch + Shoes</button>
-        <button type="button" class="utility-pill btn-sm ai-prompt-chip" data-ai-prompt="Gen-Z streetwear hoodie and barrel jeans for college">Gen-Z Streetwear</button>
-        <button type="button" class="utility-pill btn-sm ai-prompt-chip" data-ai-prompt="Warm winter overcoat, sweater, and casual jacket">Winter Layering</button>
-        <button type="button" class="utility-pill btn-sm ai-prompt-chip" data-ai-prompt="Office blazer, slim trousers, and dress watch">Office Tailoring</button>
-      </div>
-
-      <form id="aiStylistForm" class="ai-prompt-form" novalidate>
-        <input
-          id="aiStylistInput"
-          type="text"
-          class="glass-input"
-          placeholder="e.g. Suggest a festive outfit with a watch under Rs.1,500..."
-          required
-          minlength="3"
-          maxlength="400"
-          autocomplete="off"
-        >
-        <button type="submit" id="aiStylistSubmitBtn" class="btn-espresso">Ask AI</button>
-        <button type="button" id="aiStylistResetBtn" class="utility-pill btn-sm">New Chat</button>
-      </form>
-
-      <p id="aiStylistError" class="form-error is-hidden" role="alert"></p>
-
-      <div id="aiStylistResult" class="ai-result-panel is-hidden">
-        <div class="ai-reply-card">
-          <p id="aiStylistReply"></p>
-          <span id="aiStylistHint" class="muted-sub"></span>
-        </div>
-        <div id="aiStylistProducts" class="ai-rec-grid"></div>
-      </div>
-    </div>
-  </div>
-
   <!-- Mobile App Bottom Navigation Dock (Pic 1 Mobile UI Style) -->
   <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile quick navigation">
     <button type="button" class="mob-nav-item is-active" data-mob-route="/">
@@ -1382,6 +1354,6 @@
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js?v=3.10" defer></script>
+  <script src="/app.js?v=3.11" defer></script>
 </body>
 </html>

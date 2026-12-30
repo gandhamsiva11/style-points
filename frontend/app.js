@@ -534,12 +534,13 @@
     activeModalProduct: null,
     activeModalSize: "",
     runwayIndex: 0,
-    runwaySpinning: true,
     runwayAutoTimer: null,
     runwaySize: "",
+    heroFlowIndex: 0,
+    heroFlowTimer: null,
+    heroFlowProduct: null,
     modalSpinning: false,
     outfitIndexes: { top: 0, bottom: 0, acc: 0 },
-    aiInteractionId: null,
   };
 
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -1288,15 +1289,42 @@
     }
   }
 
+  function getHeroFlowCatalog() {
+    const seenCat = new Set();
+    const picks = [];
+    for (const item of state.allProducts) {
+      if (!item || !item.imageUrl) continue;
+      if (!seenCat.has(item.category) || picks.length < 18) {
+        seenCat.add(item.category);
+        picks.push(item);
+      }
+      if (picks.length >= 18) break;
+    }
+    return picks.length > 0 ? picks : state.products.slice(0, 12);
+  }
+
   function updateHeroPreview() {
-    const stage = document.getElementById("heroGarmentPreview");
-    const item = state.allProducts[0] || state.products[0];
-    if (!stage || !item) return;
-    stage.replaceChildren(buildProductMedia(item, 182));
-    document.getElementById("heroPreviewBrand").textContent = item.brandLine;
-    document.getElementById("heroPreviewTitle").textContent = item.name;
-    document.getElementById("heroPreviewSub").textContent = `${item.category} · ${item.colorName}`;
-    document.getElementById("heroPreviewPrice").textContent = formatMoney(item.priceCents);
+    const imgEl = document.getElementById("heroFlowImg");
+    const pool = getHeroFlowCatalog();
+    if (!imgEl || pool.length === 0) return;
+    const idx = ((state.heroFlowIndex % pool.length) + pool.length) % pool.length;
+    const item = pool[idx];
+    state.heroFlowProduct = item;
+    imgEl.src = item.imageUrl;
+    imgEl.alt = `${item.brandLine} — ${item.name}`;
+    imgEl.classList.remove("hero-flow-enter");
+    void imgEl.offsetWidth;
+    imgEl.classList.add("hero-flow-enter");
+  }
+
+  function startHeroClothFlow() {
+    if (state.heroFlowTimer) return;
+    state.heroFlowTimer = window.setInterval(() => {
+      const pool = getHeroFlowCatalog();
+      if (pool.length === 0) return;
+      state.heroFlowIndex = (state.heroFlowIndex + 1) % pool.length;
+      updateHeroPreview();
+    }, 2600);
   }
 
   function collapseFilterDrawer() {
@@ -1727,6 +1755,9 @@
     const mediaBox = document.getElementById("runwayStageMedia");
     mediaBox.style.transform = "";
     mediaBox.replaceChildren(buildProductMedia(product, 240));
+    mediaBox.classList.remove("runway-slide-enter");
+    void mediaBox.offsetWidth;
+    mediaBox.classList.add("runway-slide-enter");
 
     document.getElementById("runwayItemBrand").textContent = product.brandLine;
     document.getElementById("runwayItemName").textContent = product.name;
@@ -1909,85 +1940,7 @@
     const ok = await addToCart(productId, size, quantity || 1);
     if (!ok) return;
     closeProductModal();
-    document.getElementById("aiStylistModalBackdrop").classList.add("is-hidden");
     openCheckoutModal();
-  }
-
-  function renderAiStylistResult(data) {
-    const panel = document.getElementById("aiStylistResult");
-    const modeBadge = document.getElementById("aiStylistModeBadge");
-    const replyEl = document.getElementById("aiStylistReply");
-    const hintEl = document.getElementById("aiStylistHint");
-    const grid = document.getElementById("aiStylistProducts");
-
-    state.aiInteractionId = data.interactionId || null;
-    modeBadge.textContent = data.mode === "gemini" ? `Gemini (${data.model || "gemini-helium"})` : "Catalog Smart Match";
-    replyEl.textContent = data.reply || "";
-    hintEl.textContent = data.followUpHint || "";
-    grid.replaceChildren();
-
-    for (const product of data.recommendations || []) {
-      const card = el("article", "ai-rec-card");
-      const thumb = el("div", "ai-rec-thumb");
-      thumb.appendChild(buildProductMedia(product, 96));
-      thumb.addEventListener("click", () => {
-        document.getElementById("aiStylistModalBackdrop").classList.add("is-hidden");
-        openProductModal(product);
-      });
-
-      const info = el("div", "ai-rec-info");
-      info.append(
-        el("span", "brand-chip", product.brandLine),
-        el("strong", "mini-title", product.name),
-        el("span", "card-price", `${formatMoney(product.priceCents)} · ${product.category}`)
-      );
-
-      const actions = el("div", "card-actions");
-      const chosenSize = (product.sizes && product.sizes[0]) || "M";
-      const detailsBtn = el("button", "utility-pill btn-sm", "Details");
-      detailsBtn.type = "button";
-      detailsBtn.addEventListener("click", () => {
-        document.getElementById("aiStylistModalBackdrop").classList.add("is-hidden");
-        navigateTo(`/product/${product.slug}`);
-      });
-      const addBtn = el("button", "btn-espresso btn-sm", "Add to Cart");
-      addBtn.type = "button";
-      addBtn.addEventListener("click", () => addToCart(product.id, chosenSize, 1));
-      const buyBtn = el("button", "btn-camel btn-sm", "Buy Now");
-      buyBtn.type = "button";
-      buyBtn.addEventListener("click", () => buyNowProduct(product.id, chosenSize, 1));
-
-      actions.append(detailsBtn, addBtn, buyBtn);
-      info.appendChild(actions);
-      card.append(thumb, info);
-      grid.appendChild(card);
-    }
-
-    panel.classList.remove("is-hidden");
-  }
-
-  async function askAiStylist(promptText) {
-    const errEl = document.getElementById("aiStylistError");
-    const submitBtn = document.getElementById("aiStylistSubmitBtn");
-    errEl.classList.add("is-hidden");
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Thinking...";
-    try {
-      const data = await apiRequest("/api/ai/stylist", {
-        method: "POST",
-        body: {
-          prompt: promptText,
-          previousInteractionId: state.aiInteractionId,
-        },
-      });
-      renderAiStylistResult(data);
-    } catch (err) {
-      errEl.textContent = err.message;
-      errEl.classList.remove("is-hidden");
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Ask AI";
-    }
   }
 
   async function updateCartQty(itemId, quantity) {
@@ -2217,10 +2170,38 @@
         renderShowcaseColumns();
       });
     });
+    const sidebarEl = document.getElementById("brandCategorySidebar");
+    const sidebarBackdrop = document.getElementById("brandSidebarBackdrop");
+    const openSidebarBtn = document.getElementById("openBrandSidebarBtn");
+    const closeSidebarBtn = document.getElementById("closeBrandSidebarBtn");
+
+    function setBrandSidebarOpen(isOpen) {
+      if (!sidebarEl || !sidebarBackdrop) return;
+      sidebarEl.classList.toggle("is-hidden", !isOpen);
+      sidebarBackdrop.classList.toggle("is-hidden", !isOpen);
+      if (openSidebarBtn) openSidebarBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    if (openSidebarBtn) {
+      openSidebarBtn.addEventListener("click", () => {
+        const shouldOpen = sidebarEl ? sidebarEl.classList.contains("is-hidden") : false;
+        setBrandSidebarOpen(shouldOpen);
+      });
+    }
+    if (closeSidebarBtn) {
+      closeSidebarBtn.addEventListener("click", () => setBrandSidebarOpen(false));
+    }
+    if (sidebarBackdrop) {
+      sidebarBackdrop.addEventListener("click", () => setBrandSidebarOpen(false));
+    }
+
     document.querySelectorAll(".top-cat-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".top-cat-pill").forEach((p) => p.classList.remove("is-active"));
         btn.classList.add("is-active");
+        const activeLabel = document.getElementById("sidebarActiveLabel");
+        const pillTitle = btn.querySelector("span")?.textContent || "All 76";
+        if (activeLabel) activeLabel.textContent = pillTitle;
         if (btn.dataset.topBrand) {
           state.selectedCategory = "All";
           setBrandFilter(btn.dataset.topBrand);
@@ -2233,6 +2214,7 @@
           });
           setCategoryFilter(btn.dataset.topCategory || "All");
         }
+        setBrandSidebarOpen(false);
         navigateTo("/products");
       });
     });
@@ -2350,11 +2332,9 @@
       state.runwayIndex += 1;
       renderRunwayStage();
     });
-    document.getElementById("runwaySpinBtn").addEventListener("click", (ev) => {
-      state.runwaySpinning = !state.runwaySpinning;
-      document.getElementById("runway3dCard").classList.toggle("is-spinning", state.runwaySpinning);
-      ev.currentTarget.classList.toggle("is-active", state.runwaySpinning);
-      ev.currentTarget.setAttribute("aria-pressed", state.runwaySpinning ? "true" : "false");
+    document.getElementById("runway3dCard").addEventListener("click", () => {
+      state.runwayIndex += 1;
+      renderRunwayStage();
     });
     document.getElementById("runwayDetailsBtn").addEventListener("click", () => {
       const looks = getRunwayLooks();
@@ -2375,7 +2355,6 @@
         await buyNowProduct(current.id, state.runwaySize || current.sizes[0], 1);
       }
     });
-    attach3dDragTilt(document.getElementById("runway3dCard"), ".runway-stage-media");
     attachCard3dTilt(document.querySelector(".hero-glass-card"));
 
     // 3D Outfit Studio Modal
@@ -2626,42 +2605,20 @@
       }
     });
 
-    document.getElementById("aiStylistBtn").addEventListener("click", () => {
-      document.getElementById("aiStylistError").classList.add("is-hidden");
-      document.getElementById("aiStylistModalBackdrop").classList.remove("is-hidden");
-      document.getElementById("aiStylistInput").focus();
-    });
-    document.getElementById("closeAiStylistModal").addEventListener("click", () => {
-      document.getElementById("aiStylistModalBackdrop").classList.add("is-hidden");
-    });
-    document.getElementById("aiStylistModalBackdrop").addEventListener("click", (ev) => {
-      if (ev.target === ev.currentTarget) ev.currentTarget.classList.add("is-hidden");
-    });
-    document.querySelectorAll(".ai-prompt-chip").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const q = btn.dataset.aiPrompt || "";
-        document.getElementById("aiStylistInput").value = q;
-        if (q) await askAiStylist(q);
+    const heroArchStage = document.getElementById("heroArchStage");
+    if (heroArchStage) {
+      const openHeroLook = () => {
+        if (state.heroFlowProduct) openProductModal(state.heroFlowProduct);
+        else navigateTo("/products");
+      };
+      heroArchStage.addEventListener("click", openHeroLook);
+      heroArchStage.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openHeroLook();
+        }
       });
-    });
-    document.getElementById("aiStylistForm").addEventListener("submit", async (ev) => {
-      ev.preventDefault();
-      const q = document.getElementById("aiStylistInput").value.trim();
-      if (q.length < 3) {
-        const errEl = document.getElementById("aiStylistError");
-        errEl.textContent = "Please type at least 3 characters (e.g. 'wedding kurta').";
-        errEl.classList.remove("is-hidden");
-        return;
-      }
-      await askAiStylist(q);
-    });
-    document.getElementById("aiStylistResetBtn").addEventListener("click", () => {
-      state.aiInteractionId = null;
-      document.getElementById("aiStylistInput").value = "";
-      document.getElementById("aiStylistResult").classList.add("is-hidden");
-      document.getElementById("aiStylistError").classList.add("is-hidden");
-      document.getElementById("aiStylistModeBadge").textContent = "Ready";
-    });
+    }
 
     document.querySelectorAll("[data-mob-route]").forEach((btn) => {
       btn.addEventListener("click", () => navigateTo(btn.dataset.mobRoute || "/"));
@@ -2686,12 +2643,12 @@
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") {
         closeProductModal();
+        setBrandSidebarOpen(false);
         document.getElementById("cartDrawerBackdrop").classList.add("is-hidden");
         document.getElementById("accountModalBackdrop").classList.add("is-hidden");
         document.getElementById("checkoutModalBackdrop").classList.add("is-hidden");
         document.getElementById("listModalBackdrop").classList.add("is-hidden");
         document.getElementById("outfitModalBackdrop").classList.add("is-hidden");
-        document.getElementById("aiStylistModalBackdrop").classList.add("is-hidden");
         catDropdown.classList.add("is-hidden");
         browseBtn.setAttribute("aria-expanded", "false");
       }
@@ -2700,20 +2657,10 @@
 
   function startRunwayAutoPlay() {
     if (state.runwayAutoTimer) return;
-    const spinBtn = document.getElementById("runwaySpinBtn");
-    const card3d = document.getElementById("runway3dCard");
-    state.runwaySpinning = true;
-    if (card3d) card3d.classList.add("is-spinning");
-    if (spinBtn) {
-      spinBtn.classList.add("is-active");
-      spinBtn.setAttribute("aria-pressed", "true");
-    }
     state.runwayAutoTimer = window.setInterval(() => {
-      if (state.runwaySpinning) {
-        state.runwayIndex += 1;
-        renderRunwayStage();
-      }
-    }, 3800);
+      state.runwayIndex += 1;
+      renderRunwayStage();
+    }, 3200);
   }
 
   async function bootstrap() {
@@ -2723,6 +2670,7 @@
     renderFaqList();
     wireEvents();
     startRunwayAutoPlay();
+    startHeroClothFlow();
     playCurtainReveal(false);
     if (!window.location.hash && window.location.pathname && window.location.pathname !== "/" && !window.location.pathname.endsWith("index.html")) {
       window.location.hash = `#${window.location.pathname}`;
